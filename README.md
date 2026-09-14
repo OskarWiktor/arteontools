@@ -10,19 +10,19 @@ Free tools for images, data, units, colours and text. All the work happens in yo
 
 Arteon Tools is a platform with free tools for everyday work on files, numbers, colours and text. You can convert a photo from your phone to JPG, turn centimetres into pixels for print, check whether the colours on your website are easy to read or build an email signature for Gmail and Outlook. Every tool is available in eight languages and works the moment you open the page.
 
-Photos, documents and texts you put into our tools are processed by your own browser and stay on your computer. You can use every tool as many times as you want, and every feature is open to everyone from the first visit.
+Photos, documents and texts you put into my tools are processed by your own browser and stay on your computer. You can use every tool as many times as you want, and every feature is open to everyone from the first visit.
 
 ## Where did the idea come from?
 
-We are Arteon, a studio from Poland. We design websites, e-commerce stores and graphics, and we do SEO. We use tools like these every day in our own work, and most of the ones we kept finding were painfully outdated. They load slowly, need a few clicks to do a simple conversion, show aggressive pop-up ads or simply look like they were made a decade ago - because they were. In the age of AI we find that hard to accept. We have artificial intelligence, and you get a kilometres to metres calculator that takes forever to load and needs two clicks.
+My name is Oskar Wiktor and I run Arteon, my own company based in Poland. I design websites, e-commerce stores and graphics, and I do SEO. I use tools like these every day in my own work, and most of the ones I kept finding were painfully outdated. They load slowly, need a few clicks to do a simple conversion, show aggressive pop-up ads or simply look like they were made a decade ago - because they were. In the age of AI I find that hard to accept. We have artificial intelligence, and you get a kilometres to metres calculator that takes forever to load and needs two clicks.
 
-The second reason is privacy. Many popular converters send your file to their server, convert it there and send it back. For a holiday photo that may be fine. For a scanned ID card, a signed contract or a company invoice it is a completely different story. That is why we built every tool so the file is processed on your device from start to finish.
+The second reason is privacy. Many popular converters send your file to their server, convert it there and send it back. For a holiday photo that may be fine. For a scanned ID card, a signed contract or a company invoice it is a completely different story. That is why I built every tool so the file is processed on your device from start to finish.
 
 What you put into a tool stays with you.
 
 ## How is it built?
 
-Every page is generated in advance as a static page, so it opens quickly. The tools themselves run in the browser. Images are processed with the browser's own canvas, and for formats such as AVIF, HEIC and PDF we use open-source libraries that also run on your device.
+Every page is generated in advance as a static page, so it opens quickly. The tools themselves run in the browser. Images are processed with the browser's own canvas, and for formats such as AVIF, HEIC and PDF I use open-source libraries that also run on your device.
 
 The stack:
 
@@ -85,20 +85,24 @@ This category builds company materials: an email signature for Gmail and Outlook
 
 ## What's next?
 
-We add new tools all the time and publish a new batch every Tuesday. Everything is tested on our side first, and each Tuesday we release the tools that are ready.
+I add new tools all the time and publish a new batch every Tuesday. Everything is tested on my side first, and each Tuesday I release the tools that are ready.
 
-What we are working on:
+What I am working on:
 
-- **More advanced text tools.** We are building them right now.
-- **Tools for private documents and PDF files.** Privacy matters to us enormously, and documents are exactly where it matters most. A contract, an invoice or a scanned ID card should be processed on your computer and stay there.
+- **More advanced text tools.** I am building them right now.
+- **Tools for private documents and PDF files.** Privacy matters to me enormously, and documents are exactly where it matters most. A contract, an invoice or a scanned ID card should be processed on your computer and stay there.
 - **New measurement categories** and more converters in the ones that already exist.
-- **Phone support for the larger tools.** The image editor, the favicon generator and the email signature generator are still built for bigger screens, and we will make them comfortable on phones too.
+- **Phone support for the larger tools.** The image editor, the favicon generator and the email signature generator are still built for bigger screens, and I will make them comfortable on phones too.
 
 ## Found a bug or have an idea?
 
-Open an [issue](../../issues). Tell us which tool you used, what you did, what you expected to happen and which browser you were on. That is enough for us to reproduce the problem and fix it.
+Open an [issue](../../issues). Tell me which tool you used, what you did, what you expected to happen and which browser you were on. That is enough for me to reproduce the problem and fix it.
 
-If a tool you need is missing, open an issue as well and describe what it should do. You can also write to us through the [contact page](https://arteontools.com/contact).
+If a tool you need is missing, open an issue as well and describe what it should do. You can also write to me through the [contact page](https://arteontools.com/contact).
+
+## About me
+
+Arteon Tools is built by me, through my company [Arteon](https://www.arteonagency.pl), where I design websites, e-commerce stores and graphics and take care of SEO.
 
 ## About Arteon
 
