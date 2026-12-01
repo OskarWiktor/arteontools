@@ -1,0 +1,31 @@
+block.settings.arteon_tools_widget:
+  type: block_settings
+  label: 'Arteon Tools widget block'
+  mapping:
+    tool:
+      type: string
+      label: 'Tool'
+    lang:
+      type: string
+      label: 'Language'
+    theme:
+      type: string
+      label: 'Theme'
+    color:
+      type: string
+      label: 'Widget color'
+    corners:
+      type: string
+      label: 'Corners'
+    text:
+      type: string
+      label: 'Text size'
+    frame:
+      type: string
+      label: 'Border'
+    height:
+      type: integer
+      label: 'Starting height'
+    credit:
+      type: boolean
+      label: 'Link under the widget'

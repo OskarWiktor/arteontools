@@ -1,0 +1,6 @@
+name: Arteon Tools Widget
+type: module
+description: 'Adds a block with a free converter, calculator or design tool from Arteon Tools.'
+package: Other
+core_version_requirement: ^10.3 || ^11
+configure: block.admin_display
