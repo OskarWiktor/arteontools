@@ -138,6 +138,13 @@ Step-by-step instructions for 21 apps are on the [AI assistants page](https://ar
 
 You can put any tool on a blog, a shop or a company website for free. On the tool page, click **Add this tool to your website**, pick the language, theme, colour, corners, text size and border, then copy the code and paste it into a custom HTML block in WordPress, Wix, Blogger or any other site builder. The widget shows no ads. The full list of tools you can embed is on the [widgets page](https://arteontools.com/widgets).
 
+If you would rather pick the tool from a list than paste code, there are two free packages in this repository:
+
+- **[WordPress plugin](wordpress/arteon-tools-widgets)** with an "Arteon Tools widget" block, an `[arteon_tool]` shortcode and an Elementor widget. Download `arteon-tools-widgets-1.0.0.zip` from the [releases](../../releases) and upload it in Plugins, Add New Plugin, Upload Plugin.
+- **[Joomla module](joomla/mod_arteontools)** for Joomla 5 and 6. Download `mod_arteontools-1.0.0.zip` from the [releases](../../releases), install it in System, Install, Extensions, and add it in Site Modules.
+
+Both have the same settings as the code on the tool page. The link to Arteon Tools under the widget is off until you turn it on.
+
 ## What's next?
 
 I add new tools and languages based on messages from people who use them and on what I need in my own client work. Everything is tested on my side first, and each update is described on the [news page](https://arteontools.com/news). On the [blog](https://arteontools.com/blog) I write guides, starting with photos and RAW files.

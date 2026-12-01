@@ -1,0 +1,28 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "arteon-tools/widget",
+  "version": "1.0.0",
+  "title": "Arteon Tools widget",
+  "category": "widgets",
+  "icon": "calculator",
+  "description": "A free converter, calculator or design tool from Arteon Tools.",
+  "keywords": ["converter", "calculator", "contrast", "unit", "px"],
+  "textdomain": "arteon-tools-widgets",
+  "attributes": {
+    "tool": { "type": "string", "default": "px-to-rem" },
+    "lang": { "type": "string", "default": "" },
+    "theme": { "type": "string", "default": "light" },
+    "color": { "type": "string", "default": "default" },
+    "corners": { "type": "string", "default": "rounded" },
+    "text": { "type": "string", "default": "normal" },
+    "frame": { "type": "string", "default": "none" },
+    "height": { "type": "number", "default": 640 }
+  },
+  "supports": {
+    "html": false,
+    "align": ["wide", "full"],
+    "spacing": { "margin": true }
+  },
+  "editorScript": "file:./editor.js"
+}

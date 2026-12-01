@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<extension type="module" client="site" method="upgrade">
+	<name>MOD_ARTEONTOOLS</name>
+	<author>Arteon</author>
+	<creationDate>2026-12</creationDate>
+	<copyright>(C) 2026 Arteon</copyright>
+	<license>GNU General Public License version 2 or later; see LICENSE.txt</license>
+	<authorEmail>contact@arteontools.com</authorEmail>
+	<authorUrl>https://arteontools.com</authorUrl>
+	<version>1.0.0</version>
+	<description>MOD_ARTEONTOOLS_XML_DESCRIPTION</description>
+	<namespace path="src">Arteon\Module\ArteonTools</namespace>
+	<files>
+		<folder module="mod_arteontools">services</folder>
+		<folder>src</folder>
+		<folder>tmpl</folder>
+		<filename>catalog.json</filename>
+		<filename>LICENSE.txt</filename>
+	</files>
+	<media destination="mod_arteontools" folder="media">
+		<folder>js</folder>
+	</media>
+	<languages folder="language">
+		<language tag="en-GB">en-GB/mod_arteontools.ini</language>
+		<language tag="en-GB">en-GB/mod_arteontools.sys.ini</language>
+	</languages>
+	<updateservers>
+		<server type="extension" priority="1" name="Arteon Tools Widget">https://arteontools.com/integrations/joomla/updates.xml</server>
+	</updateservers>
+	<config>
+		<fields name="params" addfieldprefix="Arteon\Module\ArteonTools\Site\Field">
+			<fieldset name="basic">
+				<field name="tool" type="arteontool" label="MOD_ARTEONTOOLS_FIELD_TOOL" default="px-to-rem" layout="joomla.form.field.list-fancy-select" />
+				<field name="lang" type="arteonlanguage" label="MOD_ARTEONTOOLS_FIELD_LANGUAGE" description="MOD_ARTEONTOOLS_FIELD_LANGUAGE_DESC" default="" />
+				<field name="theme" type="list" label="MOD_ARTEONTOOLS_FIELD_THEME" default="light">
+					<option value="light">MOD_ARTEONTOOLS_THEME_LIGHT</option>
+					<option value="dark">MOD_ARTEONTOOLS_THEME_DARK</option>
+					<option value="auto">MOD_ARTEONTOOLS_THEME_AUTO</option>
+				</field>
+				<field name="color" type="list" label="MOD_ARTEONTOOLS_FIELD_COLOR" default="default">
+					<option value="default">MOD_ARTEONTOOLS_COLOR_DEFAULT</option>
+					<option value="blue">MOD_ARTEONTOOLS_COLOR_BLUE</option>
+					<option value="violet">MOD_ARTEONTOOLS_COLOR_VIOLET</option>
+					<option value="red">MOD_ARTEONTOOLS_COLOR_RED</option>
+					<option value="orange">MOD_ARTEONTOOLS_COLOR_ORANGE</option>
+					<option value="pink">MOD_ARTEONTOOLS_COLOR_PINK</option>
+					<option value="graphite">MOD_ARTEONTOOLS_COLOR_GRAPHITE</option>
+					<option value="custom">MOD_ARTEONTOOLS_COLOR_CUSTOM</option>
+				</field>
+				<field name="custom_color" type="color" label="MOD_ARTEONTOOLS_COLOR_CUSTOM" default="#1d4ed8" showon="color:custom" />
+				<field name="corners" type="list" label="MOD_ARTEONTOOLS_FIELD_CORNERS" default="rounded">
+					<option value="rounded">MOD_ARTEONTOOLS_CORNERS_ROUNDED</option>
+					<option value="square">MOD_ARTEONTOOLS_CORNERS_SQUARE</option>
+				</field>
+				<field name="text" type="list" label="MOD_ARTEONTOOLS_FIELD_TEXT" default="normal">
+					<option value="normal">MOD_ARTEONTOOLS_TEXT_NORMAL</option>
+					<option value="large">MOD_ARTEONTOOLS_TEXT_LARGE</option>
+				</field>
+				<field name="frame" type="list" label="MOD_ARTEONTOOLS_FIELD_FRAME" default="none">
+					<option value="none">MOD_ARTEONTOOLS_FRAME_NONE</option>
+					<option value="line">MOD_ARTEONTOOLS_FRAME_LINE</option>
+				</field>
+				<field name="height" type="number" label="MOD_ARTEONTOOLS_FIELD_HEIGHT" description="MOD_ARTEONTOOLS_FIELD_HEIGHT_DESC" default="640" min="200" max="3000" filter="integer" />
+				<field name="credit" type="radio" label="MOD_ARTEONTOOLS_FIELD_CREDIT" description="MOD_ARTEONTOOLS_FIELD_CREDIT_DESC" layout="joomla.form.field.radio.switcher" default="0">
+					<option value="0">JHIDE</option>
+					<option value="1">JSHOW</option>
+				</field>
+			</fieldset>
+			<fieldset name="advanced">
+				<field name="layout" type="modulelayout" label="JFIELD_ALT_LAYOUT_LABEL" class="form-select" validate="moduleLayout" />
+				<field name="moduleclass_sfx" type="textarea" label="COM_MODULES_FIELD_MODULECLASS_SFX_LABEL" rows="3" validate="CssIdentifier" />
+			</fieldset>
+		</fields>
+	</config>
+</extension>
