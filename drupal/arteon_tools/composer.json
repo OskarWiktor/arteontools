@@ -1,0 +1,13 @@
+{
+  "name": "drupal/arteon_tools",
+  "description": "Adds a block with a free converter, calculator or design tool from Arteon Tools.",
+  "type": "drupal-module",
+  "license": "GPL-2.0-or-later",
+  "homepage": "https://arteontools.com/widgets",
+  "support": {
+    "email": "contact@arteontools.com"
+  },
+  "require": {
+    "drupal/core": "^10.3 || ^11"
+  }
+}
