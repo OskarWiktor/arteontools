@@ -140,8 +140,8 @@ You can put any tool on a blog, a shop or a company website for free. On the too
 
 If you would rather pick the tool from a list than paste code, there are two free packages in this repository:
 
-- **[WordPress plugin](wordpress/arteon-tools-widgets)** with an "Arteon Tools widget" block, an `[arteon_tool]` shortcode and an Elementor widget. Download `arteon-tools-widgets-1.0.0.zip` from the [releases](../../releases) and upload it in Plugins, Add New Plugin, Upload Plugin.
-- **[Joomla module](joomla/mod_arteontools)** for Joomla 5 and 6. Download `mod_arteontools-1.0.0.zip` from the [releases](../../releases), install it in System, Install, Extensions, and add it in Site Modules.
+- **[WordPress plugin](wordpress/arteon-tools-widgets)** with an "Arteon Tools widget" block, an `[arteon_tool]` shortcode and an Elementor widget. Download [arteon-tools-widgets-1.0.0.zip](downloads/arteon-tools-widgets-1.0.0.zip) and upload it in Plugins, Add New Plugin, Upload Plugin.
+- **[Joomla module](joomla/mod_arteontools)** for Joomla 5 and 6. Download [mod_arteontools-1.0.0.zip](downloads/mod_arteontools-1.0.0.zip), install it in System, Install, Extensions, and add it in Site Modules.
 
 Both have the same settings as the code on the tool page. The link to Arteon Tools under the widget is off until you turn it on.
 
