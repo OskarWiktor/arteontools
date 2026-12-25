@@ -149,6 +149,7 @@ If you would rather pick the tool from a list than paste code, there are free pa
 - **[OpenCart module](opencart)** for OpenCart 4, as a file for the extension installer.
 - **[SPIP plugin](spip)** with an `<arteontools>` model for SPIP 4.4.
 - **[Bludit plugin](bludit)** with an `[arteontool]` code for Bludit 3.22.
+- **[CMSimple_XH plugin](cmsimple)** with a ready code for every tool, for CMSimple_XH 1.7 and 1.8.
 - **[PluXml plugin](pluxml)** with an `[arteontool]` code for articles and static pages, documented in French.
 - **[REDAXO addon](redaxo)** with an `[arteontool]` code for articles, documented in German.
 - **[baserCMS plugin](basercms)** with a short code for pages and blog posts, documented in Japanese.

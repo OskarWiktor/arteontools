@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+
+<!DOCTYPE teplad [
+
+	<!ELEMENT teplad (xml_url,name,date_update,version,date_version,coder,tags,url,compatibility,php_ver,license,descriptions,screenshots,logo) >
+		<!ELEMENT url (download_url,coder_url,demo_url) >
+		<!ELEMENT descriptions (description+) >
+		<!ELEMENT screenshots (screenshot*) >
+		
+		<!ELEMENT xml_url			(#PCDATA) >
+		<!ELEMENT name				(#PCDATA) >
+		<!ELEMENT date_update		(#PCDATA) >
+		<!ELEMENT version			(#PCDATA) >
+		<!ELEMENT date_version		(#PCDATA) >
+		<!ELEMENT coder				(#PCDATA) >
+		<!ELEMENT tags				(#PCDATA) >
+		<!ELEMENT compatibility		(#PCDATA) >
+		<!ELEMENT php_ver			(#PCDATA) >
+		<!ELEMENT license			(#PCDATA) >
+		<!ELEMENT logo				(#PCDATA) >
+		
+		<!ELEMENT download_url		(#PCDATA) >
+		<!ELEMENT coder_url			(#PCDATA) >
+		<!ELEMENT demo_url			(#PCDATA) >
+		<!ELEMENT description		(#PCDATA|br|ol|ul|li|i|b)* >
+		<!ELEMENT br					EMPTY >
+		<!ELEMENT ol					(li+) >
+		<!ELEMENT ul					(li+) >
+		<!ELEMENT li				(#PCDATA) >
+		<!ELEMENT i					(#PCDATA) >
+		<!ELEMENT b					(#PCDATA) >
+		<!ELEMENT screenshot		(#PCDATA) >
+		
+		<!ATTLIST teplad version CDATA	#REQUIRED >
+		<!ATTLIST name type	(plugin|template|addon) #REQUIRED >
+		<!ATTLIST description lang NMTOKEN	#REQUIRED >
+		<!ATTLIST screenshot view CDATA		#REQUIRED >
+]>
+
+<teplad version="1.1"><xml_url>https://raw.githubusercontent.com/OskarWiktor/arteontools/main/cmsimple/plugin_arteontools.xml</xml_url><name type="plugin">ArteonTools_XH</name><date_update>2026-12-25</date_update><version>1.0.0</version><date_version>2026-12-25</date_version><coder>ArteonTools</coder><tags>content,util</tags><url><download_url>https://github.com/OskarWiktor/arteontools/raw/main/downloads/arteontools-cmsimple-1.0.0.zip</download_url><coder_url>https://arteontools.com</coder_url><demo_url>https://arteontools.com/widgets</demo_url></url><compatibility>1.7+</compatibility><php_ver>7.4+</php_ver><license>MIT</license><descriptions><description lang="en">&lt;b&gt;Shows free tools from arteontools.com on your pages.&lt;/b&gt;&lt;br /&gt;You can add a unit converter, a word counter, a contrast checker and over 300 other tools.&lt;ul&gt;&lt;li&gt;Find a tool in the list and copy its code into the text of a page.&lt;/li&gt;&lt;li&gt;Set the colour, the light or dark scheme, the corners and the text size in the configuration.&lt;/li&gt;&lt;li&gt;Change a single tool in its own code.&lt;/li&gt;&lt;/ul&gt;The tools follow the language of the site and exist in 18 languages. You do not need an account or a key.</description><description lang="de">&lt;b&gt;Zeigt kostenlose Tools von arteontools.com auf deinen Seiten.&lt;/b&gt;&lt;br /&gt;Du kannst einen Einheitenumrechner, einen Wortzähler, einen Kontrast-Checker und über 270 weitere Tools einfügen.&lt;ul&gt;&lt;li&gt;Suche ein Tool in der Liste und kopiere seinen Code in den Text einer Seite.&lt;/li&gt;&lt;li&gt;Farbe, helles oder dunkles Schema, Ecken und Textgröße stellst du in der Konfiguration ein.&lt;/li&gt;&lt;li&gt;Ein einzelnes Tool änderst du in seinem eigenen Code.&lt;/li&gt;&lt;/ul&gt;Die Tools richten sich nach der Sprache der Website und sind in 18 Sprachen verfügbar. Ein Konto oder einen Schlüssel brauchst du nicht.</description></descriptions><screenshots><screenshot view="List of tools">https://raw.githubusercontent.com/OskarWiktor/arteontools/main/cmsimple/screenshot-tools.png</screenshot><screenshot view="Tool on a page">https://raw.githubusercontent.com/OskarWiktor/arteontools/main/cmsimple/screenshot-page.png</screenshot></screenshots><logo>https://raw.githubusercontent.com/OskarWiktor/arteontools/main/cmsimple/arteontools/icon.png</logo></teplad>
