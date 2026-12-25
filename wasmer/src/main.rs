@@ -1,5 +1,5 @@
 use std::io::{self, Write};
-use std::process::ExitCode;
+use std::process;
 
 use designcalc::{
     contrast, format_contrast, format_number, parse_color, parse_positive, print_pixels, unit_in_mm,
@@ -20,18 +20,17 @@ Examples:
 
 More tools: https://arteontools.com";
 
-fn main() -> ExitCode {
+fn main() {
     let args: Vec<String> = std::env::args().skip(1).collect();
     let args: Vec<&str> = args.iter().map(String::as_str).collect();
     match run(&args) {
+        // A closed pipe, as in `designcalc | head -1`, is not an error.
         Ok(text) => {
-            // A closed pipe, as in `designcalc | head -1`, is not an error.
             let _ = writeln!(io::stdout(), "{text}");
-            ExitCode::SUCCESS
         }
         Err(message) => {
             eprintln!("{message}");
-            ExitCode::from(2)
+            process::exit(2);
         }
     }
 }

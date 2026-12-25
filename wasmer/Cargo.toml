@@ -9,5 +9,4 @@ repository = "https://github.com/OskarWiktor/arteontools"
 
 [profile.release]
 lto = true
-strip = true
 opt-level = "s"
