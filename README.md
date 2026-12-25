@@ -151,6 +151,7 @@ If you would rather pick the tool from a list than paste code, there are free pa
 - **[Bludit plugin](bludit)** with an `[arteontool]` code for Bludit 3.22.
 - **[PluXml plugin](pluxml)** with an `[arteontool]` code for articles and static pages, documented in French.
 - **[REDAXO addon](redaxo)** with an `[arteontool]` code for articles, documented in German.
+- **[baserCMS plugin](basercms)** with a short code for pages and blog posts, documented in Japanese.
 - **[Redmine plugin](redmine)** with an `arteontool` wiki macro for Redmine 6 and 7.
 
 They have the same settings as the code on the tool page. The link to ArteonTools under the widget is off until you turn it on.

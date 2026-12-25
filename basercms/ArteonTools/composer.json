@@ -1,0 +1,15 @@
+{
+    "name": "arteontools/basercms-arteon-tools",
+    "description": "Shows free tools from arteontools.com in baserCMS pages and blog posts",
+    "homepage": "https://arteontools.com/ja/uijetto",
+    "type": "cakephp-plugin",
+    "license": "MIT",
+    "require": {
+        "php": ">=8.1"
+    },
+    "autoload": {
+        "psr-4": {
+            "ArteonTools\\": "src/"
+        }
+    }
+}
