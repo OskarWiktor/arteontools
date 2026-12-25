@@ -156,6 +156,7 @@ If you would rather pick the tool from a list than paste code, there are free pa
 - **[JetBrains plugin](jetbrains)** for WebStorm, PhpStorm, IntelliJ IDEA and other editors: insert a widget, convert px and rem, check contrast.
 - **[Godot addon](godot)** that finds text with too little contrast in the open scene.
 - **[Arduino and PlatformIO library](platformio)** that picks a readable text color for any background on a color display.
+- **[Tekton task](tekton)** that fails a CI pipeline when text and background colors have too little contrast.
 - **[Penpot plugin](penpot/print-size)** that creates boards in real paper sizes and shows how large the selected layers print.
 - **[Piwigo plugin](piwigo)** that shows the print size, aspect ratio and megapixels of each photo.
 - **[Vim plugin](vim)** for Vim and Neovim: convert px and rem, check contrast, insert a widget.

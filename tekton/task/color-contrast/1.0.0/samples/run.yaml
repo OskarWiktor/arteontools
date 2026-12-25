@@ -1,0 +1,13 @@
+---
+apiVersion: tekton.dev/v1
+kind: TaskRun
+metadata:
+  generateName: color-contrast-
+spec:
+  taskRef:
+    name: color-contrast
+  params:
+    - name: pairs
+      value:
+        - "#ffffff/#1d4ed8"
+        - "#767676/#ffffff"

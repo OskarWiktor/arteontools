@@ -1,0 +1,134 @@
+---
+apiVersion: tekton.dev/v1
+kind: Task
+metadata:
+  name: color-contrast
+  labels:
+    app.kubernetes.io/version: "1.0.0"
+  annotations:
+    tekton.dev/pipelines.minVersion: "0.50.0"
+    tekton.dev/categories: Code Quality
+    tekton.dev/tags: accessibility, lint, wcag
+    tekton.dev/displayName: Color contrast check
+    tekton.dev/platforms: linux/amd64,linux/arm64
+    artifacthub.io/category: integration-delivery
+    artifacthub.io/license: MIT
+    artifacthub.io/provider: ArteonTools
+    artifacthub.io/maintainers: |
+      - name: ArteonTools
+        email: contact@arteontools.com
+    artifacthub.io/links: |
+      - name: ArteonTools
+        url: https://arteontools.com
+      - name: Color contrast checker
+        url: https://arteontools.com/colours/palettes-contrast/color-contrast-checker
+      - name: source
+        url: https://github.com/OskarWiktor/arteontools/tree/main/tekton
+spec:
+  description: >-
+    Checks the contrast of text and background colors and fails the pipeline
+    when a pair does not meet the chosen WCAG level.
+  params:
+    - name: pairs
+      type: array
+      description: >-
+        Pairs written as TEXT/BACKGROUND in HTML notation, for example
+        "#ffffff/#1d4ed8" or "fff/000".
+    - name: level
+      type: string
+      description: WCAG level, AA or AAA.
+      default: AA
+    - name: text-size
+      type: string
+      description: >-
+        "normal", or "large" for text of at least 24 px, or 18.66 px in bold.
+      default: normal
+  results:
+    - name: lowest-contrast
+      description: The lowest contrast among the pairs, for example 4.54.
+    - name: failed
+      description: The number of pairs below the limit.
+  steps:
+    - name: check
+      image: docker.io/library/busybox:1.37
+      securityContext:
+        allowPrivilegeEscalation: false
+        runAsNonRoot: true
+        runAsUser: 65532
+        capabilities:
+          drop: ["ALL"]
+      computeResources:
+        requests:
+          cpu: 10m
+          memory: 16Mi
+      env:
+        - name: LEVEL
+          value: $(params.level)
+        - name: TEXT_SIZE
+          value: $(params.text-size)
+        - name: LOWEST_FILE
+          value: $(results.lowest-contrast.path)
+        - name: FAILED_FILE
+          value: $(results.failed.path)
+      args: ["$(params.pairs[*])"]
+      script: |
+        #!/bin/sh
+        set -eu
+
+        case "$LEVEL/$TEXT_SIZE" in
+          AA/normal) limit=4.5 ;;
+          AA/large) limit=3 ;;
+          AAA/normal) limit=7 ;;
+          AAA/large) limit=4.5 ;;
+          *) echo "Unknown level or text size: $LEVEL, $TEXT_SIZE" >&2; exit 2 ;;
+        esac
+
+        if [ "$#" -eq 0 ]; then
+          echo "Give at least one pair of colors." >&2
+          exit 2
+        fi
+
+        printf '%s\n' "$@" | awk -v limit="$limit" -v lowest_file="$LOWEST_FILE" -v failed_file="$FAILED_FILE" '
+          function channel(hex, position,   value) {
+            value = (index(digits, substr(hex, position, 1)) - 1) * 16
+            value = (value + index(digits, substr(hex, position + 1, 1)) - 1) / 255
+            return value <= 0.04045 ? value / 12.92 : exp(2.4 * log((value + 0.055) / 1.055))
+          }
+          function luminance(hex) {
+            return 0.2126 * channel(hex, 1) + 0.7152 * channel(hex, 3) + 0.0722 * channel(hex, 5)
+          }
+          function normalize(color) {
+            color = tolower(color)
+            gsub(/[ \t]/, "", color)
+            sub(/^#/, "", color)
+            if (color ~ /^[0-9a-f][0-9a-f][0-9a-f]$/)
+              color = substr(color, 1, 1) substr(color, 1, 1) substr(color, 2, 1) substr(color, 2, 1) substr(color, 3, 1) substr(color, 3, 1)
+            return length(color) == 6 && color !~ /[^0-9a-f]/ ? color : ""
+          }
+          BEGIN { digits = "0123456789abcdef"; lowest = 21; failed = 0 }
+          {
+            count = split($0, parts, "/")
+            text = normalize(parts[1])
+            background = normalize(parts[2])
+            if (count != 2 || text == "" || background == "") {
+              printf "Not a pair of colors: %s\n", $0 > "/dev/stderr"
+              invalid = 1
+              next
+            }
+            first = luminance(text) + 0.05
+            second = luminance(background) + 0.05
+            ratio = first > second ? first / second : second / first
+            passes = ratio >= limit
+            if (!passes) failed++
+            if (ratio < lowest) lowest = ratio
+            # Rounding up could show 4.50 for a pair that fails.
+            printf "%s  #%s on #%s  %.2f:1\n", passes ? "pass" : "FAIL", text, background, int(ratio * 100 + 0.0001) / 100
+          }
+          END {
+            if (invalid) exit 2
+            printf "%.2f", int(lowest * 100 + 0.0001) / 100 > lowest_file
+            printf "%d", failed > failed_file
+            printf "%d of %d pairs below %s:1\n", failed, NR, limit
+            if (failed) exit 1
+          }
+        '
