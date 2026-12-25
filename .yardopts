@@ -1,0 +1,7 @@
+--title "ArteonTools"
+--readme README.md
+--markup markdown
+--no-private
+jekyll/lib/**/*.rb
+-
+jekyll/README.md
