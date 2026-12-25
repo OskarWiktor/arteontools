@@ -155,6 +155,7 @@ If you would rather pick the tool from a list than paste code, there are free pa
 - **[Redmine plugin](redmine)** with an `arteontool` wiki macro for Redmine 6 and 7.
 - **[LibreOffice Calc extension](libreoffice)** with six functions for pixels, print sizes and colour contrast.
 - **[LaTeX package](latex/contrastcheck)** that checks the contrast of text and background colours.
+- **[Haxe library](haxe)** that builds the widget HTML for the JavaScript, PHP, Python and Neko targets.
 
 They have the same settings as the code on the tool page. The link to ArteonTools under the widget is off until you turn it on.
 

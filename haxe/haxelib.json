@@ -1,0 +1,11 @@
+{
+  "name": "arteontools",
+  "url": "https://arteontools.com",
+  "license": "MIT",
+  "tags": ["web", "html", "widget", "embed", "calculator"],
+  "description": "Embed free tools from ArteonTools on your website: unit converters, a px to rem calculator, a colour contrast checker, a word counter and more than 300 others in up to 18 languages.",
+  "version": "1.0.0",
+  "classPath": "src",
+  "releasenote": "First release",
+  "contributors": ["arteontools"]
+}
