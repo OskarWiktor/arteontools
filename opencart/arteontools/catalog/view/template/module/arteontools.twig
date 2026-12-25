@@ -1,0 +1,12 @@
+<div class="arteon-tools-widget mb-4">
+  {% if heading %}
+    <h2>{{ heading|e }}</h2>
+  {% endif %}
+  <div lang="{{ locale }}" dir="{{ direction }}">
+    <iframe src="{{ src|e }}" title="{{ title|e }}" data-arteon-embed loading="lazy" allow="clipboard-write" style="{{ style|e }}"></iframe>
+    {% if credit %}
+      <p style="margin:8px 0 0;font-size:14px">{{ credit_before|e }}<a href="{{ link|e }}">{{ brand|e }}</a>{{ credit_after|e }}</p>
+    {% endif %}
+  </div>
+  <script src="{{ script|e }}" defer></script>
+</div>

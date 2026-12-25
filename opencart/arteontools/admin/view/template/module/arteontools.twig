@@ -1,0 +1,162 @@
+{{ header }}{{ column_left }}
+{% macro select(name, label, choices, selected) %}
+  <div class="row mb-3">
+    <label for="input-{{ name }}" class="col-sm-2 col-form-label">{{ label }}</label>
+    <div class="col-sm-10">
+      <select name="{{ name }}" id="input-{{ name }}" class="form-select">
+        {% for choice in choices %}
+          <option value="{{ choice.value }}"{% if choice.value == selected %} selected{% endif %}>{{ choice.text }}</option>
+        {% endfor %}
+      </select>
+      <div id="error-{{ name }}" class="invalid-feedback"></div>
+    </div>
+  </div>
+{% endmacro %}
+{% macro toggle(name, label, checked, help) %}
+  <div class="row mb-3">
+    <label for="input-{{ name }}" class="col-sm-2 col-form-label">{{ label }}</label>
+    <div class="col-sm-10">
+      <div class="form-check form-switch form-switch-lg">
+        <input type="hidden" name="{{ name }}" value="0"/>
+        <input type="checkbox" name="{{ name }}" value="1" id="input-{{ name }}" class="form-check-input"{% if checked %} checked{% endif %}/>
+      </div>
+      {% if help %}<div class="form-text">{{ help }}</div>{% endif %}
+    </div>
+  </div>
+{% endmacro %}
+<div id="content">
+  <div class="page-header">
+    <div class="container-fluid">
+      <div class="float-end">
+        <button type="submit" form="form-module" data-bs-toggle="tooltip" title="{{ button_save }}" class="btn btn-primary"><i class="fa-solid fa-save"></i></button>
+        <a href="{{ back }}" data-bs-toggle="tooltip" title="{{ button_back }}" class="btn btn-light"><i class="fa-solid fa-reply"></i></a></div>
+      <h1>{{ heading_title }}</h1>
+      <ol class="breadcrumb">
+        {% for breadcrumb in breadcrumbs %}
+          <li class="breadcrumb-item"><a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a></li>
+        {% endfor %}
+      </ol>
+    </div>
+  </div>
+  <div class="container-fluid">
+    <div class="card">
+      <div class="card-header"><i class="fa-solid fa-pencil"></i> {{ text_edit }}</div>
+      <div class="card-body">
+        <form id="form-module" action="{{ save }}" method="post" data-oc-toggle="ajax">
+          <div class="row mb-3 required">
+            <label for="input-name" class="col-sm-2 col-form-label">{{ entry_name }}</label>
+            <div class="col-sm-10">
+              <input type="text" name="name" value="{{ name }}" placeholder="{{ entry_name }}" id="input-name" class="form-control"/>
+              <div id="error-name" class="invalid-feedback"></div>
+            </div>
+          </div>
+          <div class="row mb-3">
+            <label for="input-locale" class="col-sm-2 col-form-label">{{ entry_locale }}</label>
+            <div class="col-sm-10">
+              <select name="locale" id="input-locale" class="form-select">
+                <option value="">{{ text_store_language }}</option>
+                {% for item in locales %}
+                  <option value="{{ item.code }}"{% if item.code == locale %} selected{% endif %}>{{ item.name }}</option>
+                {% endfor %}
+              </select>
+              <div id="error-locale" class="invalid-feedback"></div>
+              <div class="form-text">{{ help_locale }}</div>
+            </div>
+          </div>
+          <div class="row mb-3">
+            <label for="input-search" class="col-sm-2 col-form-label">{{ entry_search }}</label>
+            <div class="col-sm-10"><input type="search" id="input-search" placeholder="{{ entry_search }}" autocomplete="off" class="form-control"/></div>
+          </div>
+          <div class="row mb-3 required">
+            <label for="input-tool" class="col-sm-2 col-form-label">{{ entry_tool }}</label>
+            <div class="col-sm-10">
+              <select name="tool" id="input-tool" class="form-select"></select>
+              <div id="error-tool" class="invalid-feedback"></div>
+              <div class="form-text">{{ help_tool|format(gallery) }}</div>
+            </div>
+          </div>
+          {% for language in languages %}
+            <div class="row mb-3">
+              <label for="input-heading-{{ language.language_id }}" class="col-sm-2 col-form-label">{{ entry_heading }}</label>
+              <div class="col-sm-10">
+                <div class="input-group">
+                  <div class="input-group-text"><img src="{{ language.image }}" title="{{ language.name }}" alt="{{ language.name }}"/></div>
+                  <input type="text" name="heading[{{ language.language_id }}]" value="{{ heading[language.language_id] }}" id="input-heading-{{ language.language_id }}" class="form-control"/>
+                </div>
+                <div class="form-text">{{ help_heading }}</div>
+              </div>
+            </div>
+          {% endfor %}
+          {{ _self.select('theme', entry_theme, choices.theme, theme) }}
+          {{ _self.select('color', entry_color, choices.color, color) }}
+          <div class="row mb-3" id="row-hex">
+            <label for="input-hex" class="col-sm-2 col-form-label">{{ entry_hex }}</label>
+            <div class="col-sm-10">
+              <input type="text" name="hex" value="{{ hex }}" id="input-hex" maxlength="7" class="form-control"/>
+              <div id="error-hex" class="invalid-feedback"></div>
+              <div class="form-text">{{ help_hex }}</div>
+            </div>
+          </div>
+          {{ _self.select('corners', entry_corners, choices.corners, corners) }}
+          {{ _self.select('text', entry_text, choices.text, text) }}
+          <div class="row mb-3">
+            <label for="input-height" class="col-sm-2 col-form-label">{{ entry_height }}</label>
+            <div class="col-sm-10">
+              <input type="number" name="height" value="{{ height }}" min="{{ height_min }}" max="{{ height_max }}" id="input-height" class="form-control"/>
+              <div id="error-height" class="invalid-feedback"></div>
+              <div class="form-text">{{ help_height|format(height_min, height_max) }}</div>
+            </div>
+          </div>
+          {{ _self.toggle('border', entry_border, border, '') }}
+          {{ _self.toggle('credit', entry_credit, credit, help_credit) }}
+          {{ _self.toggle('status', entry_status, status, '') }}
+          <input type="hidden" name="module_id" value="{{ module_id }}" id="input-module-id"/>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+<script type="application/json" id="arteontools-catalog">{{ tools }}</script>
+<script type="text/javascript"><!--
+(function () {
+  var catalog = JSON.parse(document.getElementById('arteontools-catalog').textContent);
+  var locale = document.getElementById('input-locale');
+  var search = document.getElementById('input-search');
+  var tool = document.getElementById('input-tool');
+  var color = document.getElementById('input-color');
+  var chosen = {{ tool|json_encode|raw }};
+
+  function addOption(value, text) {
+    tool.add(new Option(text, value, false, value !== '' && value === chosen));
+  }
+
+  // The chosen tool stays on the list, also when it does not match the searched text.
+  function fillTools() {
+    var words = search.value.trim().toLowerCase().split(/\s+/);
+    var tools = catalog[locale.value || 'en'].filter(function (item) {
+      var name = (item[1] + ' ' + item[0]).toLowerCase();
+
+      return item[0] === chosen || words.every(function (word) { return name.indexOf(word) !== -1; });
+    });
+
+    tool.options.length = 0;
+    addOption('', tools.length ? {{ text_choose_tool|json_encode|raw }} : {{ text_no_match|json_encode|raw }});
+    tools.forEach(function (item) { addOption(item[0], item[1]); });
+  }
+
+  function toggleHex() {
+    document.getElementById('row-hex').style.display = color.value === 'custom' ? '' : 'none';
+  }
+
+  tool.addEventListener('change', function () { chosen = tool.value; });
+  locale.addEventListener('change', fillTools);
+  search.addEventListener('input', fillTools);
+  // Enter in the search field would send the whole form.
+  search.addEventListener('keydown', function (event) { if (event.key === 'Enter') event.preventDefault(); });
+  color.addEventListener('change', toggleHex);
+
+  fillTools();
+  toggleHex();
+})();
+//--></script>
+{{ footer }}
