@@ -1,0 +1,121 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{contrastcheck}
+\usepackage{booktabs}
+\usepackage[colorlinks,urlcolor=linkblue,linkcolor=linkblue]{hyperref}
+\definecolor{linkblue}{HTML}{1D4ED8}
+\definecolor{grey}{HTML}{767676}
+\definecolor{palegrey}{HTML}{777777}
+\definecolor{leaf}{HTML}{0B5D3B}
+\definecolor{mint}{HTML}{E8F5EE}
+\newcommand\cs[1]{\texttt{\textbackslash #1}}
+\newcommand\cmd[1]{\paragraph{\normalfont\ttfamily #1}\mbox{}\\}
+\setlength\parindent{0pt}
+\setlength\parskip{6pt}
+\title{The \texttt{contrastcheck} package\\[4pt]
+  \large Check the WCAG contrast of text and background colours}
+\author{ArteonTools\\ \url{https://arteontools.com}}
+\date{Version 1.0.0, 2026-12-25}
+\begin{document}
+\maketitle
+
+Text is easy to read only when its colour differs enough from the background.
+The Web Content Accessibility Guidelines (WCAG) measure that difference as a
+contrast ratio from 1:1 to 21:1. This package calculates the ratio for colours
+known to \texttt{xcolor}, prints it, and writes a warning to the log when a pair
+is too weak. It works with pdf\LaTeX, Lua\LaTeX{} and Xe\LaTeX.
+
+\section{Quick start}
+
+\begin{verbatim}
+\usepackage{contrastcheck}
+\definecolor{brand}{HTML}{777777}
+\contrastcheck{brand}{white}
+\end{verbatim}
+
+The page does not change, and the log shows this warning:
+
+\begin{verbatim}
+Package contrastcheck Warning: The contrast of `brand' on `white'
+is 4.47:1 on line 5. Level AA needs at least 4.5:1.
+\end{verbatim}
+
+\section{Commands}
+
+Each colour can be a name or an \texttt{xcolor} expression such as
+\texttt{red!50!blue}. The text colour always comes first.
+
+\cmd{\cs{contrastcheck}[\textit{options}]\{\textit{text}\}\{\textit{background}\}}
+Warns when the pair does not reach the chosen level. It prints nothing.
+
+\cmd{\cs{contrastratio}\{\textit{text}\}\{\textit{background}\}}
+Prints the ratio with up to two decimals. The value is cut, not rounded, so a
+pair that just misses a limit is never shown as if it reached it.
+For example, \texttt{\cs{contrastratio}\{black\}\{white\}} gives
+\contrastratio{black}{white}.
+
+\cmd{\cs{contrastlevel}\{\textit{text}\}\{\textit{background}\}}
+Prints the level: AAA, AA, AA Large or Fail.
+
+\cmd{\cs{contrastsample}[\textit{label}]\{\textit{text}\}\{\textit{background}\}}
+Prints a sample of the pair with its ratio and level:
+\contrastsample[Leaf on mint]{leaf}{mint} \contrastsample{white}{linkblue}
+
+\cmd{\cs{contrasttextcolor}\{\textit{name}\}\{\textit{background}\}}
+Defines the colour \textit{name} as black or white, whichever is easier to
+read on the background. It is handy for coloured table headers and boxes.
+
+\cmd{\cs{contrastsetup}\{\textit{options}\}}
+Changes the options in the middle of a document.
+
+\section{Options}
+
+Options go to \cs{usepackage}, \cs{contrastsetup} or \cs{contrastcheck}.
+
+\begin{tabular}{@{}lll@{}}
+\toprule
+Option & Values & Default \\
+\midrule
+\texttt{level}  & \texttt{AAA}, \texttt{AA}, \texttt{AA Large} & \texttt{AA} \\
+\texttt{strict} & \texttt{true} turns the warning into an error & \texttt{false} \\
+\bottomrule
+\end{tabular}
+
+\section{What the levels mean}
+
+\begin{tabular}{@{}lll@{}}
+\toprule
+Level & Lowest ratio & Sample \\
+\midrule
+AAA & 7:1 & \contrastsample{leaf}{white} \\
+AA & 4.5:1 & \contrastsample{grey}{white} \\
+AA Large & 3:1 & \contrastsample{palegrey}{white} \\
+Fail & below 3:1 & \contrastsample{orange}{white} \\
+\bottomrule
+\end{tabular}
+
+AA Large is enough only for large text, which WCAG sets at 18\,pt, or 14\,pt in
+bold. The formula comes from \href{https://www.w3.org/TR/WCAG22/#dfn-contrast-ratio}{WCAG 2.2}.
+
+\section{Limits}
+
+WCAG defines contrast for sRGB colours on a screen. The package converts CMYK
+and grey colours with the simple rules built into \texttt{xcolor}, so for print
+the ratio is an estimate. Transparent colours are not taken into account.
+
+\section{Related tools}
+
+The \href{https://ctan.org/pkg/ninecolors}{\texttt{ninecolors}} package offers
+ready palettes with known contrast. To try colours in a browser and find the
+nearest shade that passes, use the
+\href{https://arteontools.com/colours/palettes-contrast/color-contrast-checker}{contrast checker on ArteonTools}.
+
+\section{Licence}
+
+The package is distributed under the LaTeX Project Public License, version 1.3c
+or later. You can report problems at
+\url{https://github.com/OskarWiktor/arteontools/issues}.
+
+\end{document}

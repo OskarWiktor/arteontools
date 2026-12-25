@@ -153,6 +153,8 @@ If you would rather pick the tool from a list than paste code, there are free pa
 - **[REDAXO addon](redaxo)** with an `[arteontool]` code for articles, documented in German.
 - **[baserCMS plugin](basercms)** with a short code for pages and blog posts, documented in Japanese.
 - **[Redmine plugin](redmine)** with an `arteontool` wiki macro for Redmine 6 and 7.
+- **[LibreOffice Calc extension](libreoffice)** with six functions for pixels, print sizes and colour contrast.
+- **[LaTeX package](latex/contrastcheck)** that checks the contrast of text and background colours.
 
 They have the same settings as the code on the tool page. The link to ArteonTools under the widget is off until you turn it on.
 

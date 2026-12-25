@@ -1,0 +1,171 @@
+%% contrastcheck.sty
+%% Copyright 2026 ArteonTools
+%%
+%% This work may be distributed and/or modified under the conditions of
+%% the LaTeX Project Public License, either version 1.3c of this license
+%% or (at your option) any later version. The latest version of this
+%% license is in https://www.latex-project.org/lppl.txt and version 1.3c
+%% or later is part of all distributions of LaTeX version 2008-05-04 or
+%% later.
+%%
+%% This work has the LPPL maintenance status `maintained'.
+%% The Current Maintainer of this work is ArteonTools.
+%%
+%% This work consists of the files contrastcheck.sty,
+%% contrastcheck-doc.tex and the derived file contrastcheck-doc.pdf.
+\NeedsTeXFormat{LaTeX2e}[2022-06-01]
+\RequirePackage{xcolor}
+\ProvidesExplPackage{contrastcheck}{2026-12-25}{1.0.0}
+  {Check the WCAG contrast of text and background colours}
+
+\msg_new:nnn { contrastcheck } { low-contrast }
+  {
+    The~contrast~of~`#1'~on~`#2'~is~#3:1~\msg_line_context:. \\
+    Level~#4~needs~at~least~
+    \prop_item:Nn \c__contrastcheck_minimum_prop {#4} :1.
+  }
+\msg_new:nnn { contrastcheck } { bad-level }
+  { Unknown~level~`#1'.~Use~AAA,~AA~or~AA~Large. }
+
+\cs_generate_variant:Nn \prop_item:Nn { NV }
+\cs_generate_variant:Nn \fp_set:Nn { Nx }
+
+\fp_new:N \l__contrastcheck_first_fp
+\fp_new:N \l__contrastcheck_second_fp
+\fp_new:N \l__contrastcheck_ratio_fp
+\tl_new:N \l__contrastcheck_model_tl
+\tl_new:N \l__contrastcheck_spec_tl
+\tl_new:N \l__contrastcheck_shown_tl
+\tl_new:N \l__contrastcheck_level_tl
+\bool_new:N \l__contrastcheck_strict_bool
+
+\prop_const_from_keyval:Nn \c__contrastcheck_minimum_prop
+  { AAA = 7 , AA = 4.5 , AA~Large = 3 }
+
+\keys_define:nn { contrastcheck }
+  {
+    level .code:n =
+      {
+        \prop_if_in:NnTF \c__contrastcheck_minimum_prop {#1}
+          { \tl_set:Nn \l__contrastcheck_level_tl {#1} }
+          { \msg_error:nnn { contrastcheck } { bad-level } {#1} }
+      } ,
+    level .initial:n = AA ,
+    level .value_required:n = true ,
+    strict .bool_set:N = \l__contrastcheck_strict_bool ,
+    strict .initial:n = false ,
+    strict .default:n = true ,
+  }
+\ProcessKeyOptions [ contrastcheck ]
+
+\NewDocumentCommand \contrastsetup { m }
+  { \keys_set:nn { contrastcheck } {#1} }
+
+% Relative luminance of one sRGB channel in the range 0 to 1.
+\cs_new:Npn \__contrastcheck_linear:n #1
+  { ( (#1) <= 0.04045 ? (#1) / 12.92 : ( ( (#1) + 0.055 ) / 1.055 ) ** 2.4 ) }
+\cs_new:Npn \__contrastcheck_luminance:w #1 , #2 , #3 \q_stop
+  {
+    0.2126 * \__contrastcheck_linear:n {#1}
+    + 0.7152 * \__contrastcheck_linear:n {#2}
+    + 0.0722 * \__contrastcheck_linear:n {#3}
+  }
+
+\cs_new_protected:Npn \__contrastcheck_set_luminance:Nn #1#2
+  {
+    \extractcolorspecs {#2} \l__contrastcheck_model_tl \l__contrastcheck_spec_tl
+    \exp_args:NVV \convertcolorspec
+      \l__contrastcheck_model_tl \l__contrastcheck_spec_tl
+      { rgb } \l__contrastcheck_spec_tl
+    \fp_set:Nx #1
+      { \exp_after:wN \__contrastcheck_luminance:w \l__contrastcheck_spec_tl \q_stop }
+  }
+
+% Results are cut to two decimals, never rounded up, so that a pair which
+% just misses a limit is not shown as if it reached it.
+\cs_new_protected:Npn \__contrastcheck_measure:nn #1#2
+  {
+    \__contrastcheck_set_luminance:Nn \l__contrastcheck_first_fp {#1}
+    \__contrastcheck_set_luminance:Nn \l__contrastcheck_second_fp {#2}
+    \fp_set:Nn \l__contrastcheck_ratio_fp
+      {
+        ( max ( \l__contrastcheck_first_fp , \l__contrastcheck_second_fp ) + 0.05 )
+        / ( min ( \l__contrastcheck_first_fp , \l__contrastcheck_second_fp ) + 0.05 )
+      }
+    \tl_set:Nx \l__contrastcheck_shown_tl
+      { \fp_eval:n { trunc ( round ( \l__contrastcheck_ratio_fp , 6 ) , 2 ) } }
+  }
+\cs_new:Npn \__contrastcheck_level:
+  {
+    \fp_compare:nNnTF \l__contrastcheck_ratio_fp < { 3 } { Fail }
+      {
+        \fp_compare:nNnTF \l__contrastcheck_ratio_fp < { 4.5 } { AA~Large }
+          { \fp_compare:nNnTF \l__contrastcheck_ratio_fp < { 7 } { AA } { AAA } }
+      }
+  }
+\cs_new_protected:Npn \__contrastcheck_report:nn #1#2
+  {
+    \fp_compare:nT
+      {
+        \l__contrastcheck_ratio_fp <
+        \prop_item:NV \c__contrastcheck_minimum_prop \l__contrastcheck_level_tl
+      }
+      {
+        \bool_if:NTF \l__contrastcheck_strict_bool
+          { \msg_error:nnxxxx } { \msg_warning:nnxxxx }
+          { contrastcheck } { low-contrast }
+          { \tl_to_str:n {#1} } { \tl_to_str:n {#2} }
+          { \l__contrastcheck_shown_tl } { \l__contrastcheck_level_tl }
+      }
+  }
+
+\NewDocumentCommand \contrastratio { m m }
+  {
+    \group_begin:
+      \__contrastcheck_measure:nn {#1} {#2}
+      \l__contrastcheck_shown_tl
+    \group_end:
+  }
+\NewDocumentCommand \contrastlevel { m m }
+  {
+    \group_begin:
+      \__contrastcheck_measure:nn {#1} {#2}
+      \__contrastcheck_level:
+    \group_end:
+  }
+\NewDocumentCommand \contrastcheck { O{} m m }
+  {
+    \group_begin:
+      \keys_set:nn { contrastcheck } {#1}
+      \__contrastcheck_measure:nn {#2} {#3}
+      \__contrastcheck_report:nn {#2} {#3}
+    \group_end:
+    \ignorespaces
+  }
+\NewDocumentCommand \contrasttextcolor { m m }
+  {
+    \group_begin:
+      \__contrastcheck_measure:nn { black } {#2}
+      \fp_set_eq:NN \l_tmpa_fp \l__contrastcheck_ratio_fp
+      \__contrastcheck_measure:nn { white } {#2}
+      \fp_compare:nNnTF \l_tmpa_fp < \l__contrastcheck_ratio_fp
+        { \tl_gset:Nn \g_tmpa_tl { white } }
+        { \tl_gset:Nn \g_tmpa_tl { black } }
+    \group_end:
+    \exp_args:NnV \colorlet {#1} \g_tmpa_tl
+    \ignorespaces
+  }
+\NewDocumentCommand \contrastsample { O{} m m }
+  {
+    \group_begin:
+      \__contrastcheck_measure:nn {#2} {#3}
+      \colorbox {#3}
+        {
+          \textcolor {#2}
+            {
+              \tl_if_blank:nF {#1} { #1 \c_space_tl }
+              \l__contrastcheck_shown_tl :1 \c_space_tl \__contrastcheck_level:
+            }
+        }
+    \group_end:
+  }
