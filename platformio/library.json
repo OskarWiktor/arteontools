@@ -1,0 +1,27 @@
+{
+  "$schema": "https://raw.githubusercontent.com/platformio/platformio-core/develop/platformio/assets/schema/library.json",
+  "name": "ColorContrast",
+  "version": "1.0.0",
+  "description": "Picks a readable text color for any background on a color display and measures contrast according to WCAG. Works with RGB565 and 24-bit colors and needs no display driver.",
+  "keywords": ["display", "tft", "color", "contrast", "accessibility", "rgb565"],
+  "homepage": "https://arteontools.com/colours/palettes-contrast/color-contrast-checker",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/OskarWiktor/arteontools.git"
+  },
+  "authors": [
+    {
+      "name": "ArteonTools",
+      "email": "contact@arteontools.com",
+      "url": "https://arteontools.com",
+      "maintainer": true
+    }
+  ],
+  "license": "MIT",
+  "frameworks": "*",
+  "platforms": "*",
+  "headers": "ColorContrast.h",
+  "export": {
+    "include": ["src", "examples", "library.json", "library.properties", "README.md", "LICENSE"]
+  }
+}
