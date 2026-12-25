@@ -1,0 +1,28 @@
+{
+	"plugin-data":
+	{
+		"name": "ArteonTools",
+		"description": "Shows a free tool from arteontools.com in a page, such as a unit converter, a character counter or a contrast checker."
+	},
+	"arteontools-shortcode-help": "Choose a tool, copy the code and paste it into a page.",
+	"arteontools-search": "Search tools",
+	"arteontools-tool": "Tool",
+	"arteontools-code": "Code for the page",
+	"arteontools-look": "Look of all tools",
+	"arteontools-theme": "Theme",
+	"arteontools-theme-light": "Light",
+	"arteontools-theme-dark": "Dark",
+	"arteontools-theme-auto": "Follow the visitor's device",
+	"arteontools-color": "Color",
+	"arteontools-color-help": "Use default, blue, violet, red, orange, pink, graphite or a code such as 1a73e8.",
+	"arteontools-corners": "Corners",
+	"arteontools-corners-rounded": "Rounded",
+	"arteontools-corners-square": "Square",
+	"arteontools-text": "Text size",
+	"arteontools-text-normal": "Normal",
+	"arteontools-text-large": "Large",
+	"arteontools-border": "Frame line",
+	"arteontools-credit": "Link to ArteonTools below the tool",
+	"arteontools-yes": "Yes",
+	"arteontools-no": "No"
+}
