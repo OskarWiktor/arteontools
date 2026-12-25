@@ -1,0 +1,93 @@
+{{- $data := false -}}
+{{- if ge hugo.Version "0.156.0" -}}
+  {{- $data = hugo.Data.arteontools -}}
+{{- else -}}
+  {{- $data = site.Data.arteontools -}}
+{{- end -}}
+{{- $where := .position | default .page.Path -}}
+{{- $opts := .opts -}}
+
+{{- range $name, $_ := $opts -}}
+  {{- if not (in (slice "tool" "lang" "theme" "color" "corners" "text" "border" "height" "credit") $name) -}}
+    {{- errorf "arteontool: unknown option %q: %s" $name $where -}}
+  {{- end -}}
+{{- end -}}
+
+{{- $slug := lower (trim (string ($opts.tool | default "")) " ") -}}
+{{- $asked := lower (trim (string ($opts.lang | default "")) " ") -}}
+{{- if and $asked (not (index $data.locales $asked)) -}}
+  {{- errorf "arteontool: unknown language %q: %s" $asked $where -}}
+{{- end -}}
+
+{{- /* The asked language, then the page language, then English. */ -}}
+{{- $pageLang := index (split (lower .page.Language.Lang) "-") 0 -}}
+{{- $lang := "" -}}
+{{- $tool := false -}}
+{{- if $slug -}}
+  {{- range slice $asked $pageLang "en" -}}
+    {{- if and . (not $tool) -}}
+      {{- with index $data.locales . -}}
+        {{- with index .tools $slug -}}{{- $tool = . -}}{{- end -}}
+      {{- end -}}
+      {{- if $tool -}}{{- $lang = . -}}{{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+
+{{- if not $tool -}}
+  {{- errorf "arteontool: unknown tool %q, the names are on https://arteontools.com/widgets: %s" $slug $where -}}
+{{- else -}}
+  {{- $allowed := dict
+    "theme" (slice "light" "dark" "auto")
+    "color" (slice "default" "blue" "violet" "red" "orange" "pink" "graphite")
+    "corners" (slice "rounded" "square")
+    "text" (slice "normal" "large")
+  -}}
+  {{- $query := slice -}}
+  {{- $square := false -}}
+  {{- range $name, $values := $allowed -}}
+    {{- $value := lower (trim (string (index $opts $name | default (index $values 0))) " ") -}}
+    {{- if and (eq $name "color") (findRE `^#?[0-9a-f]{6}$` $value) -}}
+      {{- $query = $query | append $name (strings.TrimPrefix "#" $value) -}}
+    {{- else if not (in $values $value) -}}
+      {{- errorf "arteontool: %s %q, use one of %s: %s" $name $value (delimit $values ", ") $where -}}
+    {{- else if ne $value (index $values 0) -}}
+      {{- $query = $query | append $name $value -}}
+      {{- if eq $value "square" -}}{{- $square = true -}}{{- end -}}
+    {{- end -}}
+  {{- end -}}
+
+  {{- $height := 640 -}}
+  {{- with $opts.height -}}
+    {{- $raw := string . -}}
+    {{- if not (findRE `^[0-9]{3,4}$` $raw) -}}
+      {{- errorf "arteontool: height %q, use a number from 200 to 3000: %s" $raw $where -}}
+    {{- else -}}
+      {{- $height = int (strings.TrimLeft "0" $raw) -}}
+      {{- if or (lt $height 200) (gt $height 3000) -}}
+        {{- errorf "arteontool: height %q, use a number from 200 to 3000: %s" $raw $where -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+
+  {{- $src := printf "%s/embed/%s/%s" $data.origin $lang $slug -}}
+  {{- if $query -}}{{- $src = printf "%s?%s" $src (querify $query) -}}{{- end -}}
+  {{- $width := "100%" -}}
+  {{- $border := "border:0" -}}
+  {{- if eq (string $opts.border) "true" -}}
+    {{- $width = "calc(100% - 2px)" -}}
+    {{- $border = printf "border:1px solid #c9ccc2;border-radius:%s" (cond $square "0" "12px") -}}
+  {{- end -}}
+  {{- $credit := site.Params.arteontools.credit | default false -}}
+  {{- if isset $opts "credit" -}}{{- $credit = eq (string $opts.credit) "true" -}}{{- end -}}
+
+<div class="arteon-tools-widget" lang="{{ $lang }}" dir="{{ cond (eq $lang "ar") "rtl" "ltr" }}">
+  <iframe src="{{ $src }}" title="{{ index $tool 0 }}" data-arteon-embed loading="lazy" allow="clipboard-write" style="{{ printf "display:block;width:%s;height:%dpx;%s" $width $height $border | safeCSS }}"></iframe>
+  {{- if $credit }}
+  {{- $parts := split (index $data.locales $lang).credit "{brand}" }}
+  <p class="arteon-tools-widget-credit" style="margin:8px 0 0;font-size:14px">{{ index $parts 0 }}<a href="{{ $data.origin }}{{ index $tool 1 }}">{{ $data.brand }}</a>{{ index $parts 1 }}</p>
+  {{- end }}
+</div>
+{{- /* A second copy of the height script on the page does nothing. */}}
+<script src="{{ $data.origin }}/embed.js" defer></script>
+{{- end -}}

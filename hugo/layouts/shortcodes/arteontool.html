@@ -1,0 +1,8 @@
+{{- /* Widget from arteontools.com. Options: tool, lang, theme, color, corners, text, border, height, credit. */ -}}
+{{- $opts := dict -}}
+{{- if .IsNamedParams -}}
+  {{- $opts = .Params -}}
+{{- else -}}
+  {{- $opts = dict "tool" (.Get 0) -}}
+{{- end -}}
+{{- partial "arteontools/widget.html" (dict "opts" $opts "page" .Page "position" .Position) -}}

@@ -1,4 +1,4 @@
-# Arteon Tools
+# ArteonTools
 
 Free tools for images, data, units, colours and text. All the work happens in your browser, so your files stay on your own device. You can also use the tools in AI assistants through a free MCP server and put them on your own website as widgets.
 
@@ -6,9 +6,9 @@ Free tools for images, data, units, colours and text. All the work happens in yo
 
 [English](https://arteontools.com) · [Polski](https://arteontools.com/pl) · [Deutsch](https://arteontools.com/de) · [Español](https://arteontools.com/es) · [Français](https://arteontools.com/fr) · [Português](https://arteontools.com/pt) · [Italiano](https://arteontools.com/it) · [Čeština](https://arteontools.com/cs) · [العربية](https://arteontools.com/ar) · [Bahasa Indonesia](https://arteontools.com/id) · [Türkçe](https://arteontools.com/tr) · [Ελληνικά](https://arteontools.com/el) · [Українська](https://arteontools.com/uk) · [Română](https://arteontools.com/ro) · [ไทย](https://arteontools.com/th) · [日本語](https://arteontools.com/ja) · [Tiếng Việt](https://arteontools.com/vi) · [हिन्दी](https://arteontools.com/hi)
 
-## What is Arteon Tools?
+## What is ArteonTools?
 
-Arteon Tools is a platform with more than 330 free tools for everyday work on files, numbers, colours and text. You can convert a photo from your phone to JPG, edit a camera RAW file, turn centimetres into pixels for print, check whether the colours on your website are easy to read or build an email signature for Gmail and Outlook.
+ArteonTools is a platform with more than 330 free tools for everyday work on files, numbers, colours and text. You can convert a photo from your phone to JPG, edit a camera RAW file, turn centimetres into pixels for print, check whether the colours on your website are easy to read or build an email signature for Gmail and Outlook.
 
 The site works in 18 languages. English, Polish, German, Spanish, French, Portuguese, Italian and Czech have the full catalogue. Arabic, Indonesian, Turkish, Greek, Ukrainian, Romanian, Thai, Japanese, Vietnamese and Hindi started in November 2026 with the print and screen converters and the Helios editor, and more tools follow. I write every language version separately for the people who read it, so a German page uses German examples instead of translated Polish ones.
 
@@ -95,7 +95,7 @@ This category builds company materials: an [email signature](https://arteontools
 
 [Helios](https://arteontools.com/advanced/helios) is a photo and RAW editor. It opens camera RAW files such as CR3 and NEF as well as phone photos in HEIC, lets you fix the light and colour and crop the picture, and saves the result as a JPG. Your project stays in your browser's storage, so your work survives closing the tab.
 
-## Arteon Tools in your AI assistant
+## ArteonTools in your AI assistant
 
 AI assistants handle words well, but they can slip up with arithmetic. My free MCP server lets Claude, ChatGPT, Mistral Vibe, Perplexity, Cursor, VS Code and other apps use the same code as the tools on the site.
 
@@ -144,7 +144,10 @@ If you would rather pick the tool from a list than paste code, there are free pa
 - **[Drupal module](drupal/arteon_tools)** for Drupal 10.3 and 11 with an "Arteon Tools widget" block. Download [arteon_tools-1.0.0.zip](downloads/arteon_tools-1.0.0.zip), unpack it into `modules/custom`, turn it on in Extend, and place the block in Structure, Block layout.
 - **[Joomla module](joomla/mod_arteontools)** for Joomla 5 and 6. Download [mod_arteontools-1.0.0.zip](downloads/mod_arteontools-1.0.0.zip), install it in System, Install, Extensions, and add it in Site Modules.
 
-They have the same settings as the code on the tool page. The link to Arteon Tools under the widget is off until you turn it on.
+- **[Hugo module](hugo)** with an `arteontool` shortcode for Hugo 0.120 or newer. Import `github.com/OskarWiktor/arteontools/hugo` in your site configuration.
+- **[Go package](arteonembed)** for your own Go programs and `html/template`. Install it with `go get github.com/OskarWiktor/arteontools/arteonembed`.
+
+They have the same settings as the code on the tool page. The link to ArteonTools under the widget is off until you turn it on.
 
 ## What's next?
 
@@ -164,4 +167,4 @@ If a tool you need is missing, open an issue as well and describe what it should
 
 ## About Arteon
 
-Arteon Tools is built by me, through my company [Arteon](https://www.arteonagency.pl), a studio from Poland that designs websites, e-commerce stores and graphics and takes care of SEO. More about the company and who is responsible for the tools is on the [about page](https://arteontools.com/about).
+ArteonTools is built by me, through my company [Arteon](https://www.arteonagency.pl), a studio from Poland that designs websites, e-commerce stores and graphics and takes care of SEO. More about the company and who is responsible for the tools is on the [about page](https://arteontools.com/about).
