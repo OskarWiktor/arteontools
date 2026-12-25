@@ -154,6 +154,7 @@ If you would rather pick the tool from a list than paste code, there are free pa
 - **[baserCMS plugin](basercms)** with a short code for pages and blog posts, documented in Japanese.
 - **[Redmine plugin](redmine)** with an `arteontool` wiki macro for Redmine 6 and 7.
 - **[JetBrains plugin](jetbrains)** for WebStorm, PhpStorm, IntelliJ IDEA and other editors: insert a widget, convert px and rem, check contrast.
+- **[Godot addon](godot)** that finds text with too little contrast in the open scene.
 - **[Penpot plugin](penpot/print-size)** that creates boards in real paper sizes and shows how large the selected layers print.
 - **[Piwigo plugin](piwigo)** that shows the print size, aspect ratio and megapixels of each photo.
 - **[Vim plugin](vim)** for Vim and Neovim: convert px and rem, check contrast, insert a widget.
