@@ -1,0 +1,45 @@
+plugins {
+    id 'java'
+    id 'org.jetbrains.intellij.platform' version '2.20.1'
+}
+
+group = 'com.arteontools'
+version = '1.0.0'
+
+repositories {
+    mavenCentral()
+    intellijPlatform {
+        defaultRepositories()
+    }
+}
+
+// Pass -PideDir=/path/to/ide to build and test against an installed IDE.
+def ideDir = providers.gradleProperty('ideDir')
+
+dependencies {
+    intellijPlatform {
+        if (ideDir.present) {
+            local(ideDir)
+        } else {
+            intellijIdeaCommunity('2024.3')
+        }
+        testFramework(org.jetbrains.intellij.platform.gradle.TestFrameworkType.Platform.INSTANCE)
+    }
+    testImplementation 'junit:junit:4.13.2'
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 21
+}
+
+intellijPlatform {
+    buildSearchableOptions = false
+    instrumentCode = false
+    pluginConfiguration {
+        ideaVersion {
+            sinceBuild = '243'
+            untilBuild = provider { null }
+        }
+    }
+}

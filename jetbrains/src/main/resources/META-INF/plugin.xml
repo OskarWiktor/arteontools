@@ -1,0 +1,43 @@
+<idea-plugin>
+    <id>com.arteontools.widgets</id>
+    <name>ArteonTools</name>
+    <vendor email="contact@arteontools.com" url="https://arteontools.com">ArteonTools</vendor>
+    <description><![CDATA[
+        <p>Three small helpers for people who write web pages.</p>
+        <ul>
+            <li><b>Insert a widget.</b> Search more than 300 free converters and calculators from
+                <a href="https://arteontools.com/widgets">arteontools.com</a>, choose one of 18 languages, set the theme and
+                color, and put the embed code at the caret.</li>
+            <li><b>Convert px to rem and rem to px.</b> Works on the value at the caret, on a selection and on many carets
+                at once. Set the root font size for the project in Settings, Tools, ArteonTools.</li>
+            <li><b>Check contrast.</b> Select a fragment with two hex colors to see their contrast ratio and the WCAG level.</li>
+        </ul>
+        <p>Conversions and contrast are calculated in the IDE, without a network connection. An inserted widget loads from
+            arteontools.com when a visitor opens your page. The link to the tool page under a widget is off by default.</p>
+        <p>The actions are in the Tools menu and in the editor context menu, under ArteonTools.</p>
+    ]]></description>
+    <change-notes><![CDATA[<p>1.0.0: the first version.</p>]]></change-notes>
+
+    <depends>com.intellij.modules.platform</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <projectConfigurable parentId="tools" id="com.arteontools.settings" displayName="ArteonTools"
+                             instance="com.arteontools.ide.ArteonToolsSettings"/>
+    </extensions>
+
+    <actions>
+        <group id="com.arteontools.menu" text="ArteonTools" popup="true">
+            <action id="com.arteontools.insertWidget" class="com.arteontools.ide.InsertWidgetAction"
+                    text="Insert Widget…" description="Choose a tool and insert its embed code"/>
+            <separator/>
+            <action id="com.arteontools.pxToRem" class="com.arteontools.ide.ConvertUnitsAction$ToRem"
+                    text="Convert px to rem" description="Convert px values at the caret or in the selection"/>
+            <action id="com.arteontools.remToPx" class="com.arteontools.ide.ConvertUnitsAction$ToPx"
+                    text="Convert rem to px" description="Convert rem values at the caret or in the selection"/>
+            <action id="com.arteontools.checkContrast" class="com.arteontools.ide.CheckContrastAction"
+                    text="Check Contrast of Selected Colors" description="Show the contrast ratio of two hex colors"/>
+            <add-to-group group-id="ToolsMenu" anchor="last"/>
+            <add-to-group group-id="EditorPopupMenu" anchor="last"/>
+        </group>
+    </actions>
+</idea-plugin>
