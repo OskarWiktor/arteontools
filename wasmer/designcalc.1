@@ -1,0 +1,53 @@
+.TH DESIGNCALC 1 "2026-12-25" "designcalc 1.0.1" "User Commands"
+.SH NAME
+designcalc \- color contrast, print sizes in pixels and rem units
+.SH SYNOPSIS
+.B designcalc contrast
+.I TEXT BACKGROUND
+.br
+.B designcalc pixels
+.I WIDTH HEIGHT UNIT DPI
+.br
+.B designcalc size
+.I WIDTH HEIGHT DPI
+.br
+.B designcalc rem
+.I PIXELS
+.RI [ BASE ]
+.br
+.B designcalc help
+.SH DESCRIPTION
+.B designcalc
+does a few calculations for people who prepare graphics and websites.
+It works on your computer and does not use the network.
+.SH COMMANDS
+.TP
+.BI contrast " TEXT BACKGROUND"
+Prints the contrast of two colors according to WCAG and the level for
+normal and large text.
+Write a color as #1d4ed8, 1d4ed8 or fff.
+Quote a color that starts with #, because the shell treats # as a comment.
+.TP
+.BI pixels " WIDTH HEIGHT UNIT DPI"
+Prints the number of pixels that a print needs.
+UNIT is mm, cm, in or pt.
+.TP
+.BI size " WIDTH HEIGHT DPI"
+Prints the print size of an image given in pixels, in centimeters and inches.
+.TP
+.BI rem " PIXELS \fR[\fPBASE\fR]\fP"
+Converts pixels to rem.
+BASE is 16 if you leave it out.
+.PP
+Numbers may use a decimal point or a decimal comma.
+.SH EXIT STATUS
+0 when the calculation succeeded, 2 when a value or a command is wrong.
+.SH EXAMPLES
+.nf
+designcalc contrast "#ffffff" "#1d4ed8"
+designcalc pixels 21 29.7 cm 300
+designcalc size 3000 2000 300
+designcalc rem 18
+.fi
+.SH SEE ALSO
+https://arteontools.com

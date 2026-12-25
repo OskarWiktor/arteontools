@@ -3,7 +3,7 @@
 A small command for people who prepare graphics and websites. It checks the contrast of two colors, converts paper sizes to pixels and back, and turns pixels into rem. It runs on your computer and sends nothing anywhere.
 
 ```shell
-wasmer run arteontools/designcalc -- contrast "#ffffff" "#1d4ed8"
+designcalc contrast "#ffffff" "#1d4ed8"
 ```
 
 ```
@@ -11,6 +11,11 @@ wasmer run arteontools/designcalc -- contrast "#ffffff" "#1d4ed8"
 Normal text: AA
 Large text: AAA
 ```
+
+## Install
+
+- From source with Rust 1.58 or newer: `cargo install --path .` in this folder.
+- Without installing, through [Wasmer](https://wasmer.io/arteontools/designcalc): `wasmer run arteontools/designcalc -- help`.
 
 ## Commands
 
@@ -24,14 +29,14 @@ Large text: AAA
 ## Examples
 
 ```shell
-wasmer run arteontools/designcalc -- pixels 21 29.7 cm 300
+designcalc pixels 21 29.7 cm 300
 # 2480 x 3508 px
 
-wasmer run arteontools/designcalc -- size 3000 2000 300
+designcalc size 3000 2000 300
 # 25.40 x 16.93 cm
 # 10.00 x 6.67 in
 
-wasmer run arteontools/designcalc -- rem 18
+designcalc rem 18
 # 1.125 rem
 ```
 
