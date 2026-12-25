@@ -160,6 +160,7 @@ If you would rather pick the tool from a list than paste code, there are free pa
 - **[LibreOffice Calc extension](libreoffice)** with six functions for pixels, print sizes and colour contrast.
 - **[LaTeX package](latex/contrastcheck)** that checks the contrast of text and background colours.
 - **[Haxe library](haxe)** that builds the widget HTML for the JavaScript, PHP, Python and Neko targets.
+- **[Anki deck](anki)** with paper sizes, envelopes, points, picas and pixels for print.
 - **[Racket package](racket)** that returns widgets as X-expressions or HTML.
 - **[D library](d)** for DUB, with the same options as the Go and Haxe packages.
 - **[SWI-Prolog pack](prolog/pack)** with a predicate and a grammar rule for `html_write`.
