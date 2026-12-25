@@ -1,0 +1,1 @@
+Menampilkan ukuran cetak setiap foto, rasio aspek, dan jumlah megapiksel

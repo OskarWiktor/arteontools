@@ -1,0 +1,1 @@
+Shows how large each photo can be printed, its aspect ratio and megapixels

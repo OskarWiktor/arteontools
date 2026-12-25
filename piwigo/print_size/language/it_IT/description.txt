@@ -1,0 +1,1 @@
+Mostra quanto grande si può stampare ogni foto, le sue proporzioni e i megapixel

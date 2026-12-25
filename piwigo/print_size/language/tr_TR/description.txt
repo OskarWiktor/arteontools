@@ -1,0 +1,1 @@
+Her fotoğrafın hangi boyutta basılabileceğini, en boy oranını ve megapikselini gösterir

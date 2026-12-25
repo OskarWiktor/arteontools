@@ -1,0 +1,1 @@
+Affiche la taille d’impression possible de chaque photo, son format et ses mégapixels

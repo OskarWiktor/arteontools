@@ -1,0 +1,1 @@
+Cho biết mỗi ảnh in được lớn cỡ nào, tỷ lệ khung hình và số megapixel

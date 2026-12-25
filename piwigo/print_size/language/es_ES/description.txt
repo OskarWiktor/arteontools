@@ -1,0 +1,1 @@
+Muestra a qué tamaño se puede imprimir cada foto, su proporción y sus megapíxeles
