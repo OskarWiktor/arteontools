@@ -1,0 +1,13 @@
+[package]
+name = "designcalc"
+version = "1.0.0"
+edition = "2024"
+description = "Color contrast, print sizes in pixels and rem units on the command line"
+license = "MIT"
+homepage = "https://arteontools.com"
+repository = "https://github.com/OskarWiktor/arteontools"
+
+[profile.release]
+lto = true
+strip = true
+opt-level = "s"

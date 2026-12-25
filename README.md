@@ -157,6 +157,7 @@ If you would rather pick the tool from a list than paste code, there are free pa
 - **[Godot addon](godot)** that finds text with too little contrast in the open scene.
 - **[Arduino and PlatformIO library](platformio)** that picks a readable text color for any background on a color display.
 - **[Tekton task](tekton)** that fails a CI pipeline when text and background colors have too little contrast.
+- **[Command line tool](wasmer)** for contrast, print sizes and rem, which runs on Wasmer.
 - **[Penpot plugin](penpot/print-size)** that creates boards in real paper sizes and shows how large the selected layers print.
 - **[Piwigo plugin](piwigo)** that shows the print size, aspect ratio and megapixels of each photo.
 - **[Vim plugin](vim)** for Vim and Neovim: convert px and rem, check contrast, insert a widget.

@@ -1,0 +1,19 @@
+[package]
+name = "arteontools/designcalc"
+version = "1.0.0"
+description = "Color contrast, print sizes in pixels and rem units on the command line"
+license = "MIT"
+license-file = "LICENSE"
+readme = "README.md"
+homepage = "https://arteontools.com"
+repository = "https://github.com/OskarWiktor/arteontools"
+entrypoint = "designcalc"
+
+[[module]]
+name = "designcalc"
+source = "target/wasm32-wasip1/release/designcalc.wasm"
+abi = "wasi"
+
+[[command]]
+name = "designcalc"
+module = "designcalc"
