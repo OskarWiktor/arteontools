@@ -1,0 +1,66 @@
+%%HP: T(3)A(D)F(.);
+@ DESIGN 1.0 - web and print design tools for the HP 48
+@ MIT licence, ArteonTools, https://arteontools.com
+DIR
+  CONTR
+@ "text color" "background" -> contrast ratio (WCAG)
+    \<< LUM SWAP LUM DUP2 MAX .05 + ROT ROT MIN .05 + /
+    \>>
+  LEVEL
+@ contrast ratio -> "AAA", "AA", "AA large" or "Fail"
+    \<< \-> R
+      \<<
+        CASE R 7 \>= THEN "AAA" END
+             R 4.5 \>= THEN "AA" END
+             R 3 \>= THEN "AA large" END
+             "Fail"
+        END
+      \>>
+    \>>
+  BEST
+@ "background" -> "000000" or "FFFFFF", the one that is easier to read
+    \<< DUP "000000" SWAP CONTR SWAP "FFFFFF" SWAP CONTR
+      IF \>= THEN "000000" ELSE "FFFFFF" END
+    \>>
+  PX\->R
+@ pixels -> rem
+    \<< BASE /
+    \>>
+  R\->PX
+@ rem -> pixels
+    \<< BASE *
+    \>>
+  MM\->PX
+@ millimetres, DPI -> pixels
+    \<< * 25.4 / 0 RND
+    \>>
+  PX\->MM
+@ pixels, DPI -> millimetres
+    \<< / 25.4 * 2 RND
+    \>>
+  BASE 16
+  ABOUT
+    \<< CLLCD "DESIGN 1.0" 1 DISP "Contrast, rem, DPI" 2 DISP
+      "More free tools:" 4 DISP "arteontools.com" 5 DISP 3 FREEZE
+    \>>
+  LUM
+@ "color" -> relative luminance, 0 for black and 1 for white
+    \<<
+      IF DUP 1 1 SUB "#" == THEN 2 7 SUB END
+      IF DUP SIZE 6 \=/ THEN "Color needs 6 digits" DOERR END
+      \-> C
+      \<< 0 1 5
+        FOR I
+          C I I SUB HEXV 16 * C I 1 + DUP SUB HEXV + 255 /
+          IF DUP .04045 \<= THEN 12.92 / ELSE .055 + 1.055 / 2.4 ^ END
+          { .2126 .7152 .0722 } I 1 + 2 / GET * +
+        2 STEP
+      \>>
+    \>>
+  HEXV
+@ hex digit -> number
+    \<< "0123456789ABCDEFabcdef" SWAP POS 1 -
+      IF DUP 0 < THEN DROP "Bad hex digit" DOERR END
+      IF DUP 15 > THEN 6 - END
+    \>>
+END

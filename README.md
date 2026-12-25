@@ -157,6 +157,9 @@ If you would rather pick the tool from a list than paste code, there are free pa
 - **[JetBrains plugin](jetbrains)** for WebStorm, PhpStorm, IntelliJ IDEA and other editors: insert a widget, convert px and rem, check contrast.
 - **[Godot addon](godot)** that finds text with too little contrast in the open scene.
 - **[Arduino and PlatformIO library](platformio)** that picks a readable text color for any background on a color display.
+- **[Bubble plugin](bubble)** with one element that shows any tool, for apps built on bubble.io.
+- **[Java library](java)** for contrast, rem and print sizes, on Maven Central as `com.arteontools:designcalc`.
+- **[HP 48 program](hp48)** for contrast, rem and print sizes on a calculator.
 - **[Tekton task](tekton)** that fails a CI pipeline when text and background colors have too little contrast.
 - **[Command line tool](wasmer)** for contrast, print sizes and rem, which runs on Wasmer.
 - **[n8n workflow template](n8n)** that checks which brand color pairs are readable.
