@@ -1,0 +1,26 @@
+<?php
+
+$LANG = array(
+	'L_HELP' => 'Wähle ein Tool, kopiere den Code und füge ihn in einen Artikel oder eine statische Seite ein.',
+	'L_SEARCH' => 'Tools suchen',
+	'L_TOOL' => 'Tool',
+	'L_CODE' => 'Code zum Einfügen',
+	'L_LOOK' => 'Aussehen aller Tools',
+	'L_THEME' => 'Farbschema',
+	'L_THEME_LIGHT' => 'Hell',
+	'L_THEME_DARK' => 'Dunkel',
+	'L_THEME_AUTO' => 'Wie auf dem Gerät des Besuchers',
+	'L_COLOR' => 'Farbe',
+	'L_COLOR_HELP' => 'Möglich sind default, blue, violet, red, orange, pink, graphite oder ein Code wie 1a73e8.',
+	'L_CORNERS' => 'Ecken',
+	'L_CORNERS_ROUNDED' => 'Abgerundet',
+	'L_CORNERS_SQUARE' => 'Eckig',
+	'L_TEXT' => 'Textgröße',
+	'L_TEXT_NORMAL' => 'Normal',
+	'L_TEXT_LARGE' => 'Groß',
+	'L_BORDER' => 'Rahmenlinie',
+	'L_CREDIT' => 'Link zu ArteonTools unter dem Tool',
+	'L_YES' => 'Ja',
+	'L_NO' => 'Nein',
+	'L_SAVE' => 'Speichern',
+);

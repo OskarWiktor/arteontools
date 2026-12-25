@@ -1,0 +1,26 @@
+<?php
+
+$LANG = array(
+	'L_HELP' => 'Choose a tool, copy the code and paste it into an article or a static page.',
+	'L_SEARCH' => 'Search tools',
+	'L_TOOL' => 'Tool',
+	'L_CODE' => 'Code to paste',
+	'L_LOOK' => 'Look of all tools',
+	'L_THEME' => 'Theme',
+	'L_THEME_LIGHT' => 'Light',
+	'L_THEME_DARK' => 'Dark',
+	'L_THEME_AUTO' => 'Follow the visitor\'s device',
+	'L_COLOR' => 'Color',
+	'L_COLOR_HELP' => 'Use default, blue, violet, red, orange, pink, graphite or a code such as 1a73e8.',
+	'L_CORNERS' => 'Corners',
+	'L_CORNERS_ROUNDED' => 'Rounded',
+	'L_CORNERS_SQUARE' => 'Square',
+	'L_TEXT' => 'Text size',
+	'L_TEXT_NORMAL' => 'Normal',
+	'L_TEXT_LARGE' => 'Large',
+	'L_BORDER' => 'Frame line',
+	'L_CREDIT' => 'Link to ArteonTools below the tool',
+	'L_YES' => 'Yes',
+	'L_NO' => 'No',
+	'L_SAVE' => 'Save',
+);

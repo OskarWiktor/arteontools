@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document>
+	<title><![CDATA[ArteonTools]]></title>
+	<author><![CDATA[ArteonTools]]></author>
+	<version>1.0.0</version>
+	<date>25/12/2026</date>
+	<site>https://arteontools.com/widgets</site>
+	<description><![CDATA[Affiche un outil gratuit d'arteontools.com dans un article ou une page statique : convertisseur d'unités, compteur de caractères, vérificateur de contraste et bien d'autres.]]></description>
+	<scope></scope>
+</document>
