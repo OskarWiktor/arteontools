@@ -103,12 +103,13 @@ const usesLetter = /^en-(us|ca)|^es-(mx|us)/i.test(navigator.language);
 $('format').value = String(formats.findIndex((f) => f.name === (usesLetter ? 'Letter' : 'A4')));
 if (usesLetter) $('unit').value = 'in';
 
-/** Reads 21, 21.5 and 21,5, also with Arabic, Persian, Hindi and full-width digits. */
+/** Reads 21, 21.5, 21,5 and 1 000, also with Arabic, Persian, Hindi and full-width digits. */
 function readNumber(raw) {
   const plain = raw.normalize('NFKC').trim()
     .replace(/[٠-٩]/g, (d) => d.charCodeAt(0) - 0x660)
     .replace(/[۰-۹]/g, (d) => d.charCodeAt(0) - 0x6f0)
     .replace(/[०-९]/g, (d) => d.charCodeAt(0) - 0x966)
+    .replace(/(\d) (?=\d{3}(?!\d))/g, '$1')
     .replace(/[,٫]/, '.');
   return /^(\d+\.?\d*|\.\d+)$/.test(plain) ? Number(plain) : NaN;
 }
@@ -153,7 +154,7 @@ function readForm() {
 let selected = null;
 
 function formatNumber(value) {
-  return new Intl.NumberFormat(language, { maximumFractionDigits: 2, numberingSystem: 'latn' }).format(value);
+  return new Intl.NumberFormat(language, { maximumFractionDigits: 2, numberingSystem: 'latn', useGrouping: false }).format(value);
 }
 
 function showSelection() {
