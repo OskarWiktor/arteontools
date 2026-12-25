@@ -1,0 +1,75 @@
+*arteontools.txt*  Convert px and rem, check contrast and insert widgets
+
+ArteonTools for Vim                                              *arteontools*
+Homepage: https://arteontools.com
+
+1. Commands ............................ |arteontools-commands|
+2. Settings ............................ |arteontools-settings|
+3. Mappings ............................ |arteontools-mappings|
+4. Network ............................. |arteontools-network|
+
+==============================================================================
+1. Commands                                             *arteontools-commands*
+
+                                                                   *:ArteonRem*
+:[range]ArteonRem       Convert px values to rem in the given lines. Without a
+                        range only the value under the cursor changes. >
+                            margin: 16px 24px;    ->    margin: 1rem 1.5rem;
+<
+                                                                    *:ArteonPx*
+:[range]ArteonPx        Convert rem values to px in the same way.
+
+                                                              *:ArteonContrast*
+:ArteonContrast {color} {color}
+                        Show the contrast ratio of two hex colors and the WCAG
+                        level. >
+                            :ArteonContrast #1d4ed8 #fff
+<
+:[range]ArteonContrast  Check the two hex colors found in the given lines, or
+                        in the current line.
+
+                                                                *:ArteonWidget*
+:ArteonWidget {tool} [option] ...
+                        Put the embed code of a tool from arteontools.com below
+                        the cursor. Press <Tab> to complete the name of the
+                        tool and the options. >
+                            :ArteonWidget px-to-rem lang=de theme=dark script
+<
+                        Options:
+                        lang=xx         one of 18 languages, en by default
+                        theme=xx        light (default), dark or auto
+                        color=xx        default, blue, violet, red, orange,
+                                        pink, graphite or a hex color
+                        corners=xx      rounded (default) or square
+                        text=xx         normal (default) or large
+                        height=xx       starting height, 200 to 3000 pixels
+                        border          a thin line around the widget
+                        credit          a link to the tool page under it
+                        script          the script that fits the height
+
+                        A tool that is missing in the chosen language gives an
+                        error.
+
+==============================================================================
+2. Settings                                             *arteontools-settings*
+
+                                                      *g:arteontools_root_size*
+g:arteontools_root_size
+                        The root font size in pixels, a number from 1 to 1000.
+                        The default is 16. >
+                            let g:arteontools_root_size = 10
+<
+==============================================================================
+3. Mappings                                             *arteontools-mappings*
+
+The plugin defines no mappings. You can add your own: >
+    nnoremap <leader>r <Cmd>ArteonRem<CR>
+    xnoremap <leader>r :ArteonRem<CR>
+<
+==============================================================================
+4. Network                                               *arteontools-network*
+
+Conversions and contrast are calculated in Vim. The plugin makes no network
+requests. A widget loads from arteontools.com when somebody opens your page.
+
+ vim:tw=78:ts=8:ft=help:norl:
