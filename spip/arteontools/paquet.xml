@@ -1,0 +1,13 @@
+<paquet
+	prefix="arteontools"
+	categorie="outil"
+	version="1.0.0"
+	etat="stable"
+	compatibilite="[4.4.0;4.4.*]"
+	logo="images/arteontools-64.png"
+	documentation="https://github.com/OskarWiktor/arteontools/tree/main/spip"
+>
+	<nom>ArteonTools</nom>
+	<auteur lien="https://arteontools.com">ArteonTools</auteur>
+	<licence lien="https://spdx.org/licenses/MIT.html">MIT</licence>
+</paquet>
