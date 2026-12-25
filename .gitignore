@@ -1,3 +1,8 @@
 .yardoc/
 doc/
 *.gem
+.dub/
+arteontools-test-library*
+*.a
+dub.selections.json
+__pycache__/

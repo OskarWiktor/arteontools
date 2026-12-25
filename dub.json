@@ -1,0 +1,12 @@
+{
+  "name": "arteontools",
+  "description": "Embed free tools from ArteonTools on your website: unit converters, a px to rem calculator, a colour contrast checker and more than 300 others in up to 18 languages",
+  "authors": ["ArteonTools"],
+  "homepage": "https://arteontools.com",
+  "copyright": "Copyright © 2026, ArteonTools",
+  "license": "MIT",
+  "targetType": "library",
+  "sourcePaths": ["d/source"],
+  "importPaths": ["d/source"],
+  "stringImportPaths": ["d/views"]
+}
