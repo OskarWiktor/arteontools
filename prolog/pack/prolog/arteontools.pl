@@ -13,7 +13,11 @@
 :- use_module(library(option)).
 :- use_module(library(yall)).
 :- use_module(library(http/html_write)).
+:- if(exists_source(library(json))).
+:- use_module(library(json)).
+:- else.
 :- use_module(library(http/json)).
+:- endif.
 
 /** <module> Embed free tools from ArteonTools in web pages
 

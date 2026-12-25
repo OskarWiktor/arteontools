@@ -1,7 +1,11 @@
 % Compares the output with test vectors written by the Go package.
 % Run in this folder: swipl -g main test.pl
 :- use_module(pack/prolog/arteontools).
+:- if(exists_source(library(json))).
+:- use_module(library(json)).
+:- else.
 :- use_module(library(http/json)).
+:- endif.
 :- use_module(library(http/html_write)).
 
 main :-
