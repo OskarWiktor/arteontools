@@ -157,6 +157,7 @@ If you would rather pick the tool from a list than paste code, there are free pa
 - **[LaTeX package](latex/contrastcheck)** that checks the contrast of text and background colours.
 - **[Haxe library](haxe)** that builds the widget HTML for the JavaScript, PHP, Python and Neko targets.
 - **[D library](d)** for DUB, with the same options as the Go and Haxe packages.
+- **[SWI-Prolog pack](prolog/pack)** with a predicate and a grammar rule for `html_write`.
 
 They have the same settings as the code on the tool page. The link to ArteonTools under the widget is off until you turn it on.
 
