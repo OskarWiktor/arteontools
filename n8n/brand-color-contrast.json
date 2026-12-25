@@ -1,0 +1,345 @@
+{
+  "name": "Check brand colors for WCAG contrast",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Check brand colors for WCAG contrast\n\n### How it works\nThis workflow helps designers and marketing teams find out which brand colors can carry readable text. You open a form and paste a list of text colors and a list of background colors. The workflow checks both lists, builds every pair and asks the free ArteonTools MCP server for the contrast ratio of each one. You get a page with all pairs sorted from the most to the least readable, and each pair is marked for any text, for large text only, or as not suitable for text.\n\nIf a color code has a typo, the workflow shows what to correct and does not send anything to the server. Pairs that the server did not answer for are listed as not checked.\n\n### Setup\n1. You do not need an account, an API key or any credentials.\n2. Open the form with **Execute workflow**, or activate the workflow and use the production form link.\n3. Enter one color per line. A name in front is optional, for example `Navy #1b2a49`.\n4. Pick AA, which most accessibility rules ask for, or the stricter AAA.\n5. Send the form and wait for the report.\n\n**Limit:** one run checks up to 45 pairs, because the server accepts 60 requests a minute from one address. Tested on n8n 1.123 and 2.50.\n\n### Customization\nSend the `rows` from **Build the report** to Google Sheets or Slack. You can check a single pair by hand in the [ArteonTools contrast checker](https://arteontools.com/colours/palettes-contrast/color-contrast-checker).",
+        "height": 820,
+        "width": 500
+      },
+      "id": "a1b2c3d4-0000-4000-8000-000000000001",
+      "name": "Overview",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -560,
+        -200
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Collect and check the colors\nThe form takes both lists. Typing mistakes, duplicates and lists that are too long are caught here.",
+        "height": 460,
+        "width": 660,
+        "color": 7
+      },
+      "id": "a1b2c3d4-0000-4000-8000-000000000002",
+      "name": "Section: input",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -200
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Measure every pair\nEach pair goes to the contrast tool. A failed request does not stop the other pairs.",
+        "height": 460,
+        "width": 460,
+        "color": 7
+      },
+      "id": "a1b2c3d4-0000-4000-8000-000000000003",
+      "name": "Section: contrast",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        700,
+        -200
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Show the report\nThe pairs are sorted by contrast and marked with the text size they suit.",
+        "height": 460,
+        "width": 460,
+        "color": 7
+      },
+      "id": "a1b2c3d4-0000-4000-8000-000000000004",
+      "name": "Section: result",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1200,
+        -200
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Explain what to correct\nThe page lists every entry that needs a correction.",
+        "height": 320,
+        "width": 460,
+        "color": 7
+      },
+      "id": "a1b2c3d4-0000-4000-8000-000000000005",
+      "name": "Section: problems",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        700,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "formTitle": "Check brand colors for contrast",
+        "formDescription": "Enter one color per line. You can put a name in front, for example Navy #1b2a49.",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Text colors",
+              "fieldType": "textarea",
+              "placeholder": "#1b2a49",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Background colors",
+              "fieldType": "textarea",
+              "placeholder": "#ffffff",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Required level",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "AA"
+                  },
+                  {
+                    "option": "AAA"
+                  }
+                ]
+              },
+              "requiredField": true
+            }
+          ]
+        },
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "id": "a1b2c3d4-0000-4000-8000-000000000006",
+      "name": "Collect brand colors",
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.2,
+      "position": [
+        60,
+        40
+      ],
+      "webhookId": "6f0d1f0e-5f0a-4a55-9a8f-3b1c2d4e5f60"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Reads both color lists and builds every text and background pair.\nconst MAX_PAIRS = 45; // the public server accepts 60 requests a minute\nconst form = $input.first().json;\nconst problems = [];\n\nfunction readColors(raw, listName) {\n  const seen = new Set();\n  const colors = [];\n  for (const line of String(raw ?? '').split(/[\\n;]+|,(?![^(]*\\))/)) {\n    const text = line.trim();\n    if (!text) continue;\n    // Either an optional name followed by \"#code\", or the code alone without the hash.\n    const match = text.match(/^([^#]*)#((?:[0-9a-f]{3}){1,2})$/i) ?? text.match(/^()((?:[0-9a-f]{3}){1,2})$/i);\n    if (!match) {\n      problems.push(listName + ': \"' + text.slice(0, 40) + '\" is not a HEX color. Use a code such as #1a2b3c.');\n      continue;\n    }\n    const name = match[1].replace(/[\\s:=-]+$/, '');\n    let hex = match[2].toLowerCase();\n    if (hex.length === 3) hex = [...hex].map((c) => c + c).join('');\n    hex = '#' + hex;\n    if (seen.has(hex)) continue;\n    seen.add(hex);\n    colors.push({ hex, name: name.slice(0, 40) });\n  }\n  if (!colors.length && !problems.length) problems.push(listName + ': the list is empty.');\n  return colors;\n}\n\nconst texts = readColors(form['Text colors'], 'Text colors');\nconst backgrounds = readColors(form['Background colors'], 'Background colors');\nconst pairs = [];\nfor (const background of backgrounds) {\n  for (const text of texts) {\n    if (text.hex !== background.hex) pairs.push({ text, background });\n  }\n}\nif (!problems.length && !pairs.length) problems.push('Both lists contain the same single color, so there is nothing to compare.');\nif (pairs.length > MAX_PAIRS) problems.push('Your lists give ' + pairs.length + ' pairs and one run checks up to ' + MAX_PAIRS + '. Shorten one of the lists.');\n\nreturn [{ json: { valid: problems.length === 0, problems, pairs, level: form['Required level'] === 'AAA' ? 'AAA' : 'AA' } }];"
+      },
+      "id": "a1b2c3d4-0000-4000-8000-000000000007",
+      "name": "Read and pair colors",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        40
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "valid",
+              "leftValue": "={{ $json.valid }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "a1b2c3d4-0000-4000-8000-000000000008",
+      "name": "Are the colors valid?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        460,
+        40
+      ]
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "pairs",
+        "options": {}
+      },
+      "id": "a1b2c3d4-0000-4000-8000-000000000009",
+      "name": "One item per pair",
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        760,
+        40
+      ]
+    },
+    {
+      "parameters": {
+        "serverTransport": "httpStreamable",
+        "endpointUrl": "https://arteontools.com/mcp",
+        "authentication": "none",
+        "tool": {
+          "__rl": true,
+          "mode": "id",
+          "value": "check_contrast"
+        },
+        "inputMode": "json",
+        "jsonInput": "={{ JSON.stringify({ foreground: $json.text.hex, background: $json.background.hex }) }}",
+        "options": {
+          "timeout": 20000
+        }
+      },
+      "id": "a1b2c3d4-0000-4000-8000-000000000010",
+      "name": "Check contrast",
+      "type": "@n8n/n8n-nodes-langchain.mcpClient",
+      "typeVersion": 1,
+      "position": [
+        980,
+        40
+      ],
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Joins every answer with its pair and prepares the report page.\nconst pairs = $('One item per pair').all().map((item) => item.json);\nconst level = $('Read and pair colors').first().json.level;\nconst answers = $input.all();\nconst esc = (value) => String(value).replace(/[&<>\"']/g, (c) => '&#' + c.charCodeAt(0) + ';');\n\nconst rows = pairs.map((pair, index) => {\n  const result = answers[index]?.json?.content?.[0]?.text;\n  if (!result || typeof result.ratio !== 'number') return { ...pair, ratio: null, verdict: 'Not checked' };\n  let verdict = 'Do not use for text';\n  if (result.normalText[level]) verdict = 'Any text';\n  else if (result.largeText[level]) verdict = 'Large text only';\n  return { ...pair, ratio: result.ratio, verdict };\n});\nrows.sort((a, b) => (b.ratio ?? -1) - (a.ratio ?? -1));\n\nconst count = (verdict) => rows.filter((row) => row.verdict === verdict).length;\nconst label = (color) => (color.name ? esc(color.name) + ' ' : '') + esc(color.hex);\nconst cell = (content) => '<td style=\"padding:10px;border-bottom:1px solid #ddd\">' + content + '</td>';\nconst sample = (row) => '<span style=\"display:inline-block;padding:4px 10px;color:' + row.text.hex + ';background:' + row.background.hex + '\">Sample</span>';\nconst table = rows.map((row) => '<tr>' + cell(sample(row)) + cell(label(row.text)) + cell(label(row.background)) +\n  cell(row.ratio === null ? '' : row.ratio.toFixed(2) + ':1') + cell(row.verdict) + '</tr>').join('');\nconst head = ['Preview', 'Text', 'Background', 'Contrast', 'Use for'].map((title) => '<th style=\"padding:10px;text-align:left;border-bottom:2px solid #333\">' + title + '</th>').join('');\nconst failed = count('Not checked');\nconst html = '<div style=\"max-width:820px;margin:32px auto;padding:0 16px;font-family:sans-serif;color:#222;line-height:1.5\">' +\n  '<h1 style=\"font-size:24px;margin:0 0 12px\">Contrast report, WCAG ' + level + '</h1>' +\n  '<p style=\"margin:0 0 16px\">Any text: ' + count('Any text') + '. Large text only: ' + count('Large text only') + '. Do not use for text: ' + count('Do not use for text') + '.</p>' +\n  (failed ? '<p style=\"margin:0 0 16px\"><strong>The server did not answer for this many pairs: ' + failed + '. Wait a minute and send the form again.</strong></p>' : '') +\n  '<div style=\"overflow-x:auto\"><table style=\"width:100%;border-collapse:collapse\"><tr>' + head + '</tr>' + table + '</table></div>' +\n  '<p style=\"margin:16px 0 0\">Large text means at least 24 px, or 18.66 px in bold.</p></div>';\nreturn [{ json: { level, rows, html } }];"
+      },
+      "id": "a1b2c3d4-0000-4000-8000-000000000011",
+      "name": "Build the report",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1260,
+        40
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "completion",
+        "respondWith": "showText",
+        "responseText": "={{ $json.html }}"
+      },
+      "id": "a1b2c3d4-0000-4000-8000-000000000012",
+      "name": "Show the report",
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 2.3,
+      "position": [
+        1480,
+        40
+      ],
+      "webhookId": "6f0d1f0e-5f0a-4a55-9a8f-3b1c2d4e5f61"
+    },
+    {
+      "parameters": {
+        "operation": "completion",
+        "respondWith": "text",
+        "completionTitle": "Please correct the lists",
+        "completionMessage": "={{ $json.problems.map((p) => p.replace(/[&<>]/g, (c) => '&#' + c.charCodeAt(0) + ';')).join('<br>') }}",
+        "options": {}
+      },
+      "id": "a1b2c3d4-0000-4000-8000-000000000013",
+      "name": "Show what to correct",
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 2.3,
+      "position": [
+        880,
+        440
+      ],
+      "webhookId": "6f0d1f0e-5f0a-4a55-9a8f-3b1c2d4e5f62"
+    }
+  ],
+  "connections": {
+    "Collect brand colors": {
+      "main": [
+        [
+          {
+            "node": "Read and pair colors",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read and pair colors": {
+      "main": [
+        [
+          {
+            "node": "Are the colors valid?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Are the colors valid?": {
+      "main": [
+        [
+          {
+            "node": "One item per pair",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Show what to correct",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "One item per pair": {
+      "main": [
+        [
+          {
+            "node": "Check contrast",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check contrast": {
+      "main": [
+        [
+          {
+            "node": "Build the report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build the report": {
+      "main": [
+        [
+          {
+            "node": "Show the report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}
