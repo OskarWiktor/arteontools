@@ -1,0 +1,16 @@
+package: arteontools
+version: '1.0.0'
+author: ArteonTools
+supportpage: https://arteontools.com/widgets
+
+page:
+    title: 'ArteonTools'
+    perm: arteontools[]
+    pjax: false
+    icon: rex-icon fa-calculator
+
+requires:
+    php: '>=8.3'
+    redaxo: ^5.21.0
+    packages:
+        structure/content: '>=2.20'
