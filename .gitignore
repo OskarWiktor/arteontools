@@ -6,3 +6,4 @@ arteontools-test-library*
 *.a
 dub.selections.json
 __pycache__/
+compiled/

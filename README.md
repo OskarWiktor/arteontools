@@ -154,11 +154,13 @@ If you would rather pick the tool from a list than paste code, there are free pa
 - **[baserCMS plugin](basercms)** with a short code for pages and blog posts, documented in Japanese.
 - **[Redmine plugin](redmine)** with an `arteontool` wiki macro for Redmine 6 and 7.
 - **[JetBrains plugin](jetbrains)** for WebStorm, PhpStorm, IntelliJ IDEA and other editors: insert a widget, convert px and rem, check contrast.
+- **[Penpot plugin](penpot/print-size)** that creates boards in real paper sizes and shows how large the selected layers print.
 - **[Piwigo plugin](piwigo)** that shows the print size, aspect ratio and megapixels of each photo.
 - **[Vim plugin](vim)** for Vim and Neovim: convert px and rem, check contrast, insert a widget.
 - **[LibreOffice Calc extension](libreoffice)** with six functions for pixels, print sizes and colour contrast.
 - **[LaTeX package](latex/contrastcheck)** that checks the contrast of text and background colours.
 - **[Haxe library](haxe)** that builds the widget HTML for the JavaScript, PHP, Python and Neko targets.
+- **[Racket package](racket)** that returns widgets as X-expressions or HTML.
 - **[D library](d)** for DUB, with the same options as the Go and Haxe packages.
 - **[SWI-Prolog pack](prolog/pack)** with a predicate and a grammar rule for `html_write`.
 

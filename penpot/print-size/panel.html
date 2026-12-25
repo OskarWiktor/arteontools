@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Print Size</title>
+<style>
+:root { --bg:#fff; --text:#1d1f27; --muted:#565a69; --field:#f1f3f6; --line:#8b90a0; --accent:#0b6b4f; --on-accent:#fff; --error:#b3261e; }
+[data-theme="dark"] { --bg:#18181a; --text:#fff; --muted:#b0b3bd; --field:#2e3434; --line:#7d828f; --accent:#8fe3c4; --on-accent:#10231c; --error:#ff9b94; }
+* { box-sizing:border-box; }
+body { margin:0; padding:8px 4px; background:var(--bg); color:var(--text); font:14px/1.45 system-ui,sans-serif; }
+h2 { margin:0 0 10px; font-size:15px; }
+section + section { margin-top:18px; padding-top:16px; border-top:1px solid var(--line); }
+.field { margin-bottom:10px; }
+.row { display:grid; grid-template-columns:1fr 1fr; gap:10px; align-items:end; }
+label { display:block; margin-bottom:3px; color:var(--muted); font-size:13px; }
+input[type=text], select { width:100%; min-height:34px; padding:5px 8px; border:1px solid var(--line); border-radius:6px; background:var(--field); color:var(--text); font:inherit; }
+input[aria-invalid=true] { border-color:var(--error); }
+.check { display:flex; align-items:center; gap:8px; min-height:28px; color:var(--text); font-size:14px; }
+.check input { width:18px; height:18px; margin:0; accent-color:var(--accent); }
+button { width:100%; min-height:38px; border:0; border-radius:6px; background:var(--accent); color:var(--on-accent); font:600 14px system-ui,sans-serif; cursor:pointer; }
+button:disabled { opacity:.5; cursor:not-allowed; }
+:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+p { margin:0 0 10px; }
+.muted { color:var(--muted); font-size:13px; }
+.error { color:var(--error); font-size:13px; }
+.error:empty, .status:empty { display:none; }
+.big { font-size:17px; font-weight:600; }
+.big span { unicode-bidi:isolate; display:block; }
+[hidden] { display:none !important; }
+a { color:var(--accent); }
+footer { margin-top:16px; font-size:13px; }
+</style>
+</head>
+<body>
+<main>
+<section>
+  <h2 data-t="board"></h2>
+  <div class="field"><label for="format" data-t="format"></label><select id="format"></select></div>
+  <div id="custom" hidden>
+    <div class="row">
+      <div class="field"><label for="width" data-t="width"></label><input id="width" type="text" inputmode="decimal" autocomplete="off"></div>
+      <div class="field"><label for="height" data-t="height"></label><input id="height" type="text" inputmode="decimal" autocomplete="off"></div>
+    </div>
+    <div class="field"><label for="unit" data-t="unit"></label><select id="unit"><option>mm</option><option>cm</option><option>in</option></select></div>
+  </div>
+  <div class="row">
+    <div class="field"><label for="dpi" data-t="dpi"></label><input id="dpi" type="text" inputmode="numeric" autocomplete="off" value="300" list="dpis"><datalist id="dpis"><option>72</option><option>96</option><option>150</option><option>300</option><option>600</option></datalist></div>
+    <div class="field"><label for="bleed"><span data-t="bleed"></span> (mm)</label><input id="bleed" type="text" inputmode="decimal" autocomplete="off" value="0" aria-describedby="guides"></div>
+  </div>
+  <p class="muted" id="guides" data-t="guides"></p>
+  <label class="check" id="landscapeRow"><input id="landscape" type="checkbox"><span data-t="landscape"></span></label>
+  <p class="muted" id="sizeLine"><span data-t="size"></span>: <bdi id="px"></bdi></p>
+  <p class="error" id="error" role="alert"></p>
+  <button id="create" type="button" data-t="create"></button>
+  <p class="status muted" id="status" role="status" style="margin-top:8px"></p>
+</section>
+<section>
+  <h2 data-t="selection"></h2>
+  <p class="muted" id="empty" data-t="empty"></p>
+  <div id="result" hidden>
+    <p class="muted" id="prints"></p>
+    <p class="big" dir="ltr"><span id="metric"></span><span id="imperial"></span></p>
+    <p class="muted" dir="ltr" id="selpx"></p>
+  </div>
+</section>
+<footer><a href="https://arteontools.com" target="_blank" rel="noopener">ArteonTools</a></footer>
+</main>
+<script>
+const TEXTS = {
+  en: {"board":"New board","format":"Format","card":"Business card","custom":"Custom size","width":"Width","height":"Height","unit":"Unit","dpi":"Resolution (DPI)","bleed":"Bleed on each side","guides":"Guides mark the trim line.","landscape":"Landscape","size":"Board size","create":"Create board","created":"Board created.","selection":"Selection","empty":"Select a layer to see how large it prints.","prints":"Print size at {dpi} DPI","badSize":"Enter a size that gives 1 to 40,000 pixels per side.","badDpi":"Enter a whole number from 1 to 2400.","badBleed":"Enter a bleed from 0 to 50 mm."},
+  pl: {"board":"Nowa plansza","format":"Format","card":"Wizytówka","custom":"Własny wymiar","width":"Szerokość","height":"Wysokość","unit":"Jednostka","dpi":"Rozdzielczość (DPI)","bleed":"Spad z każdej strony","guides":"Prowadnice pokazują linię cięcia.","landscape":"Orientacja pozioma","size":"Wymiary planszy","create":"Utwórz planszę","created":"Plansza jest gotowa.","selection":"Zaznaczenie","empty":"Zaznacz warstwę, a zobaczysz jej rozmiar w druku.","prints":"Rozmiar wydruku przy {dpi} DPI","badSize":"Podaj wymiar, który daje od 1 do 40 000 pikseli na bok.","badDpi":"Podaj liczbę całkowitą od 1 do 2400.","badBleed":"Podaj spad od 0 do 50 mm."},
+  de: {"board":"Neues Board","format":"Format","card":"Visitenkarte","custom":"Eigene Größe","width":"Breite","height":"Höhe","unit":"Einheit","dpi":"Auflösung (DPI)","bleed":"Beschnitt pro Seite","guides":"Hilfslinien zeigen die Schnittkante.","landscape":"Querformat","size":"Größe des Boards","create":"Board erstellen","created":"Das Board ist fertig.","selection":"Auswahl","empty":"Wähle eine Ebene aus, um ihre Druckgröße zu sehen.","prints":"Druckgröße bei {dpi} DPI","badSize":"Gib eine Größe ein, die 1 bis 40.000 Pixel pro Seite ergibt.","badDpi":"Gib eine ganze Zahl von 1 bis 2400 ein.","badBleed":"Gib einen Beschnitt von 0 bis 50 mm ein."},
+  es: {"board":"Nuevo tablero","format":"Formato","card":"Tarjeta de visita","custom":"Tamaño personalizado","width":"Ancho","height":"Alto","unit":"Unidad","dpi":"Resolución (DPI)","bleed":"Sangrado por lado","guides":"Las guías marcan la línea de corte.","landscape":"Horizontal","size":"Tamaño del tablero","create":"Crear tablero","created":"El tablero está listo.","selection":"Selección","empty":"Selecciona una capa para ver a qué tamaño se imprime.","prints":"Tamaño de impresión a {dpi} DPI","badSize":"Escribe un tamaño que dé entre 1 y 40 000 píxeles por lado.","badDpi":"Escribe un número entero entre 1 y 2400.","badBleed":"Escribe un sangrado entre 0 y 50 mm."},
+  fr: {"board":"Nouveau tableau","format":"Format","card":"Carte de visite","custom":"Taille personnalisée","width":"Largeur","height":"Hauteur","unit":"Unité","dpi":"Résolution (DPI)","bleed":"Fond perdu par côté","guides":"Les repères indiquent la ligne de coupe.","landscape":"Paysage","size":"Taille du tableau","create":"Créer le tableau","created":"Le tableau est prêt.","selection":"Sélection","empty":"Sélectionnez un calque pour voir sa taille imprimée.","prints":"Taille d’impression à {dpi} DPI","badSize":"Saisissez une taille qui donne de 1 à 40 000 pixels par côté.","badDpi":"Saisissez un nombre entier de 1 à 2400.","badBleed":"Saisissez un fond perdu de 0 à 50 mm."},
+  pt: {"board":"Nova prancheta","format":"Formato","card":"Cartão de visita","custom":"Tamanho personalizado","width":"Largura","height":"Altura","unit":"Unidade","dpi":"Resolução (DPI)","bleed":"Sangria em cada lado","guides":"As guias marcam a linha de corte.","landscape":"Paisagem","size":"Tamanho da prancheta","create":"Criar prancheta","created":"A prancheta está pronta.","selection":"Seleção","empty":"Selecione uma camada para ver o tamanho impresso.","prints":"Tamanho de impressão a {dpi} DPI","badSize":"Digite um tamanho que dê de 1 a 40.000 pixels por lado.","badDpi":"Digite um número inteiro de 1 a 2400.","badBleed":"Digite uma sangria de 0 a 50 mm."},
+  it: {"board":"Nuova tavola","format":"Formato","card":"Biglietto da visita","custom":"Dimensioni personalizzate","width":"Larghezza","height":"Altezza","unit":"Unità","dpi":"Risoluzione (DPI)","bleed":"Abbondanza per lato","guides":"Le guide indicano la linea di taglio.","landscape":"Orizzontale","size":"Dimensioni della tavola","create":"Crea tavola","created":"La tavola è pronta.","selection":"Selezione","empty":"Seleziona un livello per vedere le sue dimensioni di stampa.","prints":"Dimensioni di stampa a {dpi} DPI","badSize":"Inserisci dimensioni che diano da 1 a 40.000 pixel per lato.","badDpi":"Inserisci un numero intero da 1 a 2400.","badBleed":"Inserisci un’abbondanza da 0 a 50 mm."},
+  cs: {"board":"Nové plátno","format":"Formát","card":"Vizitka","custom":"Vlastní rozměr","width":"Šířka","height":"Výška","unit":"Jednotka","dpi":"Rozlišení (DPI)","bleed":"Spadávka na každé straně","guides":"Vodítka ukazují linii řezu.","landscape":"Na šířku","size":"Rozměry plátna","create":"Vytvořit plátno","created":"Plátno je hotové.","selection":"Výběr","empty":"Vyberte vrstvu a uvidíte její velikost v tisku.","prints":"Velikost tisku při {dpi} DPI","badSize":"Zadejte rozměr, který dá 1 až 40 000 pixelů na stranu.","badDpi":"Zadejte celé číslo od 1 do 2400.","badBleed":"Zadejte spadávku od 0 do 50 mm."},
+  ro: {"board":"Planșă nouă","format":"Format","card":"Carte de vizită","custom":"Dimensiune proprie","width":"Lățime","height":"Înălțime","unit":"Unitate","dpi":"Rezoluție (DPI)","bleed":"Bleed pe fiecare latură","guides":"Ghidajele arată linia de tăiere.","landscape":"Orientare orizontală","size":"Dimensiunea planșei","create":"Creează planșa","created":"Planșa este gata.","selection":"Selecție","empty":"Selectează un strat ca să vezi cât de mare se tipărește.","prints":"Dimensiunea tipărită la {dpi} DPI","badSize":"Introdu o dimensiune care dă între 1 și 40.000 de pixeli pe latură.","badDpi":"Introdu un număr întreg între 1 și 2400.","badBleed":"Introdu un bleed între 0 și 50 mm."},
+  tr: {"board":"Yeni pano","format":"Biçim","card":"Kartvizit","custom":"Özel boyut","width":"Genişlik","height":"Yükseklik","unit":"Birim","dpi":"Çözünürlük (DPI)","bleed":"Her kenarda taşma payı","guides":"Kılavuzlar kesim çizgisini gösterir.","landscape":"Yatay","size":"Pano boyutu","create":"Pano oluştur","created":"Pano hazır.","selection":"Seçim","empty":"Baskı boyutunu görmek için bir katman seçin.","prints":"{dpi} DPI ile baskı boyutu","badSize":"Kenar başına 1 ile 40.000 piksel arasında sonuç veren bir boyut girin.","badDpi":"1 ile 2400 arasında bir tam sayı girin.","badBleed":"0 ile 50 mm arasında bir taşma payı girin."},
+  id: {"board":"Papan baru","format":"Format","card":"Kartu nama","custom":"Ukuran sendiri","width":"Lebar","height":"Tinggi","unit":"Satuan","dpi":"Resolusi (DPI)","bleed":"Bleed di setiap sisi","guides":"Garis bantu menunjukkan garis potong.","landscape":"Lanskap","size":"Ukuran papan","create":"Buat papan","created":"Papan sudah dibuat.","selection":"Pilihan","empty":"Pilih sebuah lapisan untuk melihat ukuran cetaknya.","prints":"Ukuran cetak pada {dpi} DPI","badSize":"Masukkan ukuran yang menghasilkan 1 sampai 40.000 piksel per sisi.","badDpi":"Masukkan bilangan bulat dari 1 sampai 2400.","badBleed":"Masukkan bleed dari 0 sampai 50 mm."},
+  vi: {"board":"Bảng mới","format":"Khổ giấy","card":"Danh thiếp","custom":"Kích thước tùy chọn","width":"Chiều rộng","height":"Chiều cao","unit":"Đơn vị","dpi":"Độ phân giải (DPI)","bleed":"Tràn lề mỗi cạnh","guides":"Đường gióng cho biết đường cắt.","landscape":"Khổ ngang","size":"Kích thước bảng","create":"Tạo bảng","created":"Đã tạo bảng.","selection":"Vùng chọn","empty":"Chọn một lớp để xem kích thước khi in.","prints":"Kích thước in ở {dpi} DPI","badSize":"Nhập kích thước cho kết quả từ 1 đến 40.000 pixel mỗi cạnh.","badDpi":"Nhập số nguyên từ 1 đến 2400.","badBleed":"Nhập phần tràn lề từ 0 đến 50 mm."},
+  el: {"board":"Νέος πίνακας","format":"Μορφή","card":"Επαγγελματική κάρτα","custom":"Δική σας διάσταση","width":"Πλάτος","height":"Ύψος","unit":"Μονάδα","dpi":"Ανάλυση (DPI)","bleed":"Ξεχείλισμα σε κάθε πλευρά","guides":"Οι οδηγοί δείχνουν τη γραμμή κοπής.","landscape":"Οριζόντιος προσανατολισμός","size":"Διαστάσεις πίνακα","create":"Δημιουργία πίνακα","created":"Ο πίνακας είναι έτοιμος.","selection":"Επιλογή","empty":"Επιλέξτε ένα επίπεδο για να δείτε το μέγεθός του στην εκτύπωση.","prints":"Μέγεθος εκτύπωσης στα {dpi} DPI","badSize":"Δώστε διάσταση που αντιστοιχεί σε 1 έως 40.000 pixel ανά πλευρά.","badDpi":"Δώστε ακέραιο αριθμό από 1 έως 2400.","badBleed":"Δώστε ξεχείλισμα από 0 έως 50 mm."},
+  uk: {"board":"Нова дошка","format":"Формат","card":"Візитка","custom":"Власний розмір","width":"Ширина","height":"Висота","unit":"Одиниця","dpi":"Роздільна здатність (DPI)","bleed":"Виліт з кожного боку","guides":"Напрямні показують лінію різу.","landscape":"Альбомна орієнтація","size":"Розмір дошки","create":"Створити дошку","created":"Дошку створено.","selection":"Виділення","empty":"Виділіть шар, щоб побачити його розмір у друці.","prints":"Розмір друку за {dpi} DPI","badSize":"Введіть розмір, який дає від 1 до 40 000 пікселів на сторону.","badDpi":"Введіть ціле число від 1 до 2400.","badBleed":"Введіть виліт від 0 до 50 мм."},
+  ar: {"board":"لوحة جديدة","format":"المقاس","card":"بطاقة عمل","custom":"مقاس مخصص","width":"العرض","height":"الارتفاع","unit":"الوحدة","dpi":"الدقة (DPI)","bleed":"هامش القص في كل جانب","guides":"تحدد الأدلة خط القص.","landscape":"اتجاه أفقي","size":"أبعاد اللوحة","create":"إنشاء اللوحة","created":"تم إنشاء اللوحة.","selection":"التحديد","empty":"حدد طبقة لمعرفة حجمها عند الطباعة.","prints":"حجم الطباعة بدقة {dpi} DPI","badSize":"أدخل مقاسًا ينتج من 1 إلى 40000 بكسل لكل ضلع.","badDpi":"أدخل عددًا صحيحًا من 1 إلى 2400.","badBleed":"أدخل هامش قص من 0 إلى 50 مم."},
+  hi: {"board":"नया बोर्ड","format":"फ़ॉर्मेट","card":"विज़िटिंग कार्ड","custom":"अपना साइज़","width":"चौड़ाई","height":"ऊँचाई","unit":"इकाई","dpi":"रिज़ॉल्यूशन (DPI)","bleed":"हर तरफ़ ब्लीड","guides":"गाइड कटाई की रेखा दिखाते हैं।","landscape":"लैंडस्केप","size":"बोर्ड का साइज़","create":"बोर्ड बनाएँ","created":"बोर्ड बन गया।","selection":"चुनी हुई लेयर","empty":"प्रिंट का साइज़ देखने के लिए कोई लेयर चुनें।","prints":"{dpi} DPI पर प्रिंट का साइज़","badSize":"ऐसा साइज़ लिखें जिससे हर तरफ़ 1 से 40,000 पिक्सल बनें।","badDpi":"1 से 2400 तक की पूर्ण संख्या लिखें।","badBleed":"0 से 50 mm तक का ब्लीड लिखें।"},
+  th: {"board":"บอร์ดใหม่","format":"ขนาดกระดาษ","card":"นามบัตร","custom":"กำหนดขนาดเอง","width":"ความกว้าง","height":"ความสูง","unit":"หน่วย","dpi":"ความละเอียด (DPI)","bleed":"ระยะตัดตกแต่ละด้าน","guides":"เส้นไกด์แสดงแนวตัด","landscape":"แนวนอน","size":"ขนาดบอร์ด","create":"สร้างบอร์ด","created":"สร้างบอร์ดแล้ว","selection":"ส่วนที่เลือก","empty":"เลือกเลเยอร์เพื่อดูขนาดเมื่อพิมพ์","prints":"ขนาดพิมพ์ที่ {dpi} DPI","badSize":"กรอกขนาดที่ได้ผลลัพธ์ 1 ถึง 40,000 พิกเซลต่อด้าน","badDpi":"กรอกจำนวนเต็มตั้งแต่ 1 ถึง 2400","badBleed":"กรอกระยะตัดตกตั้งแต่ 0 ถึง 50 มม."},
+  ja: {"board":"新しいボード","format":"用紙サイズ","card":"名刺","custom":"サイズを指定","width":"幅","height":"高さ","unit":"単位","dpi":"解像度（DPI）","bleed":"各辺の塗り足し","guides":"ガイドは仕上がり線を示します。","landscape":"横向き","size":"ボードのサイズ","create":"ボードを作成","created":"ボードを作成しました。","selection":"選択中","empty":"レイヤーを選ぶと、印刷時のサイズが表示されます。","prints":"{dpi} DPIでの印刷サイズ","badSize":"1辺が1～40,000ピクセルになるサイズを入力してください。","badDpi":"1～2400の整数を入力してください。","badBleed":"塗り足しは0～50 mmで入力してください。"},
+};
+const MM_PER_INCH = 25.4;
+const MM_PER_UNIT = { mm: 1, cm: 10, in: MM_PER_INCH };
+const MAX_SIDE = 40000;
+const PAPERS = [
+  ['A6', 105, 148], ['A5', 148, 210], ['A4', 210, 297], ['A3', 297, 420],
+  ['A2', 420, 594], ['A1', 594, 841],
+  ['Letter', 215.9, 279.4], ['Legal', 215.9, 355.6], ['Tabloid', 279.4, 431.8],
+];
+const CARDS = [
+  ['85 × 55 mm', 55, 85], ['90 × 50 mm', 50, 90], ['91 × 55 mm', 55, 91],
+  ['3.5 × 2 in', 50.8, 88.9],
+];
+const $ = (id) => document.getElementById(id);
+
+const language = navigator.languages
+  .map((tag) => tag.toLowerCase().split('-')[0])
+  .find((code) => TEXTS[code]) || 'en';
+const text = TEXTS[language];
+document.documentElement.lang = language;
+document.documentElement.dir = language === 'ar' ? 'rtl' : 'ltr';
+document.querySelectorAll('[data-t]').forEach((node) => {
+  node.textContent = text[node.dataset.t];
+});
+
+const formats = [
+  ...PAPERS.map(([name, w, h]) => ({ label: name, name, w, h })),
+  ...CARDS.map(([size, w, h]) => ({ label: `${text.card} ${size}`, name: `${text.card} ${size}`, w, h, card: true })),
+];
+formats.forEach((format, index) => $('format').add(new Option(format.label, index)));
+$('format').add(new Option(text.custom, 'custom'));
+const usesLetter = /^en-(us|ca)|^es-(mx|us)/i.test(navigator.language);
+$('format').value = String(formats.findIndex((f) => f.name === (usesLetter ? 'Letter' : 'A4')));
+if (usesLetter) $('unit').value = 'in';
+
+/** Reads 21, 21.5 and 21,5, also with Arabic, Persian, Hindi and full-width digits. */
+function readNumber(raw) {
+  const plain = raw.normalize('NFKC').trim()
+    .replace(/[٠-٩]/g, (d) => d.charCodeAt(0) - 0x660)
+    .replace(/[۰-۹]/g, (d) => d.charCodeAt(0) - 0x6f0)
+    .replace(/[०-९]/g, (d) => d.charCodeAt(0) - 0x966)
+    .replace(/[,٫]/, '.');
+  return /^(\d+\.?\d*|\.\d+)$/.test(plain) ? Number(plain) : NaN;
+}
+
+const toPixels = (mm, dpi) => Math.round((mm / MM_PER_INCH) * dpi);
+
+function readDpi() {
+  const dpi = readNumber($('dpi').value);
+  return Number.isInteger(dpi) && dpi >= 1 && dpi <= 2400 ? dpi : NaN;
+}
+
+function readForm() {
+  const custom = $('format').value === 'custom';
+  const dpi = readDpi();
+  const bleed = readNumber($('bleed').value);
+  const errors = [];
+  if (Number.isNaN(dpi)) errors.push(['dpi', text.badDpi]);
+  if (!(bleed >= 0 && bleed <= 50)) errors.push(['bleed', text.badBleed]);
+
+  let w; let h; let name;
+  if (custom) {
+    const factor = MM_PER_UNIT[$('unit').value];
+    w = readNumber($('width').value) * factor;
+    h = readNumber($('height').value) * factor;
+    name = `${$('width').value.trim()} × ${$('height').value.trim()} ${$('unit').value}`;
+    if (!(w > 0)) errors.push(['width', text.badSize]);
+    if (!(h > 0)) errors.push(['height', text.badSize]);
+  } else {
+    ({ w, h, name } = formats[Number($('format').value)]);
+    if ($('landscape').checked) [w, h] = [h, w];
+  }
+  if (errors.length) return { errors };
+
+  const bleedPx = toPixels(bleed, dpi);
+  const width = toPixels(w, dpi) + 2 * bleedPx;
+  const height = toPixels(h, dpi) + 2 * bleedPx;
+  const wrong = [['width', width], ['height', height]].filter(([, side]) => side < 1 || side > MAX_SIDE);
+  if (wrong.length) return { errors: wrong.map(([id]) => [custom ? id : 'dpi', text.badSize]) };
+  return { errors: [], name: `${name}, ${dpi} DPI`, width, height, bleed: bleedPx };
+}
+
+let selected = null;
+
+function formatNumber(value) {
+  return new Intl.NumberFormat(language, { maximumFractionDigits: 2, numberingSystem: 'latn' }).format(value);
+}
+
+function showSelection() {
+  const dpi = readDpi();
+  const visible = Boolean(selected) && !Number.isNaN(dpi);
+  $('empty').hidden = Boolean(selected);
+  $('result').hidden = !visible;
+  if (!visible) return;
+  const inches = [selected.width / dpi, selected.height / dpi];
+  $('prints').textContent = text.prints.replace('{dpi}', dpi);
+  $('metric').textContent = `${inches.map((side) => formatNumber(side * 2.54)).join(' × ')} cm`;
+  $('imperial').textContent = `${inches.map(formatNumber).join(' × ')} in`;
+  $('selpx').textContent = `${formatNumber(selected.width)} × ${formatNumber(selected.height)} px`;
+}
+
+/** An empty custom field is not an error yet, the button just waits for it. */
+function update() {
+  const custom = $('format').value === 'custom';
+  $('custom').hidden = !custom;
+  $('landscapeRow').hidden = custom;
+  const form = readForm();
+  const shown = form.errors.filter(([id]) => $(id).value.trim() !== '');
+  ['dpi', 'bleed', 'width', 'height'].forEach((id) =>
+    $(id).setAttribute('aria-invalid', String(shown.some(([field]) => field === id))),
+  );
+  $('error').textContent = [...new Set(shown.map(([, message]) => message))].join(' ');
+  const ready = form.errors.length === 0;
+  $('sizeLine').hidden = !ready;
+  if (ready) $('px').textContent = `${form.width} × ${form.height} px`;
+  $('create').disabled = !ready;
+  $('status').textContent = '';
+  showSelection();
+}
+
+document.querySelectorAll('input, select').forEach((node) => {
+  node.addEventListener('input', update);
+});
+/** Business cards are usually horizontal, sheets of paper vertical. */
+$('format').addEventListener('input', () => {
+  $('landscape').checked = Boolean(formats[Number($('format').value)]?.card);
+  update();
+});
+$('create').addEventListener('click', () => {
+  const { errors, ...board } = readForm();
+  if (errors.length === 0) parent.postMessage({ type: 'create', ...board }, '*');
+});
+
+window.addEventListener('message', ({ data, source }) => {
+  if (source !== window.parent || !data) return;
+  if (data.type === 'theme') document.documentElement.dataset.theme = data.theme;
+  if (data.type === 'selection') {
+    selected = data.count > 0 ? data : null;
+    showSelection();
+  }
+  if (data.type === 'created') $('status').textContent = text.created;
+});
+
+update();
+parent.postMessage({ type: 'ready' }, '*');
+</script>
+</body>
+</html>

@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Print Size</title>
+<style>
+:root { --bg:#fff; --text:#1d1f27; --muted:#565a69; --field:#f1f3f6; --line:#8b90a0; --accent:#0b6b4f; --on-accent:#fff; --error:#b3261e; }
+[data-theme="dark"] { --bg:#18181a; --text:#fff; --muted:#b0b3bd; --field:#2e3434; --line:#7d828f; --accent:#8fe3c4; --on-accent:#10231c; --error:#ff9b94; }
+* { box-sizing:border-box; }
+body { margin:0; padding:8px 4px; background:var(--bg); color:var(--text); font:14px/1.45 system-ui,sans-serif; }
+h2 { margin:0 0 10px; font-size:15px; }
+section + section { margin-top:18px; padding-top:16px; border-top:1px solid var(--line); }
+.field { margin-bottom:10px; }
+.row { display:grid; grid-template-columns:1fr 1fr; gap:10px; align-items:end; }
+label { display:block; margin-bottom:3px; color:var(--muted); font-size:13px; }
+input[type=text], select { width:100%; min-height:34px; padding:5px 8px; border:1px solid var(--line); border-radius:6px; background:var(--field); color:var(--text); font:inherit; }
+input[aria-invalid=true] { border-color:var(--error); }
+.check { display:flex; align-items:center; gap:8px; min-height:28px; color:var(--text); font-size:14px; }
+.check input { width:18px; height:18px; margin:0; accent-color:var(--accent); }
+button { width:100%; min-height:38px; border:0; border-radius:6px; background:var(--accent); color:var(--on-accent); font:600 14px system-ui,sans-serif; cursor:pointer; }
+button:disabled { opacity:.5; cursor:not-allowed; }
+:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+p { margin:0 0 10px; }
+.muted { color:var(--muted); font-size:13px; }
+.error { color:var(--error); font-size:13px; }
+.error:empty, .status:empty { display:none; }
+.big { font-size:17px; font-weight:600; }
+.big span { unicode-bidi:isolate; display:block; }
+[hidden] { display:none !important; }
+a { color:var(--accent); }
+footer { margin-top:16px; font-size:13px; }
+</style>
+</head>
+<body>
+<main>
+<section>
+  <h2 data-t="board"></h2>
+  <div class="field"><label for="format" data-t="format"></label><select id="format"></select></div>
+  <div id="custom" hidden>
+    <div class="row">
+      <div class="field"><label for="width" data-t="width"></label><input id="width" type="text" inputmode="decimal" autocomplete="off"></div>
+      <div class="field"><label for="height" data-t="height"></label><input id="height" type="text" inputmode="decimal" autocomplete="off"></div>
+    </div>
+    <div class="field"><label for="unit" data-t="unit"></label><select id="unit"><option>mm</option><option>cm</option><option>in</option></select></div>
+  </div>
+  <div class="row">
+    <div class="field"><label for="dpi" data-t="dpi"></label><input id="dpi" type="text" inputmode="numeric" autocomplete="off" value="300" list="dpis"><datalist id="dpis"><option>72</option><option>96</option><option>150</option><option>300</option><option>600</option></datalist></div>
+    <div class="field"><label for="bleed"><span data-t="bleed"></span> (mm)</label><input id="bleed" type="text" inputmode="decimal" autocomplete="off" value="0" aria-describedby="guides"></div>
+  </div>
+  <p class="muted" id="guides" data-t="guides"></p>
+  <label class="check" id="landscapeRow"><input id="landscape" type="checkbox"><span data-t="landscape"></span></label>
+  <p class="muted" id="sizeLine"><span data-t="size"></span>: <bdi id="px"></bdi></p>
+  <p class="error" id="error" role="alert"></p>
+  <button id="create" type="button" data-t="create"></button>
+  <p class="status muted" id="status" role="status" style="margin-top:8px"></p>
+</section>
+<section>
+  <h2 data-t="selection"></h2>
+  <p class="muted" id="empty" data-t="empty"></p>
+  <div id="result" hidden>
+    <p class="muted" id="prints"></p>
+    <p class="big" dir="ltr"><span id="metric"></span><span id="imperial"></span></p>
+    <p class="muted" dir="ltr" id="selpx"></p>
+  </div>
+</section>
+<footer><a href="https://arteontools.com" target="_blank" rel="noopener">ArteonTools</a></footer>
+</main>
+<script>
+const TEXTS = /*TEXTS*/;
+const MM_PER_INCH = 25.4;
+const MM_PER_UNIT = { mm: 1, cm: 10, in: MM_PER_INCH };
+const MAX_SIDE = 40000;
+const PAPERS = [
+  ['A6', 105, 148], ['A5', 148, 210], ['A4', 210, 297], ['A3', 297, 420],
+  ['A2', 420, 594], ['A1', 594, 841],
+  ['Letter', 215.9, 279.4], ['Legal', 215.9, 355.6], ['Tabloid', 279.4, 431.8],
+];
+const CARDS = [
+  ['85 × 55 mm', 55, 85], ['90 × 50 mm', 50, 90], ['91 × 55 mm', 55, 91],
+  ['3.5 × 2 in', 50.8, 88.9],
+];
+const $ = (id) => document.getElementById(id);
+
+const language = navigator.languages
+  .map((tag) => tag.toLowerCase().split('-')[0])
+  .find((code) => TEXTS[code]) || 'en';
+const text = TEXTS[language];
+document.documentElement.lang = language;
+document.documentElement.dir = language === 'ar' ? 'rtl' : 'ltr';
+document.querySelectorAll('[data-t]').forEach((node) => {
+  node.textContent = text[node.dataset.t];
+});
+
+const formats = [
+  ...PAPERS.map(([name, w, h]) => ({ label: name, name, w, h })),
+  ...CARDS.map(([size, w, h]) => ({ label: `${text.card} ${size}`, name: `${text.card} ${size}`, w, h, card: true })),
+];
+formats.forEach((format, index) => $('format').add(new Option(format.label, index)));
+$('format').add(new Option(text.custom, 'custom'));
+const usesLetter = /^en-(us|ca)|^es-(mx|us)/i.test(navigator.language);
+$('format').value = String(formats.findIndex((f) => f.name === (usesLetter ? 'Letter' : 'A4')));
+if (usesLetter) $('unit').value = 'in';
+
+/** Reads 21, 21.5 and 21,5, also with Arabic, Persian, Hindi and full-width digits. */
+function readNumber(raw) {
+  const plain = raw.normalize('NFKC').trim()
+    .replace(/[٠-٩]/g, (d) => d.charCodeAt(0) - 0x660)
+    .replace(/[۰-۹]/g, (d) => d.charCodeAt(0) - 0x6f0)
+    .replace(/[०-९]/g, (d) => d.charCodeAt(0) - 0x966)
+    .replace(/[,٫]/, '.');
+  return /^(\d+\.?\d*|\.\d+)$/.test(plain) ? Number(plain) : NaN;
+}
+
+const toPixels = (mm, dpi) => Math.round((mm / MM_PER_INCH) * dpi);
+
+function readDpi() {
+  const dpi = readNumber($('dpi').value);
+  return Number.isInteger(dpi) && dpi >= 1 && dpi <= 2400 ? dpi : NaN;
+}
+
+function readForm() {
+  const custom = $('format').value === 'custom';
+  const dpi = readDpi();
+  const bleed = readNumber($('bleed').value);
+  const errors = [];
+  if (Number.isNaN(dpi)) errors.push(['dpi', text.badDpi]);
+  if (!(bleed >= 0 && bleed <= 50)) errors.push(['bleed', text.badBleed]);
+
+  let w; let h; let name;
+  if (custom) {
+    const factor = MM_PER_UNIT[$('unit').value];
+    w = readNumber($('width').value) * factor;
+    h = readNumber($('height').value) * factor;
+    name = `${$('width').value.trim()} × ${$('height').value.trim()} ${$('unit').value}`;
+    if (!(w > 0)) errors.push(['width', text.badSize]);
+    if (!(h > 0)) errors.push(['height', text.badSize]);
+  } else {
+    ({ w, h, name } = formats[Number($('format').value)]);
+    if ($('landscape').checked) [w, h] = [h, w];
+  }
+  if (errors.length) return { errors };
+
+  const bleedPx = toPixels(bleed, dpi);
+  const width = toPixels(w, dpi) + 2 * bleedPx;
+  const height = toPixels(h, dpi) + 2 * bleedPx;
+  const wrong = [['width', width], ['height', height]].filter(([, side]) => side < 1 || side > MAX_SIDE);
+  if (wrong.length) return { errors: wrong.map(([id]) => [custom ? id : 'dpi', text.badSize]) };
+  return { errors: [], name: `${name}, ${dpi} DPI`, width, height, bleed: bleedPx };
+}
+
+let selected = null;
+
+function formatNumber(value) {
+  return new Intl.NumberFormat(language, { maximumFractionDigits: 2, numberingSystem: 'latn' }).format(value);
+}
+
+function showSelection() {
+  const dpi = readDpi();
+  const visible = Boolean(selected) && !Number.isNaN(dpi);
+  $('empty').hidden = Boolean(selected);
+  $('result').hidden = !visible;
+  if (!visible) return;
+  const inches = [selected.width / dpi, selected.height / dpi];
+  $('prints').textContent = text.prints.replace('{dpi}', dpi);
+  $('metric').textContent = `${inches.map((side) => formatNumber(side * 2.54)).join(' × ')} cm`;
+  $('imperial').textContent = `${inches.map(formatNumber).join(' × ')} in`;
+  $('selpx').textContent = `${formatNumber(selected.width)} × ${formatNumber(selected.height)} px`;
+}
+
+/** An empty custom field is not an error yet, the button just waits for it. */
+function update() {
+  const custom = $('format').value === 'custom';
+  $('custom').hidden = !custom;
+  $('landscapeRow').hidden = custom;
+  const form = readForm();
+  const shown = form.errors.filter(([id]) => $(id).value.trim() !== '');
+  ['dpi', 'bleed', 'width', 'height'].forEach((id) =>
+    $(id).setAttribute('aria-invalid', String(shown.some(([field]) => field === id))),
+  );
+  $('error').textContent = [...new Set(shown.map(([, message]) => message))].join(' ');
+  const ready = form.errors.length === 0;
+  $('sizeLine').hidden = !ready;
+  if (ready) $('px').textContent = `${form.width} × ${form.height} px`;
+  $('create').disabled = !ready;
+  $('status').textContent = '';
+  showSelection();
+}
+
+document.querySelectorAll('input, select').forEach((node) => {
+  node.addEventListener('input', update);
+});
+/** Business cards are usually horizontal, sheets of paper vertical. */
+$('format').addEventListener('input', () => {
+  $('landscape').checked = Boolean(formats[Number($('format').value)]?.card);
+  update();
+});
+$('create').addEventListener('click', () => {
+  const { errors, ...board } = readForm();
+  if (errors.length === 0) parent.postMessage({ type: 'create', ...board }, '*');
+});
+
+window.addEventListener('message', ({ data, source }) => {
+  if (source !== window.parent || !data) return;
+  if (data.type === 'theme') document.documentElement.dataset.theme = data.theme;
+  if (data.type === 'selection') {
+    selected = data.count > 0 ? data : null;
+    showSelection();
+  }
+  if (data.type === 'created') $('status').textContent = text.created;
+});
+
+update();
+parent.postMessage({ type: 'ready' }, '*');
+</script>
+</body>
+</html>
