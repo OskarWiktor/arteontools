@@ -149,6 +149,7 @@ If you would rather pick the tool from a list than paste code, there are free pa
 - **[OpenCart module](opencart)** for OpenCart 4, as a file for the extension installer.
 - **[SPIP plugin](spip)** with an `<arteontools>` model for SPIP 4.4.
 - **[Bludit plugin](bludit)** with an `[arteontool]` code for Bludit 3.22.
+- **[Redmine plugin](redmine)** with an `arteontool` wiki macro for Redmine 6 and 7.
 
 They have the same settings as the code on the tool page. The link to ArteonTools under the widget is off until you turn it on.
 
