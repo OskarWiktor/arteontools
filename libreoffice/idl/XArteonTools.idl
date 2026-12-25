@@ -1,0 +1,19 @@
+module com { module arteontools { module calc {
+
+interface XArteonTools
+{
+    double pxToRem( [in] double pixels, [in] any baseSize )
+        raises( com::sun::star::lang::IllegalArgumentException );
+    double remToPx( [in] double rem, [in] any baseSize )
+        raises( com::sun::star::lang::IllegalArgumentException );
+    double pxToLength( [in] double pixels, [in] string unit, [in] any dpi )
+        raises( com::sun::star::lang::IllegalArgumentException );
+    double lengthToPx( [in] double length, [in] string unit, [in] any dpi )
+        raises( com::sun::star::lang::IllegalArgumentException );
+    double contrastRatio( [in] any textColor, [in] any backgroundColor )
+        raises( com::sun::star::lang::IllegalArgumentException );
+    string contrastLevel( [in] any textColor, [in] any backgroundColor )
+        raises( com::sun::star::lang::IllegalArgumentException );
+};
+
+}; }; };
