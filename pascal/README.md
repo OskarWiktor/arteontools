@@ -45,7 +45,7 @@ The tests run with Free Pascal 3.2 in Delphi mode:
 fpc TestColorContrast.dpr && ./TestColorContrast
 ```
 
-`TContrastLabel` was tested on Linux with Lazarus 3.0 and the GTK 2 widget set.
+`TContrastLabel` was tested on Linux with Lazarus 3.0 and Free Pascal 3.2.2, using the GTK 2 and Qt 5 widget sets.
 
 The unit has not been compiled with Embarcadero Delphi yet. If you find a problem there, please open an issue.
 
