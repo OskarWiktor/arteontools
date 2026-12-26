@@ -14,7 +14,6 @@ plugins {
 colorContrast {
     pair("text_primary", "background", "card")
     pair("on_brand", "brand")
-    pair("#FFFFFF", "error")
 }
 ```
 
