@@ -1,0 +1,9 @@
+designcalc >> Calculators for graphics and web design
+Color contrast
+ contrast_ratio
+ contrast_level
+Print size
+ print_pixels
+ print_size
+Web units
+ px2rem

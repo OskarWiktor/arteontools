@@ -1,0 +1,12 @@
+Name: designcalc
+Version: 1.0.0
+Date: 2026-12-26
+Author: ArteonTools <contact@arteontools.com>
+Maintainer: ArteonTools <contact@arteontools.com>
+Title: Calculators for graphics and web design
+Description: Checks the WCAG contrast of two colors, converts print sizes
+ in mm, cm, inches or points to pixels at a given DPI and back, and turns
+ pixels into rem. The formulas match the calculators on arteontools.com.
+Depends: octave (>= 6.1.0)
+License: MIT
+Url: https://arteontools.com
