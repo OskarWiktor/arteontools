@@ -146,6 +146,7 @@ If you would rather pick the tool from a list than paste code, there are free pa
 - **[Hugo module](hugo)** with an `arteontool` shortcode for Hugo 0.120 or newer. Import `github.com/OskarWiktor/arteontools/hugo` in your site configuration.
 - **[Go package](arteonembed)** for your own Go programs and `html/template`. Install it with `go get github.com/OskarWiktor/arteontools/arteonembed`.
 - **[Jekyll plugin](jekyll)** with an `{% arteontool %}` tag for Jekyll 3.10 and 4.
+- **[fastlane plugin](fastlane-plugin-color_contrast)** that checks the color contrast of iOS and Android apps in every build. Install it with `fastlane add_plugin color_contrast`.
 - **[OpenCart module](opencart)** for OpenCart 4, as a file for the extension installer.
 - **[SPIP plugin](spip)** with an `<arteontools>` model for SPIP 4.4.
 - **[Bludit plugin](bludit)** with an `[arteontool]` code for Bludit 3.22.
