@@ -4,10 +4,16 @@ A small C++ library that picks a readable text color for any background on a col
 
 ## Installation
 
-Add the library to `platformio.ini`:
+For PlatformIO, add the library to `platformio.ini`:
 
 ```ini
 lib_deps = arteontools/ColorContrast
+```
+
+For Particle, add it to your project with the command line tool or in the Web IDE:
+
+```sh
+particle library add ColorContrast
 ```
 
 ## Readable text on any background
