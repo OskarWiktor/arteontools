@@ -1,0 +1,25 @@
+version: "1.0.0"
+description: Picks a readable text color for any background on a color display and measures contrast according to WCAG. Works with RGB565 and 24-bit colors.
+url: https://arteontools.com/colours/palettes-contrast/color-contrast-checker
+repository: https://github.com/OskarWiktor/arteontools.git
+documentation: https://github.com/OskarWiktor/arteontools/blob/main/platformio/README.md
+issues: https://github.com/OskarWiktor/arteontools/issues
+license: MIT
+tags:
+  - display
+  - color
+  - contrast
+  - accessibility
+  - rgb565
+dependencies:
+  idf: ">=5.0"
+examples:
+  - path: examples/idf_readable_text
+files:
+  exclude:
+    - ".pio/**/*"
+    - ".gitignore"
+    - "examples/ReadableText/**/*"
+    - "library.*"
+    - "platformio.ini"
+    - "test/**/*"

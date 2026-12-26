@@ -1,0 +1,3 @@
+dependencies:
+  arteontools/colorcontrast:
+    version: "^1.0.0"

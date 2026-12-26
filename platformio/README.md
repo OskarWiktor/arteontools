@@ -16,6 +16,17 @@ For Particle, add it to your project with the command line tool or in the Web ID
 particle library add ColorContrast
 ```
 
+For ESP-IDF 5.0 or newer, add it to `main/idf_component.yml`:
+
+```yaml
+dependencies:
+  colorcontrast:
+    git: https://github.com/OskarWiktor/arteontools.git
+    path: platformio
+```
+
+The project in [examples/idf_readable_text](examples/idf_readable_text) prints the text color and the contrast for four backgrounds.
+
 ## Readable text on any background
 
 ```cpp
