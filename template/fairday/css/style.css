@@ -1,0 +1,194 @@
+/* Fairday 1.0.0. One-page event template by ArteonTools. MIT License.
+   Change the seven colors in :root to restyle the whole page. */
+
+@font-face {
+  font-family: "Archivo";
+  src: url("../fonts/archivo-latin-ext.woff2") format("woff2");
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+  unicode-range: U+0100-0130, U+0132-0151, U+0154-02BB, U+02C7, U+02C9, U+02DD, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113;
+}
+@font-face {
+  font-family: "Archivo";
+  src: url("../fonts/archivo-latin.woff2") format("woff2");
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BC, U+02C6, U+02DA, U+02DC, U+2009, U+2013-2014, U+2018-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2212, U+2215, U+FEFF;
+}
+
+:root {
+  --ink: #10262c;
+  --paper: #f3f7f6;
+  --sheet: #ffffff;
+  --quiet: #4a6067;
+  --line: #b9c9c8;
+  --main: #0b5563;
+  --signal: #ffc83d;
+
+  --track-a: #cfe7e4;
+  --track-b: #ffe6a3;
+  --gap: clamp(1rem, 3vw, 2.5rem);
+  --wide: 74rem;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 1.0625rem/1.6 "Archivo", "Helvetica Neue", Arial, sans-serif;
+}
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
+[hidden] { display: none !important; }
+ul, ol { padding: 0; list-style: none; }
+h1, h2 { font-stretch: 78%; font-weight: 800; letter-spacing: -0.015em; text-wrap: balance; }
+h2 { font-size: clamp(2.25rem, 5vw, 3.5rem); line-height: 1; }
+h3 { font-size: 1.125rem; line-height: 1.3; font-weight: 700; }
+a { color: var(--main); text-underline-offset: 0.2em; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--main); outline-offset: 3px; border-radius: 2px; }
+.wrap { width: min(100% - 2 * var(--gap), var(--wide)); margin-inline: auto; }
+.skip { position: absolute; left: 1rem; top: -4rem; z-index: 10; padding: 0.75rem 1rem; background: var(--sheet); color: var(--ink); }
+.skip:focus { top: 1rem; }
+.section { padding-block: clamp(3.5rem, 8vw, 6.5rem); }
+.lead { max-width: 38rem; margin-top: 1rem; color: var(--quiet); font-size: 1.125rem; }
+
+.button {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 3rem; padding: 0.65rem 1.4rem;
+  border: 2px solid var(--ink); border-radius: 0.25rem;
+  background: var(--signal); color: var(--ink);
+  font: inherit; font-weight: 700; text-decoration: none; cursor: pointer;
+}
+.button:hover { background: var(--ink); color: var(--paper); }
+.button.plain { background: transparent; }
+.button.plain:hover { background: var(--ink); }
+
+/* Header */
+.top { position: sticky; top: 0; z-index: 5; background: var(--paper); border-bottom: 1px solid var(--line); }
+.top .wrap { display: flex; align-items: center; gap: 1.5rem; min-height: 4rem; }
+.brand { margin-right: auto; color: var(--ink); font-weight: 800; font-stretch: 78%; font-size: 1.375rem; text-decoration: none; }
+.nav { display: flex; gap: 1.5rem; }
+.nav a { padding-block: 0.6rem; color: var(--ink); text-decoration: none; font-weight: 500; }
+.nav a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
+.top .button { min-height: 2.75rem; padding-block: 0.45rem; }
+
+/* Opening */
+.opening { padding-block: clamp(2.5rem, 6vw, 5rem) 0; }
+.opening h1 { font-size: clamp(3.5rem, 13.5vw, 11.5rem); line-height: 0.84; letter-spacing: -0.035em; margin-left: -0.04em; }
+.facts { display: grid; grid-template-columns: 1.6fr 1fr 1fr; gap: var(--gap); align-items: end; margin-top: clamp(1.5rem, 4vw, 3rem); }
+.facts p { max-width: 34rem; font-size: 1.1875rem; line-height: 1.5; }
+.facts dt { color: var(--quiet); font-size: 0.9375rem; }
+.facts dd { font-weight: 700; font-size: 1.1875rem; line-height: 1.35; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
+
+/* The day at a glance: every block is as wide as its session is long */
+.glance { margin-top: clamp(2.5rem, 6vw, 4.5rem); background: var(--main); color: var(--sheet); }
+.glance .wrap { padding-block: 1.75rem 1.25rem; }
+.bars { display: grid; grid-template-columns: repeat(96, 1fr); grid-template-rows: 2.75rem 2.75rem; gap: 3px 0; }
+.bars span { margin-right: 3px; background: var(--track-a); border-radius: 2px; }
+.bars .b { grid-row: 2; background: var(--track-b); }
+.bars .both { grid-row: 1 / 3; background: transparent; border: 2px solid var(--track-a); }
+.hours { display: grid; grid-template-columns: repeat(8, 1fr); margin-top: 0.6rem; font-size: 0.9375rem; font-variant-numeric: tabular-nums; }
+
+/* Schedule */
+.plan-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 1.5rem; }
+.plan {
+  display: grid; column-gap: 0.75rem; margin-top: 2.5rem;
+  grid-template-columns: 4.25rem 1fr 1fr;
+  grid-template-rows: auto repeat(96, minmax(0.85rem, auto));
+}
+.plan > li { grid-row: calc(var(--from) + 2) / span var(--long); display: flex; }
+.plan .track { grid-row: 1; padding-bottom: 0.75rem; font-weight: 700; }
+.plan .track-a, .plan .in-a { grid-column: 2; }
+.plan .track-b, .plan .in-b { grid-column: 3; }
+.plan .in-both { grid-column: 2 / 4; }
+.plan .hour { grid-column: 1; align-items: start; color: var(--quiet); font-variant-numeric: tabular-nums; line-height: 1; border-top: 1px solid var(--line); padding-top: 0.45rem; }
+.slot { position: relative; flex: 1; margin-bottom: 0.4rem; padding: 0.7rem 1rem; border-radius: 0.25rem; background: var(--track-a); }
+.in-b .slot { background: var(--track-b); }
+.in-both .slot { background: var(--sheet); box-shadow: inset 0 0 0 1px var(--line); }
+.in-both.pause .slot { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1rem; background: transparent; }
+.slot time { font-size: 0.9375rem; font-variant-numeric: tabular-nums; }
+.slot p { font-size: 0.9688rem; line-height: 1.45; }
+.hall { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.slot .who { margin-top: 0.2rem; }
+.slot.now { outline: 3px solid var(--main); outline-offset: 1px; }
+.slot.now time::after { content: " · on now"; font-weight: 700; }
+
+/* Speakers */
+.people { background: var(--sheet); }
+.people ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem var(--gap); margin-top: 3rem; }
+.people li { display: grid; grid-template-columns: 5.5rem 1fr; gap: 1.1rem; align-items: start; }
+.people img { width: 5.5rem; height: 5.5rem; border-radius: 0.25rem; }
+.people .role { color: var(--quiet); font-size: 0.9688rem; line-height: 1.4; }
+.people p + p { margin-top: 0.5rem; font-size: 0.9688rem; line-height: 1.5; }
+
+/* Tickets */
+.prices { width: 100%; margin-top: 2.5rem; border-collapse: collapse; }
+.prices th, .prices td { padding: 1.35rem 1rem 1.35rem 0; border-top: 1px solid var(--line); text-align: left; vertical-align: baseline; }
+.prices tr:last-child > * { border-bottom: 1px solid var(--line); }
+.prices th { width: 24%; font-size: 1.25rem; }
+.prices .cost { width: 9rem; font-size: 1.75rem; font-weight: 800; font-stretch: 78%; white-space: nowrap; }
+.prices td:last-child { width: 1%; padding-right: 0; text-align: right; }
+.prices .button { white-space: nowrap; }
+
+/* Venue and questions */
+.place { background: var(--sheet); }
+.place .wrap { display: grid; grid-template-columns: 1fr 1.25fr; gap: clamp(2rem, 6vw, 5rem); align-items: center; }
+.place address { margin-top: 1.5rem; font-style: normal; font-weight: 700; font-size: 1.1875rem; }
+.place ul { margin-top: 1.25rem; }
+.place li { padding-block: 0.6rem; border-top: 1px solid var(--line); }
+.place img { display: block; width: 100%; height: auto; border-radius: 0.25rem; }
+.asks { display: grid; grid-template-columns: 1fr 1.6fr; gap: var(--gap); }
+details { border-top: 1px solid var(--line); }
+details:last-child { border-bottom: 1px solid var(--line); }
+summary { padding-block: 1.1rem; font-weight: 700; font-size: 1.125rem; cursor: pointer; }
+details p { max-width: 38rem; padding-bottom: 1.4rem; }
+
+.foot { background: var(--ink); color: var(--paper); }
+.foot .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem 2rem; padding-block: 2.5rem; }
+.foot a { color: inherit; }
+.foot :focus-visible { outline-color: var(--signal); }
+
+@media (max-width: 60rem) {
+  .people ul { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 48rem) {
+  .top { position: static; }
+  .top .wrap { flex-wrap: wrap; gap: 0 1.25rem; padding-block: 0.75rem; }
+  .nav { order: 3; width: 100%; gap: 1.25rem; flex-wrap: wrap; }
+  .facts { grid-template-columns: 1fr 1fr; }
+  .facts > div { grid-column: 1 / -1; }
+  .facts dl { align-self: start; }
+  .plan { display: block; }
+  .plan .hour, .plan .track { display: none; }
+  .hall { position: static; width: auto; height: auto; clip-path: none; font-size: 0.9375rem; font-weight: 700; }
+  .people ul, .place .wrap, .asks { grid-template-columns: 1fr; }
+  .bars { grid-template-rows: 1.75rem 1.75rem; }
+  .prices, .prices tbody, .prices tr { display: block; }
+  .prices tr { display: grid; grid-template-columns: 1fr auto; gap: 0.25rem 1rem; padding-block: 1.25rem; border-top: 1px solid var(--line); }
+  .prices tr:last-child { border-bottom: 1px solid var(--line); }
+  .prices th, .prices td, .prices tr:last-child > * { width: auto; padding: 0; border: 0; }
+  .prices .cost { width: auto; }
+  .prices td:nth-child(3) { grid-column: 1 / -1; }
+  .prices td:last-child { grid-column: 1 / -1; width: auto; margin-top: 0.75rem; text-align: left; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* Paper: the browser prints only the schedule, ready for A4 or Letter */
+@media print {
+  @page { margin: 12mm; }
+  body { background: #fff; font-size: 9pt; }
+  .top, .opening, .glance, .people, .tickets, .place, .questions, .foot, .plan-head .button, .skip { display: none; }
+  .section { padding: 0; }
+  .plan { display: grid; margin-top: 6mm; grid-template-columns: 14mm 1fr 1fr; grid-template-rows: auto repeat(96, minmax(1.9mm, auto)); }
+  .plan .hour, .plan .track { display: flex; }
+  .hall { display: none; }
+  .slot { padding: 1.5mm 2.5mm; margin-bottom: 1mm; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .slot p, .slot time { font-size: 8.5pt; line-height: 1.3; }
+  h2 { font-size: 24pt; }
+  h3 { font-size: 10pt; }
+}

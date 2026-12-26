@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fairday: one day for people who run small shops</title>
+  <meta name="description" content="Talks, workshops and a long lunch for owners of small shops. Saturday 18 September 2027 in Rotterdam.">
+  <meta name="theme-color" content="#f3f7f6">
+  <link rel="icon" href="images/icon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+</head>
+<!-- The calendar button and the "on now" marker read the date from these attributes. Keep the time zone at the end. -->
+<body data-event="Fairday" data-start="2027-09-18T09:00:00+02:00" data-end="2027-09-18T17:00:00+02:00" data-place="Old Rope Works, Rotterdam">
+  <a class="skip" href="#main">Skip to the content</a>
+
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="#main">Fairday</a>
+      <nav class="nav" aria-label="Main">
+        <a href="#schedule">Schedule</a>
+        <a href="#speakers">Speakers</a>
+        <a href="#venue">Venue</a>
+        <a href="#questions">Questions</a>
+      </nav>
+      <a class="button" href="#tickets">Get a ticket</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="opening">
+      <div class="wrap">
+        <h1>Shut the shop for a day</h1>
+        <div class="facts">
+          <div>
+            <p>Fairday is one Saturday of talks, workshops and a long lunch for people who run small shops and rarely get to meet each other.</p>
+            <div class="actions">
+              <a class="button" href="#tickets">Get a ticket</a>
+              <button class="button plain" type="button" data-calendar hidden>Add to calendar</button>
+            </div>
+          </div>
+          <dl>
+            <dt>When</dt>
+            <dd>Saturday 18 September 2027, 09:00 to 17:00</dd>
+          </dl>
+          <dl>
+            <dt>Where</dt>
+            <dd>Old Rope Works, Rotterdam</dd>
+          </dl>
+        </div>
+      </div>
+      <!-- Decoration: the same sessions as in the schedule. One column is five minutes. -->
+      <div class="glance" aria-hidden="true">
+        <div class="wrap">
+          <div class="bars">
+          <span class="both" style="grid-column: 1 / span 6"></span>
+          <span class="both" style="grid-column: 7 / span 9"></span>
+          <span class="a" style="grid-column: 17 / span 8"></span>
+          <span class="b" style="grid-column: 17 / span 12"></span>
+          <span class="a" style="grid-column: 26 / span 9"></span>
+          <span class="b" style="grid-column: 30 / span 5"></span>
+          <span class="both" style="grid-column: 35 / span 12"></span>
+          <span class="a" style="grid-column: 47 / span 9"></span>
+          <span class="b" style="grid-column: 47 / span 15"></span>
+          <span class="a" style="grid-column: 57 / span 8"></span>
+          <span class="both" style="grid-column: 65 / span 6"></span>
+          <span class="both" style="grid-column: 71 / span 12"></span>
+          <span class="both" style="grid-column: 83 / span 14"></span>
+          </div>
+          <div class="hours"><span>09</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="schedule">
+      <div class="wrap">
+        <div class="plan-head">
+          <div>
+            <h2>The day, hour by hour</h2>
+            <p class="lead">Talks run in the main hall while workshops run in the studio. Longer blocks are longer sessions.</p>
+          </div>
+          <button class="button plain" type="button" data-print hidden>Print the schedule</button>
+        </div>
+        <!-- One row is five minutes. --from is the start and --long is the length, both counted in rows from 09:00.
+             data-from and data-minutes hold the same values in minutes. -->
+        <ol class="plan">
+          <li class="track track-a" aria-hidden="true">Main hall</li>
+          <li class="track track-b" aria-hidden="true">Studio</li>
+        <li class="hour" style="--from: 0; --long: 12" aria-hidden="true">09:00</li>
+        <li class="in-both pause" style="--from: 0; --long: 6" data-from="0" data-minutes="30">
+          <article class="slot">
+            <time datetime="09:00">09:00 to 09:30</time>
+            <h3>Doors open, coffee and name badges</h3>
+          </article>
+        </li>
+        <li class="in-both" style="--from: 6; --long: 9" data-from="30" data-minutes="45">
+          <article class="slot">
+            <time datetime="09:30">09:30 to 10:15</time>
+            <h3>The shop that opens three days a week</h3>
+            <p class="who">Marit Solberg on closing more often and earning the same</p>
+          </article>
+        </li>
+        <li class="hour" style="--from: 12; --long: 12" aria-hidden="true">10:00</li>
+        <li class="in-a" style="--from: 16; --long: 8" data-from="80" data-minutes="40">
+          <article class="slot">
+            <span class="hall">Main hall</span>
+            <time datetime="10:20">10:20 to 11:00</time>
+            <h3>Price it once, explain it once</h3>
+            <p class="who">Tomasz Wrona, ceramic studio owner</p>
+          </article>
+        </li>
+        <li class="in-b" style="--from: 16; --long: 12" data-from="80" data-minutes="60">
+          <article class="slot">
+            <span class="hall">Studio</span>
+            <time datetime="10:20">10:20 to 11:20</time>
+            <h3>Photograph ten products in one hour</h3>
+            <p class="who">Workshop with Inês Duarte. Bring a phone.</p>
+          </article>
+        </li>
+        <li class="hour" style="--from: 24; --long: 12" aria-hidden="true">11:00</li>
+        <li class="in-a" style="--from: 25; --long: 9" data-from="125" data-minutes="45">
+          <article class="slot">
+            <span class="hall">Main hall</span>
+            <time datetime="11:05">11:05 to 11:50</time>
+            <h3>What our returns taught us</h3>
+            <p class="who">Priya Raman, children’s clothing</p>
+          </article>
+        </li>
+        <li class="in-b" style="--from: 29; --long: 5" data-from="145" data-minutes="25">
+          <article class="slot">
+            <span class="hall">Studio</span>
+            <time datetime="11:25">11:25 to 11:50</time>
+            <h3>A shop window that works at night</h3>
+            <p class="who">Leon Abt, sign painter</p>
+          </article>
+        </li>
+        <li class="in-both pause" style="--from: 34; --long: 12" data-from="170" data-minutes="60">
+          <article class="slot">
+            <time datetime="11:50">11:50 to 12:50</time>
+            <h3>Lunch in the courtyard</h3>
+            <p class="who">Included in every ticket</p>
+          </article>
+        </li>
+        <li class="hour" style="--from: 36; --long: 12" aria-hidden="true">12:00</li>
+        <li class="in-a" style="--from: 46; --long: 9" data-from="230" data-minutes="45">
+          <article class="slot">
+            <span class="hall">Main hall</span>
+            <time datetime="12:50">12:50 to 13:35</time>
+            <h3>Opening a second shop, then closing it</h3>
+            <p class="who">Clara Nwosu, bookseller</p>
+          </article>
+        </li>
+        <li class="in-b" style="--from: 46; --long: 15" data-from="230" data-minutes="75">
+          <article class="slot">
+            <span class="hall">Studio</span>
+            <time datetime="12:50">12:50 to 14:05</time>
+            <h3>Write a product page people finish</h3>
+            <p class="who">Workshop with Clara Nwosu’s editor, Joel Park</p>
+          </article>
+        </li>
+        <li class="hour" style="--from: 48; --long: 12" aria-hidden="true">13:00</li>
+        <li class="in-a" style="--from: 56; --long: 8" data-from="280" data-minutes="40">
+          <article class="slot">
+            <span class="hall">Main hall</span>
+            <time datetime="13:40">13:40 to 14:20</time>
+            <h3>Selling on market day without a card reader</h3>
+            <p class="who">Marit Solberg and Leon Abt</p>
+          </article>
+        </li>
+        <li class="hour" style="--from: 60; --long: 12" aria-hidden="true">14:00</li>
+        <li class="in-both pause" style="--from: 64; --long: 6" data-from="320" data-minutes="30">
+          <article class="slot">
+            <time datetime="14:20">14:20 to 14:50</time>
+            <h3>Coffee and the swap table</h3>
+          </article>
+        </li>
+        <li class="in-both" style="--from: 70; --long: 12" data-from="350" data-minutes="60">
+          <article class="slot">
+            <time datetime="14:50">14:50 to 15:50</time>
+            <h3>Ask a shop owner anything</h3>
+            <p class="who">All speakers, questions from the room</p>
+          </article>
+        </li>
+        <li class="hour" style="--from: 72; --long: 12" aria-hidden="true">15:00</li>
+        <li class="in-both pause" style="--from: 82; --long: 14" data-from="410" data-minutes="70">
+          <article class="slot">
+            <time datetime="15:50">15:50 to 17:00</time>
+            <h3>Drinks until the lights go out</h3>
+          </article>
+        </li>
+        <li class="hour" style="--from: 84; --long: 12" aria-hidden="true">16:00</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section people" id="speakers">
+      <div class="wrap">
+        <h2>Six people who have stood behind the counter</h2>
+        <ul>
+          <li>
+            <img src="images/marit.svg" width="88" height="88" alt="">
+            <div>
+              <h3>Marit Solberg</h3>
+              <p class="role">Runs a hardware shop in a town of 900</p>
+              <p>Cut opening days from six to three and wrote down what happened every week.</p>
+            </div>
+          </li>
+          <li>
+            <img src="images/tomasz.svg" width="88" height="88" alt="">
+            <div>
+              <h3>Tomasz Wrona</h3>
+              <p class="role">Makes and sells tableware</p>
+              <p>Rewrote his price list 14 times before he found one that needs no explaining.</p>
+            </div>
+          </li>
+          <li>
+            <img src="images/ines.svg" width="88" height="88" alt="">
+            <div>
+              <h3>Inês Duarte</h3>
+              <p class="role">Product photographer</p>
+              <p>Shoots for shops that have one window, one table and no studio.</p>
+            </div>
+          </li>
+          <li>
+            <img src="images/priya.svg" width="88" height="88" alt="">
+            <div>
+              <h3>Priya Raman</h3>
+              <p class="role">Founder of a children’s clothing label</p>
+              <p>Reads every return slip herself and changes one pattern each season because of it.</p>
+            </div>
+          </li>
+          <li>
+            <img src="images/leon.svg" width="88" height="88" alt="">
+            <div>
+              <h3>Leon Abt</h3>
+              <p class="role">Sign painter</p>
+              <p>Has lettered more than 200 shop fronts by hand.</p>
+            </div>
+          </li>
+          <li>
+            <img src="images/clara.svg" width="88" height="88" alt="">
+            <div>
+              <h3>Clara Nwosu</h3>
+              <p class="role">Bookseller</p>
+              <p>Opened a second shop, closed it after a year and will tell you the numbers.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section tickets" id="tickets">
+      <div class="wrap">
+        <h2>Tickets</h2>
+        <p class="lead">Prices include tax. There are 180 seats.</p>
+        <table class="prices">
+          <tr>
+            <th scope="row">One seat</th>
+            <td class="cost">€60</td>
+            <td>The full day, lunch and coffee.</td>
+            <td><a class="button plain" href="#">Buy one seat</a></td>
+          </tr>
+          <tr>
+            <th scope="row">Shop pair</th>
+            <td class="cost">€100</td>
+            <td>Two people from the same shop. You can split up between the hall and the studio.</td>
+            <td><a class="button plain" href="#">Buy a shop pair</a></td>
+          </tr>
+          <tr>
+            <th scope="row">First-year shop</th>
+            <td class="cost">€25</td>
+            <td>For shops that opened less than 12 months ago. We ask for your opening date.</td>
+            <td><a class="button plain" href="#">Buy a first-year seat</a></td>
+          </tr>
+        </table>
+      </div>
+    </section>
+
+    <section class="section place" id="venue">
+      <div class="wrap">
+        <div>
+          <h2>An old rope factory by the water</h2>
+          <address>Old Rope Works<br>12 Quay Street, Rotterdam</address>
+          <ul>
+            <li>Eight minutes on foot from the tram stop</li>
+            <li>Covered racks for 60 bicycles</li>
+            <li>No car park, so please come by train</li>
+          </ul>
+        </div>
+        <img src="images/map.svg" width="720" height="480" alt="Map: the Old Rope Works stands on the quay, two streets south of the tram stop.">
+      </div>
+    </section>
+
+    <section class="section questions" id="questions">
+      <div class="wrap asks">
+        <h2>Before you book</h2>
+        <div>
+          <details>
+            <summary>Can I move between the hall and the studio?</summary>
+            <p>Yes. Talks in the hall need no booking. Workshops in the studio have 24 places and fill up in the order people arrive.</p>
+          </details>
+          <details>
+            <summary>Is the building accessible?</summary>
+            <p>Both rooms are on the ground floor, the doors are 95 cm wide and there is an accessible toilet next to the studio. The hall has a hearing loop.</p>
+          </details>
+          <details>
+            <summary>What if I can’t come after all?</summary>
+            <p>Send your ticket to someone else at any time, or ask for a refund until two weeks before the day.</p>
+          </details>
+          <details>
+            <summary>Will the talks be recorded?</summary>
+            <p>The hall talks will be. Everyone with a ticket gets the link within a week.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <p>Fairday 2027. Write to <a href="mailto:hello@example.com">hello@example.com</a></p>
+      <p>Template by <a href="https://arteontools.com/">ArteonTools</a></p>
+    </div>
+  </footer>
+</body>
+</html>
