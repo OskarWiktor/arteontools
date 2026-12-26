@@ -1,0 +1,115 @@
+openapi: 3.1.1
+info:
+  title: ArteonTools oEmbed API
+  version: 1.0.0
+  summary: Turns a link to a calculator or converter into a widget.
+  description: |
+    Send the address of a tool from [ArteonTools](https://arteontools.com) and get the HTML code of its widget, for example a unit converter or a color contrast checker. The API follows the [oEmbed specification](https://oembed.com), so blogs and editors with oEmbed support can show the tool in place of a pasted link.
+
+    - No account and no key.
+    - The answer depends only on the query, so you can cache it for a week.
+    - The widget is in the language of the address. There are 18 languages.
+
+    You can see the widgets and build the code by hand on the [widgets page](https://arteontools.com/widgets).
+  contact:
+    name: ArteonTools
+    url: https://arteontools.com
+    email: contact@arteontools.com
+  license:
+    name: MIT
+    identifier: MIT
+externalDocs:
+  description: Free widgets for your website
+  url: https://arteontools.com/widgets
+servers:
+  - url: https://arteontools.com
+security: []
+tags:
+  - name: Widgets
+    description: Code of a widget for the address of a tool.
+paths:
+  /oembed:
+    get:
+      tags: [Widgets]
+      operationId: getWidget
+      summary: Get the widget of a tool
+      description: Returns a title and an `iframe` with the tool. The HTML has no scripts.
+      parameters:
+        - name: url
+          in: query
+          required: true
+          description: Address of a tool page or of its widget on arteontools.com.
+          schema: { type: string, format: uri, maxLength: 2048 }
+          examples:
+            toolPage:
+              summary: Color contrast checker in English
+              value: https://arteontools.com/colours/palettes-contrast/color-contrast-checker
+            widget:
+              summary: Pixels to rem in German
+              value: https://arteontools.com/embed/de/px-to-rem
+        - name: format
+          in: query
+          description: Only `json` is supported.
+          schema: { type: string, enum: [json], default: json }
+        - name: maxwidth
+          in: query
+          description: Largest width of the widget in pixels. The widget is never wider than 720.
+          schema: { type: integer, minimum: 1, maximum: 99999 }
+        - name: maxheight
+          in: query
+          description: Largest height of the widget in pixels. The widget is never higher than 640.
+          schema: { type: integer, minimum: 1, maximum: 99999 }
+      responses:
+        '200':
+          description: The widget.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Widget' }
+              examples:
+                contrastChecker:
+                  value:
+                    version: '1.0'
+                    type: rich
+                    title: Color contrast checker
+                    provider_name: ArteonTools
+                    provider_url: https://arteontools.com
+                    cache_age: 604800
+                    html: |-
+                      <iframe src="https://arteontools.com/embed/en/contrast-checker" title="Color contrast checker" width="720" height="640" loading="lazy" allow="clipboard-write" style="display:block;width:100%;height:640px;border:0"></iframe>
+                      <p style="margin:8px 0 0;font-size:14px">This tool is provided by <a href="https://arteontools.com/colours/palettes-contrast/color-contrast-checker">ArteonTools</a>.</p>
+                    width: 720
+                    height: 640
+        '400':
+          description: The `url` parameter is missing or longer than 2048 characters.
+          content:
+            text/plain:
+              schema: { type: string }
+              example: Missing url parameter.
+        '404':
+          description: The address does not lead to a tool that has a widget.
+          content:
+            text/plain:
+              schema: { type: string }
+              example: No embeddable tool at this url.
+        '501':
+          description: The format is not `json`.
+          content:
+            text/plain:
+              schema: { type: string }
+              example: Only the json format is supported.
+components:
+  schemas:
+    Widget:
+      type: object
+      additionalProperties: false
+      required: [version, type, title, provider_name, provider_url, cache_age, html, width, height]
+      properties:
+        version: { type: string, const: '1.0', description: Version of oEmbed. }
+        type: { type: string, const: rich, description: Kind of content in oEmbed. }
+        title: { type: string, description: Name of the tool in the language of the widget. }
+        provider_name: { type: string, const: ArteonTools }
+        provider_url: { type: string, format: uri, const: https://arteontools.com }
+        cache_age: { type: integer, description: Number of seconds for which you can keep the answer. }
+        html: { type: string, description: An `iframe` with the tool and a line with a link to its page. }
+        width: { type: integer, minimum: 1, maximum: 720 }
+        height: { type: integer, minimum: 1, maximum: 640 }

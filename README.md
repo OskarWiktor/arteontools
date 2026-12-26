@@ -165,6 +165,7 @@ If you would rather pick the tool from a list than paste code, there are free pa
 - **[Pale Moon extension](palemoon)** that lists text with too little contrast on the current page.
 - **[Wolfram Language function](wolfram)** that computes the WCAG contrast ratio of two colors.
 - **[R package](r)** for contrast, print sizes and rem units.
+- **[oEmbed API](oembed)** described in OpenAPI, for blogs and editors that turn links into widgets.
 - **[Galaxy tool](galaxy)** that adds the WCAG contrast ratio to a table with colors.
 - **[Tekton task](tekton)** that fails a CI pipeline when text and background colors have too little contrast.
 - **[Command line tool](wasmer)** for contrast, print sizes and rem, which runs on Wasmer.
