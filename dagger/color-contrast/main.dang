@@ -17,6 +17,9 @@ type ColorContrast {
 
   """
   Fails when a pair of colors is below its contrast limit.
+
+  To find a readable shade, try the pair in the
+  [color contrast checker](https://arteontools.com/colours/palettes-contrast/color-contrast-checker).
   """
   pub contrast(ws: Workspace!): Void @check {
     let check = checked(ws)
