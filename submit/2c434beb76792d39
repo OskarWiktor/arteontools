@@ -1,0 +1,6 @@
+: 1
+name: libcolorcontrast
+version: 1.0.0
+language: c++
+summary: C++ library that measures WCAG color contrast and picks readable text
+license: MIT; MIT License.
