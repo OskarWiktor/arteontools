@@ -14,7 +14,7 @@ begin
    Put_Line (Format_Ratio (Ratio));                      --  6.70:1
    Put_Line (Level'Image (Normal_Text_Level (Ratio)));   --  AA
    Put_Line (A4.Width'Image & " x" & A4.Height'Image);   --  2480 x 3508
-   Put_Line (Long_Float'Image (Px_To_Rem (18.0)));       --  1.125
+   Put_Line (Long_Float'Image (Px_To_Rem (18.0)));       --  1.12500000000000E+00
 end Demo;
 ```
 
@@ -26,7 +26,7 @@ alr with designcalc --use=https://github.com/OskarWiktor/arteontools.git --subdi
 
 `To_Color` reads `#1d4ed8`, `1d4ed8` and `fff` and raises `Invalid_Color` for anything else. The other functions raise `Invalid_Value` when a number is not above 0 and up to 1,000,000, or when a print is smaller than one pixel. `Format_Ratio` cuts to two decimals, not rounding, so a pair that fails AA never shows 4.50:1.
 
-Run the tests with `alr build && ./bin/tests` in `designcalc/tests`. Tested with GNAT 14 through Alire 2.1, in the development and release profiles.
+Run the tests with `alr build && ./bin/tests` in `designcalc/tests`. Tested with GNAT 16 through Alire 2.1, in the development and release profiles.
 
 ## Links
 
