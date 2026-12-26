@@ -168,6 +168,7 @@ If you would rather pick the tool from a list than paste code, there are free pa
 - **[HP 48 program](hp48)** for contrast, rem and print sizes on a calculator.
 - **[PostgreSQL extension](postgresql)** with SQL functions for contrast, print sizes and rem.
 - **[Pale Moon extension](palemoon)** that lists text with too little contrast on the current page.
+- **[Rust crate](rust)** that checks the WCAG contrast of two colors and finds the closest shade that passes.
 - **[Wolfram Language function](wolfram)** that computes the WCAG contrast ratio of two colors.
 - **[R package](r)** for contrast, print sizes and rem units.
 - **[oEmbed API](oembed)** described in OpenAPI, for blogs and editors that turn links into widgets.

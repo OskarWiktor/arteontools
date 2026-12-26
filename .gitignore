@@ -11,3 +11,5 @@ compiled/
 .swiftpm/
 Package.resolved
 julia/Manifest.toml
+target/
+rust/Cargo.lock

@@ -1,0 +1,17 @@
+[package]
+name = "colorcontrast"
+version = "1.0.0"
+edition = "2021"
+rust-version = "1.65"
+description = "WCAG contrast ratio of two colors, AA and AAA checks, and the closest readable shade of a color"
+homepage = "https://arteontools.com"
+repository = "https://github.com/OskarWiktor/arteontools"
+documentation = "https://docs.rs/colorcontrast"
+readme = "README.md"
+license = "MIT"
+keywords = ["color", "contrast", "wcag", "accessibility", "luminance"]
+categories = ["accessibility", "graphics"]
+
+[lints.rust]
+missing_docs = "warn"
+unsafe_code = "forbid"
