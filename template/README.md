@@ -15,3 +15,10 @@ A one-page template for a conference, workshop day or local event. HTML, CSS and
 Download: [fairday-html-template-1.0.0.zip](../downloads/fairday-html-template-1.0.0.zip). Instructions are in `fairday/README.txt`.
 
 The template is under the MIT license. The Archivo font is under the SIL Open Font License 1.1.
+
+## Versions for site generators
+
+- [Eleventy starter](fairday-eleventy/)
+- [Zola theme](https://github.com/OskarWiktor/arteontools/tree/zola-fairday), in its own branch
+
+Both keep the whole event in one data file, so the schedule positions are worked out for you.
