@@ -27,6 +27,16 @@ end;
 
 Convert system colors such as `clBtnFace` with `ColorToRGB` first.
 
+## Lazarus package
+
+`colorcontrast_lazarus.lpk` adds `TContrastLabel` to the Misc tab of the component palette. It works like `TLabel`, but draws its caption in black or white, whichever has the higher contrast with the color behind it. When you change the color of the form or panel, the caption follows.
+
+1. In Lazarus choose Package > Open Package File (.lpk) and open `colorcontrast_lazarus.lpk`.
+2. Choose Use > Install and let Lazarus rebuild the IDE.
+3. Place a `TContrastLabel` on a form. `demo/contrastdemo.lpi` shows it in action.
+
+`BackgroundColor`, `TextColor` and `Contrast` return the colors in use and their ratio. A disabled label keeps the standard gray look. The label reads the `Color` of its parent, so it does not see a gradient or an image painted there.
+
 ## Tests
 
 The tests run with Free Pascal 3.2 in Delphi mode:
@@ -34,6 +44,8 @@ The tests run with Free Pascal 3.2 in Delphi mode:
 ```sh
 fpc TestColorContrast.dpr && ./TestColorContrast
 ```
+
+`TContrastLabel` was tested on Linux with Lazarus 3.0 and the GTK 2 widget set.
 
 The unit has not been compiled with Embarcadero Delphi yet. If you find a problem there, please open an issue.
 
