@@ -178,6 +178,7 @@ If you would rather pick the tool from a list than paste code, there are free pa
 - **[GNU Octave package](octave)** with functions for colour contrast, print sizes in pixels and rem.
 - **[Swift package](swift)** with the same calculations for apps on Apple platforms and Linux.
 - **[Julia package](julia)** with the same calculations for scripts and notebooks.
+- **[Ada crate](ada)** for Alire with the same calculations.
 
 They have the same settings as the code on the tool page. The link to ArteonTools under the widget is off until you turn it on.
 

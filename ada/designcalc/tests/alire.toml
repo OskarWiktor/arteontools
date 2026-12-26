@@ -1,0 +1,14 @@
+name = "tests"
+description = "Tests for designcalc"
+version = "1.0.0"
+authors = ["ArteonTools"]
+maintainers = ["ArteonTools <contact@arteontools.com>"]
+maintainers-logins = ["OskarWiktor"]
+licenses = "MIT"
+executables = ["tests"]
+
+[[depends-on]]
+designcalc = "*"
+
+[[pins]]
+designcalc = { path='..' }
