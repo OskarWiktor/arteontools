@@ -1,0 +1,34 @@
+#pragma once
+
+// The numeric version format is AAAAABBBBBCCCCCDDDE where:
+//
+// AAAAA - major version number
+// BBBBB - minor version number
+// CCCCC - bugfix version number
+// DDD   - alpha / beta (DDD + 500) version number
+// E     - final (0) / snapshot (1)
+//
+// When DDDE is not 0, 1 is subtracted from AAAAABBBBBCCCCC. For example:
+//
+// Version      AAAAABBBBBCCCCCDDDE
+//
+// 0.1.0        0000000001000000000
+// 0.1.2        0000000001000020000
+// 1.2.3        0000100002000030000
+// 2.2.0-a.1    0000200001999990010
+// 3.0.0-b.2    0000299999999995020
+// 2.2.0-a.1.z  0000200001999990011
+//
+#define LIBCOLORCONTRAST_VERSION       $libcolorcontrast.version.project_number$ULL
+#define LIBCOLORCONTRAST_VERSION_STR   "$libcolorcontrast.version.project$"
+#define LIBCOLORCONTRAST_VERSION_ID    "$libcolorcontrast.version.project_id$"
+#define LIBCOLORCONTRAST_VERSION_FULL  "$libcolorcontrast.version$"
+
+#define LIBCOLORCONTRAST_VERSION_MAJOR $libcolorcontrast.version.major$
+#define LIBCOLORCONTRAST_VERSION_MINOR $libcolorcontrast.version.minor$
+#define LIBCOLORCONTRAST_VERSION_PATCH $libcolorcontrast.version.patch$
+
+#define LIBCOLORCONTRAST_PRE_RELEASE   $libcolorcontrast.version.pre_release$
+
+#define LIBCOLORCONTRAST_SNAPSHOT_SN   $libcolorcontrast.version.snapshot_sn$ULL
+#define LIBCOLORCONTRAST_SNAPSHOT_ID   "$libcolorcontrast.version.snapshot_id$"

@@ -1,0 +1,6 @@
+$out_root/
+{
+  include libcolorcontrast/
+}
+
+export $out_root/libcolorcontrast/$import.target

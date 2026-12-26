@@ -1,0 +1,14 @@
+: 1
+name: libcolorcontrast
+version: 1.0.0
+language: c++
+summary: C++ library that measures WCAG color contrast and picks readable text
+license: MIT ; MIT License.
+topics: C++, color, contrast, accessibility, WCAG
+description-file: README.md
+url: https://arteontools.com/colours/palettes-contrast/color-contrast-checker
+src-url: https://github.com/OskarWiktor/arteontools/tree/main/cpp
+doc-url: https://github.com/OskarWiktor/arteontools/blob/main/cpp/README.md
+email: contact@arteontools.com
+depends: * build2 >= 0.18.0
+depends: * bpkg >= 0.18.0
