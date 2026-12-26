@@ -1,0 +1,4 @@
+comment = 'WCAG color contrast, print sizes in pixels and rem units'
+default_version = '1.0.1'
+relocatable = false
+superuser = false
