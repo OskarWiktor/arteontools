@@ -1,0 +1,15 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Contrast test</title><style>body{font:16px sans-serif;background:#fff;color:#000}div,p,h2{margin:12px}</style></head><body>
+<h2>Test page</h2>
+<p style="color:#777">4.47 fails</p>
+<p style="color:#767676">4.54 passes</p>
+<p style="color:#949494;font-size:24px">3.03 large passes</p>
+<p style="color:#949494;font-size:18.67px;font-weight:bold">3.03 bold large passes</p>
+<p style="color:#949494;font-size:18px;font-weight:bold">3.03 bold 18px fails</p>
+<div style="background:rgba(0,0,0,.5)"><p style="color:#fff">white on half black 3.97 fails</p></div>
+<p style="color:rgba(0,0,0,.4)">transparent text fails</p>
+<div style="background:linear-gradient(#000,#fff)"><p>on a gradient, skipped</p></div>
+<p style="opacity:.5">half opaque, skipped</p>
+<p style="display:none;color:#eee">hidden, ignored</p><p style="visibility:hidden;color:#eee">invisible, ignored</p>
+<div style="background:#1d4ed8"><p style="color:#fff">6.70 passes</p><p style="color:#1d4ed8">same color 1.00 fails</p></div>
+<div style="height:900px"></div><p style="color:#bbb">far below, fails &lt;b&gt;</p>
+<script>var x="not text"</script></body></html>

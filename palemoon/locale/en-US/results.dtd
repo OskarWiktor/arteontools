@@ -1,0 +1,10 @@
+<!ENTITY results.title "Contrast Check">
+<!ENTITY results.ratio "Contrast">
+<!ENTITY results.needed "Needed">
+<!ENTITY results.color "Text color">
+<!ENTITY results.background "Background">
+<!ENTITY results.text "Text">
+<!ENTITY results.hint "Select a row to see the text on the page.">
+<!ENTITY results.site "Try other colors on arteontools.com">
+<!ENTITY results.again "Check Again">
+<!ENTITY results.close "Close">

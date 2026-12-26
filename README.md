@@ -161,6 +161,7 @@ If you would rather pick the tool from a list than paste code, there are free pa
 - **[Java library](java)** for contrast, rem and print sizes, on Maven Central as `com.arteontools:designcalc`.
 - **[HP 48 program](hp48)** for contrast, rem and print sizes on a calculator.
 - **[PostgreSQL extension](postgresql)** with SQL functions for contrast, print sizes and rem.
+- **[Pale Moon extension](palemoon)** that lists text with too little contrast on the current page.
 - **[Tekton task](tekton)** that fails a CI pipeline when text and background colors have too little contrast.
 - **[Command line tool](wasmer)** for contrast, print sizes and rem, which runs on Wasmer.
 - **[openSUSE spec file](opensuse)** and **[SlackBuild](slackbuilds)** for the same command line tool.

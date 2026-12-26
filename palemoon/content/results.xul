@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet href="chrome://global/skin/" type="text/css"?>
+<!DOCTYPE window SYSTEM "chrome://contrastcheck/locale/results.dtd">
+<window xmlns="http://www.mozilla.org/keymaster/gatekeeper/there.is.only.xul"
+        title="&results.title;" windowtype="contrastcheck:results" id="contrastcheck-results"
+        onload="Results.init();" onunload="Results.clearMark();" persist="screenX screenY width height">
+  <script type="application/javascript" src="chrome://contrastcheck/content/results.js"/>
+  <keyset>
+    <key keycode="VK_ESCAPE" oncommand="window.close();"/>
+  </keyset>
+  <vbox flex="1" style="padding: 10px;">
+    <description id="summary" style="margin-bottom: 8px;"/>
+    <tree id="problems" flex="1" hidecolumnpicker="true" seltype="single" onselect="Results.show();">
+      <treecols>
+        <treecol id="col-ratio" label="&results.ratio;" width="95"/>
+        <splitter class="tree-splitter"/>
+        <treecol id="col-needed" label="&results.needed;" width="90"/>
+        <splitter class="tree-splitter"/>
+        <treecol id="col-color" label="&results.color;" width="105"/>
+        <splitter class="tree-splitter"/>
+        <treecol id="col-background" label="&results.background;" width="115"/>
+        <splitter class="tree-splitter"/>
+        <treecol id="col-text" label="&results.text;" flex="1"/>
+      </treecols>
+      <treechildren id="rows"/>
+    </tree>
+    <description id="hint" style="margin-top: 8px;">&results.hint;</description>
+    <hbox align="center" style="margin-top: 6px;">
+      <label class="text-link" id="site" value="&results.site;" onclick="Results.openSite();"/>
+      <spacer flex="1"/>
+      <button label="&results.again;" oncommand="Results.run();"/>
+      <button label="&results.close;" oncommand="window.close();"/>
+    </hbox>
+  </vbox>
+</window>

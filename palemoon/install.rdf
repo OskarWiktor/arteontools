@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RDF xmlns="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:em="http://www.mozilla.org/2004/em-rdf#">
+  <Description about="urn:mozilla:install-manifest">
+    <em:id>contrast-check@arteontools.com</em:id>
+    <em:type>2</em:type>
+    <em:bootstrap>true</em:bootstrap>
+    <em:name>Contrast Check</em:name>
+    <em:version>1.0.0</em:version>
+    <em:description>Finds text on the current page that is hard to read and shows its WCAG contrast ratio.</em:description>
+    <em:creator>ArteonTools</em:creator>
+    <em:homepageURL>https://arteontools.com</em:homepageURL>
+    <em:iconURL>chrome://contrastcheck/content/icon.png</em:iconURL>
+    <em:targetApplication>
+      <Description>
+        <em:id>{8de7fcbb-c55c-4fbe-bfc5-fc555c87dbc4}</em:id>
+        <em:minVersion>35.0.0</em:minVersion>
+        <em:maxVersion>35.*</em:maxVersion>
+      </Description>
+    </em:targetApplication>
+  </Description>
+</RDF>
