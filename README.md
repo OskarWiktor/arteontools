@@ -179,6 +179,7 @@ If you would rather pick the tool from a list than paste code, there are free pa
 - **[Vite plugin](vite-plugin-color-contrast)**, **[gulp plugin](gulp-color-contrast)** and **[Gatsby plugin](gatsby-plugin-color-contrast)** that stop a build when the color variables in your CSS are too hard to read.
 - **[Storybook addon](storybook-addon-color-contrast)** that shows the contrast of your design system colors next to every story.
 - **[Node-RED node](node-red-text-contrast)** that picks the readable text color for a changing background, for dashboards and status tiles.
+- **[Joplin plugin](joplin-plugin-long-sentences)** that lists the long sentences of a note and takes you to each one.
 - **[Dagger module](dagger/color-contrast)** that runs the same check of CSS color variables in a container.
 - **[Tekton task](tekton)** that fails a CI pipeline when text and background colors have too little contrast.
 - **[Command line tool](wasmer)** for contrast, print sizes and rem, which runs on Wasmer.

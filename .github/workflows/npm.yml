@@ -21,6 +21,7 @@ jobs:
           - gatsby-plugin-color-contrast
           - storybook-addon-color-contrast
           - node-red-text-contrast
+          - joplin-plugin-long-sentences
     defaults:
       run:
         working-directory: ${{ matrix.package }}

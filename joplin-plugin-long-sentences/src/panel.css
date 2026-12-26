@@ -1,0 +1,67 @@
+main {
+  box-sizing: border-box;
+  height: 100vh;
+  overflow-y: auto;
+  padding: 12px;
+  color: var(--joplin-color);
+  background: var(--joplin-background-color);
+  font-family: var(--joplin-font-family);
+  font-size: var(--joplin-font-size);
+  line-height: 1.5;
+}
+
+h1 {
+  margin: 0 0 8px;
+  font-size: 1.15em;
+}
+
+p {
+  margin: 0 0 8px;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+button {
+  display: block;
+  width: 100%;
+  margin-bottom: 8px;
+  padding: 8px;
+  border: 1px solid var(--joplin-divider-color);
+  border-radius: 4px;
+  color: inherit;
+  background: transparent;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+button:hover {
+  background: var(--joplin-background-color-hover3);
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--joplin-url-color);
+  outline-offset: 2px;
+}
+
+.count {
+  display: block;
+  font-weight: bold;
+}
+
+.text {
+  overflow-wrap: anywhere;
+}
+
+footer {
+  margin-top: 16px;
+}
+
+a {
+  color: var(--joplin-url-color);
+}

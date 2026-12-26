@@ -16,3 +16,5 @@ rust/Cargo.lock
 node_modules/
 package-lock.json
 storybook-addon-color-contrast/dist/
+joplin-plugin-long-sentences/dist/
+joplin-plugin-long-sentences/publish/
