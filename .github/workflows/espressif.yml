@@ -1,0 +1,18 @@
+name: Publish ColorContrast to the ESP Component Registry
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: espressif/upload-components-ci-action@v2
+        with:
+          components: "colorcontrast: platformio"
+          namespace: "oskarwiktor"
