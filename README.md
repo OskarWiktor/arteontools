@@ -162,6 +162,7 @@ If you would rather pick the tool from a list than paste code, there are free pa
 - **[HP 48 program](hp48)** for contrast, rem and print sizes on a calculator.
 - **[PostgreSQL extension](postgresql)** with SQL functions for contrast, print sizes and rem.
 - **[Pale Moon extension](palemoon)** that lists text with too little contrast on the current page.
+- **[Wolfram Language function](wolfram)** that computes the WCAG contrast ratio of two colors.
 - **[Tekton task](tekton)** that fails a CI pipeline when text and background colors have too little contrast.
 - **[Command line tool](wasmer)** for contrast, print sizes and rem, which runs on Wasmer.
 - **[openSUSE spec file](opensuse)** and **[SlackBuild](slackbuilds)** for the same command line tool.
