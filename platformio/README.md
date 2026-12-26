@@ -69,6 +69,10 @@ bool readable = contrast >= kNormalText;
 
 The numbers assume a display that shows sRGB colors. A cheap panel, a low backlight or sunlight lowers the real contrast, so check important screens on the device too.
 
+## Example: a contrast checker with two LEDs
+
+[examples/ContrastLeds](examples/ContrastLeds) reads two colors from the Serial Monitor and prints their contrast. A green LED on pin 8 means at least 4.5:1, a red LED on pin 9 means less. Give each LED a 220 Ω resistor.
+
 ## Tests
 
 `pio test -e native` runs the tests on the computer, and `pio test -e uno --without-uploading` runs them on a simulated Arduino Uno.
