@@ -1,0 +1,25 @@
+{
+  "name": "designcalc",
+  "abstract": "WCAG color contrast, print sizes in pixels and rem units",
+  "description": "SQL functions for design data: the WCAG 2.2 contrast ratio and level of two hex colors, pixels for a print size at a given DPI and back, and pixels to rem. The functions are immutable, so they work in CHECK constraints, generated columns and indexes, for example to keep unreadable color pairs out of a theme table.",
+  "version": "1.0.0",
+  "maintainer": "ArteonTools <contact@arteontools.com>",
+  "license": "mit",
+  "provides": {
+    "designcalc": {
+      "abstract": "WCAG color contrast, print sizes in pixels and rem units",
+      "file": "sql/designcalc--1.0.0.sql",
+      "docfile": "doc/designcalc.md",
+      "version": "1.0.0"
+    }
+  },
+  "prereqs": { "runtime": { "requires": { "PostgreSQL": "14.0.0", "plpgsql": 0 } } },
+  "resources": {
+    "homepage": "https://arteontools.com",
+    "bugtracker": { "web": "https://github.com/OskarWiktor/arteontools/issues" },
+    "repository": { "url": "https://github.com/OskarWiktor/arteontools.git", "web": "https://github.com/OskarWiktor/arteontools/tree/main/postgresql", "type": "git" }
+  },
+  "generated_by": "ArteonTools",
+  "meta-spec": { "version": "1.0.0", "url": "https://pgxn.org/meta/spec.txt" },
+  "tags": ["color", "contrast", "wcag", "accessibility", "design", "dpi", "print", "units"]
+}

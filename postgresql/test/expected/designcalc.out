@@ -1,0 +1,93 @@
+\set VERBOSITY terse
+CREATE SCHEMA design;
+CREATE EXTENSION designcalc SCHEMA design;
+SET search_path = design;
+-- luminance
+SELECT relative_luminance('#000'), relative_luminance('FFFFFF'), round(relative_luminance('#1d4ed8')::numeric, 4);
+ relative_luminance | relative_luminance | round  
+--------------------+--------------------+--------
+                  0 |                  1 | 0.1067
+(1 row)
+
+-- contrast, with short and long colors, any case, and swapped order
+SELECT round(contrast_ratio(t, b)::numeric, 3) AS ratio, contrast_level(t, b) AS normal, contrast_level(t, b, true) AS large
+FROM (VALUES ('#000', '#fff'), ('#fff', '#000000'), ('1D4ED8', 'FFFFFF'), ('#777777', '#ffffff'), ('#767676', '#FFF'), ('#949494', '#fff'), ('#fff', '#fff')) AS c(t, b);
+ ratio  | normal | large 
+--------+--------+-------
+ 21.000 | AAA    | AAA
+ 21.000 | AAA    | AAA
+  6.702 | AA     | AAA
+  4.478 | fail   | AA
+  4.542 | AA     | AAA
+  3.033 | fail   | AA
+  1.000 | fail   | fail
+(7 rows)
+
+-- print sizes
+SELECT print_to_px(210, 'mm'), print_to_px(29.7, 'cm', 300), print_to_px(8.5, 'IN', 300), print_to_px(72, 'pt', 96), print_to_px(0, 'mm');
+ print_to_px | print_to_px | print_to_px | print_to_px | print_to_px 
+-------------+-------------+-------------+-------------+-------------
+        2480 |        3508 |        2550 |          96 |           0
+(1 row)
+
+SELECT px_to_print(2480, 'mm'), px_to_print(1920, 'cm', 96), px_to_print(300, 'in'), px_to_print(96, 'pt', 96);
+ px_to_print | px_to_print | px_to_print | px_to_print 
+-------------+-------------+-------------+-------------
+      209.97 |       50.80 |        1.00 |       72.00
+(1 row)
+
+-- rem
+SELECT px_to_rem(24), px_to_rem(18, 10), rem_to_px(1.5), rem_to_px(1.8, 10);
+ px_to_rem | px_to_rem | rem_to_px | rem_to_px 
+-----------+-----------+-----------+-----------
+    1.5000 |    1.8000 |     24.00 |     18.00
+(1 row)
+
+-- NULL in, NULL out
+SELECT contrast_ratio(NULL, '#fff') IS NULL AS a, print_to_px(NULL, 'mm') IS NULL AS b, px_to_rem(NULL) IS NULL AS c;
+ a | b | c 
+---+---+---
+ t | t | t
+(1 row)
+
+-- wrong input
+SELECT contrast_ratio('blue', '#fff');
+ERROR:  invalid hex color: "blue"
+SELECT contrast_ratio('#12345', '#fff');
+ERROR:  invalid hex color: "#12345"
+SELECT contrast_ratio('##fff', '#fff');
+ERROR:  invalid hex color: "##fff"
+SELECT contrast_ratio('', '#fff');
+ERROR:  invalid hex color: ""
+SELECT print_to_px(10, 'km');
+ERROR:  unknown unit: "km"
+SELECT print_to_px(-1, 'mm');
+ERROR:  length cannot be negative and dpi must be greater than 0
+SELECT print_to_px(1, 'mm', 0);
+ERROR:  length cannot be negative and dpi must be greater than 0
+SELECT px_to_print(-5, 'mm');
+ERROR:  pixels cannot be negative and dpi must be greater than 0
+SELECT px_to_rem(16, 0);
+ERROR:  base must be greater than 0
+-- a CHECK constraint that keeps unreadable pairs out of a table, and an index
+CREATE TEMP TABLE theme (name text, text_color text, background text, CHECK (contrast_ratio(text_color, background) >= 4.5));
+INSERT INTO theme VALUES ('blue', '#1d4ed8', '#ffffff');
+INSERT INTO theme VALUES ('gray', '#999999', '#ffffff');
+ERROR:  new row for relation "theme" violates check constraint "theme_check"
+CREATE INDEX ON theme (relative_luminance(background));
+SELECT name FROM theme;
+ name 
+------
+ blue
+(1 row)
+
+-- the functions work when the schema is not in the search path
+RESET search_path;
+SELECT design.contrast_level('#1d4ed8', '#ffffff');
+ contrast_level 
+----------------
+ AA
+(1 row)
+
+DROP TABLE theme;
+DROP EXTENSION designcalc;
