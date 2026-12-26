@@ -1,0 +1,45 @@
+{
+  "name": "@arteontools/node-red-text-contrast",
+  "version": "1.0.0",
+  "description": "A Node-RED node that picks the readable text color for a changing background and measures its WCAG contrast",
+  "keywords": [
+    "node-red",
+    "color",
+    "contrast",
+    "accessibility",
+    "wcag",
+    "dashboard"
+  ],
+  "homepage": "https://arteontools.com/embed/docs/node-red-text-contrast/index.html",
+  "bugs": "https://github.com/OskarWiktor/arteontools/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/OskarWiktor/arteontools.git",
+    "directory": "node-red-text-contrast"
+  },
+  "license": "MIT",
+  "author": "ArteonTools (https://arteontools.com)",
+  "files": [
+    "nodes",
+    "examples"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "node-red": {
+    "version": ">=3.0.0",
+    "nodes": {
+      "text-contrast": "nodes/text-contrast.js"
+    }
+  },
+  "dependencies": {
+    "culori": "^4.0.2"
+  },
+  "devDependencies": {
+    "node-red": "^5.0.12",
+    "node-red-node-test-helper": "^0.3.6"
+  }
+}

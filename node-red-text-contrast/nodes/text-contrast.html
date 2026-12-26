@@ -1,0 +1,85 @@
+<script type="text/javascript">
+  RED.nodes.registerType('text-contrast', {
+    category: 'function',
+    color: '#C7DCEB',
+    defaults: {
+      name: { value: '' },
+      property: { value: 'payload', required: true, validate: RED.validators.typedInput({ type: 'msg' }) },
+      darkText: { value: '#111111' },
+      lightText: { value: '#ffffff' },
+      level: { value: 'AA' },
+    },
+    inputs: 1,
+    outputs: 1,
+    icon: 'font-awesome/fa-adjust',
+    label() {
+      return this.name || 'text contrast';
+    },
+    labelStyle() {
+      return this.name ? 'node_label_italic' : '';
+    },
+    oneditprepare() {
+      $('#node-input-property').typedInput({ default: 'msg', types: ['msg'] });
+    },
+  });
+</script>
+
+<script type="text/html" data-template-name="text-contrast">
+  <div class="form-row">
+    <label for="node-input-name"><i class="fa fa-tag"></i> Name</label>
+    <input type="text" id="node-input-name" placeholder="Name">
+  </div>
+  <div class="form-row">
+    <label for="node-input-property"><i class="fa fa-paint-brush"></i> Background</label>
+    <input type="text" id="node-input-property" style="width: 70%">
+  </div>
+  <div class="form-row">
+    <label for="node-input-darkText"><i class="fa fa-font"></i> Dark text</label>
+    <input type="text" id="node-input-darkText" placeholder="#111111">
+  </div>
+  <div class="form-row">
+    <label for="node-input-lightText"><i class="fa fa-font"></i> Light text</label>
+    <input type="text" id="node-input-lightText" placeholder="#ffffff">
+  </div>
+  <div class="form-row">
+    <label for="node-input-level"><i class="fa fa-check"></i> Level</label>
+    <select id="node-input-level" style="width: 70%">
+      <option value="AA">AA, 4.5 to 1</option>
+      <option value="AAA">AAA, 7 to 1</option>
+      <option value="large">AA for large text, 3 to 1</option>
+    </select>
+  </div>
+</script>
+
+<script type="text/html" data-help-name="text-contrast">
+  <p>Picks the text color that is easier to read on a background color and measures the contrast according to WCAG 2.</p>
+
+  <h3>Input</h3>
+  <dl class="message-properties">
+    <dt>payload <span class="property-type">string | object | array</span></dt>
+    <dd>the background: a CSS color such as <code>#ffcc00</code> or <code>orange</code>, an object
+      <code>{r, g, b}</code> or an array <code>[r, g, b]</code> with values from 0 to 255. You can choose another
+      message property in the settings.</dd>
+  </dl>
+
+  <h3>Output</h3>
+  <dl class="message-properties">
+    <dt>textColor <span class="property-type">string</span></dt>
+    <dd>the text color with the higher contrast, as a hex value</dd>
+    <dt>background <span class="property-type">string</span></dt>
+    <dd>the background as a hex value</dd>
+    <dt>contrast <span class="property-type">number</span></dt>
+    <dd>the contrast ratio from 1 to 21, rounded down to two decimal places</dd>
+    <dt>readable <span class="property-type">boolean</span></dt>
+    <dd><code>true</code> when the contrast reaches the chosen level</dd>
+  </dl>
+
+  <h3>Details</h3>
+  <p>Leave one of the two text fields empty to measure a single text color instead of choosing between two.</p>
+  <p>A value that is not a color, or a translucent color, sends no message. A <code>catch</code> node receives the error.</p>
+
+  <h3>References</h3>
+  <ul>
+    <li><a href="https://arteontools.com/colours/palettes-contrast/color-contrast-checker" target="_blank">Color contrast checker</a>, the same measurement in the browser</li>
+  </ul>
+</script>

@@ -20,6 +20,7 @@ jobs:
           - gulp-color-contrast
           - gatsby-plugin-color-contrast
           - storybook-addon-color-contrast
+          - node-red-text-contrast
     defaults:
       run:
         working-directory: ${{ matrix.package }}

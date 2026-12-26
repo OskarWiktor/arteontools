@@ -1,0 +1,11 @@
+[
+  {"id":"a1c0e5d27b3f0001","type":"tab","label":"Readable status tile","disabled":false,"info":"Click an inject node and look at the debug sidebar."},
+  {"id":"a1c0e5d27b3f0002","type":"inject","z":"a1c0e5d27b3f0001","name":"Warning, yellow","props":[{"p":"payload"}],"repeat":"","once":false,"topic":"","payload":"#ffcc00","payloadType":"str","x":150,"y":80,"wires":[["a1c0e5d27b3f0005"]]},
+  {"id":"a1c0e5d27b3f0003","type":"inject","z":"a1c0e5d27b3f0001","name":"Alarm, dark red","props":[{"p":"payload"}],"repeat":"","once":false,"topic":"","payload":"{\"r\":139,\"g\":0,\"b\":0}","payloadType":"json","x":150,"y":140,"wires":[["a1c0e5d27b3f0005"]]},
+  {"id":"a1c0e5d27b3f0004","type":"inject","z":"a1c0e5d27b3f0001","name":"Not a color","props":[{"p":"payload"}],"repeat":"","once":false,"topic":"","payload":"warm","payloadType":"str","x":140,"y":200,"wires":[["a1c0e5d27b3f0005"]]},
+  {"id":"a1c0e5d27b3f0005","type":"text-contrast","z":"a1c0e5d27b3f0001","name":"","property":"payload","darkText":"#111111","lightText":"#ffffff","level":"AA","x":350,"y":140,"wires":[["a1c0e5d27b3f0006"]]},
+  {"id":"a1c0e5d27b3f0006","type":"template","z":"a1c0e5d27b3f0001","name":"HTML of the tile","field":"payload","fieldType":"msg","format":"html","syntax":"mustache","template":"<div style=\"background: {{background}}; color: {{textColor}}; padding: 1em\">Boiler room</div>","output":"str","x":550,"y":140,"wires":[["a1c0e5d27b3f0007"]]},
+  {"id":"a1c0e5d27b3f0007","type":"debug","z":"a1c0e5d27b3f0001","name":"Tile","active":true,"tosidebar":true,"console":false,"tostatus":false,"complete":"true","targetType":"full","x":730,"y":140,"wires":[]},
+  {"id":"a1c0e5d27b3f0008","type":"catch","z":"a1c0e5d27b3f0001","name":"","scope":["a1c0e5d27b3f0005"],"uncaught":false,"x":350,"y":240,"wires":[["a1c0e5d27b3f0009"]]},
+  {"id":"a1c0e5d27b3f0009","type":"debug","z":"a1c0e5d27b3f0001","name":"Error","active":true,"tosidebar":true,"console":false,"tostatus":false,"complete":"error","targetType":"msg","x":530,"y":240,"wires":[]}
+]
