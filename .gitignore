@@ -10,3 +10,4 @@ compiled/
 .build/
 .swiftpm/
 Package.resolved
+julia/Manifest.toml

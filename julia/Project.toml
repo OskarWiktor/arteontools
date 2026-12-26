@@ -1,0 +1,13 @@
+name = "DesignCalc"
+uuid = "3986f676-95da-4588-88a1-041b8d629fe2"
+authors = ["ArteonTools <contact@arteontools.com>"]
+version = "1.0.0"
+
+[compat]
+julia = "1.10"
+
+[extras]
+Test = "8dfed614-e22c-5e08-85e1-65c5234f0b40"
+
+[targets]
+test = ["Test"]
