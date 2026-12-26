@@ -1,0 +1,10 @@
+name=designcalc
+version=1
+prettyVersion=1.0.0
+authors=[ArteonTools](https://arteontools.com)
+url=https://arteontools.com/colours/palettes-contrast/color-contrast-checker
+categories=Utilities
+sentence=WCAG color contrast, print sizes in pixels and px to rem for your sketches.
+paragraph=Checks the contrast of two colors against WCAG 2 levels AA and AAA, converts millimeters, centimeters, inches and points to pixels at any DPI and back, and turns pixels into rem. The formulas match the calculators on ArteonTools.
+minRevision=1285
+maxRevision=0
