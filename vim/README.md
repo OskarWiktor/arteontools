@@ -21,9 +21,7 @@ With [vim-plug](https://github.com/junegunn/vim-plug):
 Plug 'OskarWiktor/arteontools', { 'rtp': 'vim' }
 ```
 
-Without a plugin manager:
-
-download [arteontools-vim-1.0.0.zip](https://github.com/OskarWiktor/arteontools/raw/main/downloads/arteontools-vim-1.0.0.zip) and unpack it in `~/.vim/pack/arteontools/start/`, or in `~/.local/share/nvim/site/pack/arteontools/start/` for Neovim. Then run `:helptags ALL`.
+Without a plugin manager, download [arteontools-vim-1.0.0.zip](https://github.com/OskarWiktor/arteontools/raw/main/downloads/arteontools-vim-1.0.0.zip) and unpack it in `~/.vim/pack/arteontools/start/`, or in `~/.local/share/nvim/site/pack/arteontools/start/` for Neovim. Then run `:helptags ALL`.
 
 ## Tests
 
