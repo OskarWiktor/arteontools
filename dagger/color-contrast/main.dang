@@ -1,0 +1,41 @@
+"""
+Checks the WCAG contrast of the color variables in your CSS.
+
+List the pairs of text and background colors in color-contrast.json. The check
+fails when one of them is too hard to read, in the light or in the dark theme.
+"""
+type ColorContrast {
+  """
+  Path of the settings file. The CSS paths in it are relative to this file.
+  """
+  config: String! = "color-contrast.json"
+
+  """
+  Image with Node.js 20 or newer that runs the check.
+  """
+  image: String! = "node:24-alpine"
+
+  """
+  Fails when a pair of colors is below its contrast limit.
+  """
+  pub contrast(ws: Workspace!): Void @check {
+    checked(ws, expect: ReturnType.SUCCESS).sync
+    null
+  }
+
+  """
+  Returns the result as text: the number of checked pairs, or a list of the pairs to change.
+  """
+  pub report(ws: Workspace!): String! {
+    checked(ws, expect: ReturnType.ANY).combinedOutput
+  }
+
+  let checked(ws: Workspace!, expect: ReturnType!): Container! {
+    container
+      .from(image)
+      .withFile("/css-token-contrast.mjs", currentModule.source.file("css-token-contrast.mjs"))
+      .withMountedDirectory("/work", ws.directory("/", include: ["**/*.css", config]))
+      .withWorkdir("/work")
+      .withExec(["node", "/css-token-contrast.mjs", config], expect: expect)
+  }
+}
