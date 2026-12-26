@@ -162,6 +162,7 @@ If you would rather pick the tool from a list than paste code, there are free pa
 - **[HP 48 program](hp48)** for contrast, rem and print sizes on a calculator.
 - **[Tekton task](tekton)** that fails a CI pipeline when text and background colors have too little contrast.
 - **[Command line tool](wasmer)** for contrast, print sizes and rem, which runs on Wasmer.
+- **[openSUSE spec file](opensuse)** and **[SlackBuild](slackbuilds)** for the same command line tool.
 - **[n8n workflow template](n8n)** that checks which brand color pairs are readable.
 - **[Penpot plugin](penpot/print-size)** that creates boards in real paper sizes and shows how large the selected layers print.
 - **[Piwigo plugin](piwigo)** that shows the print size, aspect ratio and megapixels of each photo.
