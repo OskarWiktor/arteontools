@@ -1,0 +1,11 @@
+name: p5.contrast
+description: Measures the WCAG contrast between two colors and picks black or white text that stays readable on any background.
+category: color
+sourceUrl: https://github.com/OskarWiktor/arteontools/tree/main/p5
+websiteUrl: https://arteontools.com/colours/palettes-contrast/color-contrast-checker
+featuredImage: ../images/p5.contrast.png
+featuredImageAlt: Nine colored tiles, each with black or white text showing its contrast ratio and WCAG level.
+author:
+  name: ArteonTools
+  url: https://arteontools.com
+license: MIT
