@@ -159,6 +159,7 @@ If you would rather pick the tool from a list than paste code, there are free pa
 - **[Arduino and PlatformIO library](platformio)** that picks a readable text color for any background on a color display.
 - **[Bubble plugin](bubble)** with one element that shows any tool, for apps built on bubble.io.
 - **[Java library](java)** for contrast, rem and print sizes, on Maven Central as `com.arteontools:designcalc`.
+- **[Kotlin Multiplatform library](kotlin)** with the same functions, on Maven Central as `com.arteontools:designcalc-kotlin`.
 - **[HP 48 program](hp48)** for contrast, rem and print sizes on a calculator.
 - **[PostgreSQL extension](postgresql)** with SQL functions for contrast, print sizes and rem.
 - **[Pale Moon extension](palemoon)** that lists text with too little contrast on the current page.
