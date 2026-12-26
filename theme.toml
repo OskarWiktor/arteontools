@@ -1,0 +1,13 @@
+name = "Fairday"
+description = "A one-page theme for a conference, workshop day or local event, with a schedule for two rooms"
+tags = ["event", "conference", "one-page", "landing-page", "responsive"]
+license = "MIT"
+homepage = "https://github.com/OskarWiktor/arteontools/tree/zola-fairday"
+min_version = "0.23.0"
+demo = "https://arteontools.com/embed/templates/fairday/index.html"
+
+[extra]
+
+[author]
+name = "ArteonTools"
+homepage = "https://arteontools.com"

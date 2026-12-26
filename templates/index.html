@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+{% set event = section.extra -%}
+<html lang="{{ lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ section.title }}</title>
+  <meta name="description" content="{{ section.description }}">
+  <meta name="theme-color" content="#f3f7f6">
+  <link rel="icon" href="{{ get_url(path="images/icon.svg") }}" type="image/svg+xml">
+  <link rel="preload" href="{{ get_url(path="fonts/archivo-latin.woff2") }}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{ get_url(path="css/style.css") }}">
+  <script src="{{ get_url(path="js/main.js") }}" defer></script>
+</head>
+<body data-event="{{ event.name }}" data-start="{{ event.starts_at }}" data-end="{{ event.ends_at }}" data-place="{{ event.place }}">
+  <a class="skip" href="#main">Skip to the content</a>
+
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="#main">{{ event.name }}</a>
+      <nav class="nav" aria-label="Main">
+        <a href="#schedule">Schedule</a>
+        <a href="#speakers">Speakers</a>
+        <a href="#venue">Venue</a>
+        <a href="#questions">Questions</a>
+      </nav>
+      <a class="button" href="#tickets">Get a ticket</a>
+    </div>
+  </header>
+
+  <main id="main" style="--hours: {{ event.day_end - event.day_start }}; --rows: {{ (event.day_end - event.day_start) * 12 }}">
+    <section class="opening">
+      <div class="wrap">
+        <h1>{{ event.headline }}</h1>
+        <div class="facts">
+          <div>
+            <p>{{ event.intro }}</p>
+            <div class="actions">
+              <a class="button" href="#tickets">Get a ticket</a>
+              <button class="button plain" type="button" data-calendar hidden>Add to calendar</button>
+            </div>
+          </div>
+          <dl>
+            <dt>When</dt>
+            <dd>{{ event.when }}</dd>
+          </dl>
+          <dl>
+            <dt>Where</dt>
+            <dd>{{ event.place }}</dd>
+          </dl>
+        </div>
+      </div>
+      <div class="glance" aria-hidden="true">
+        <div class="wrap">
+          <div class="bars">
+            {% for session in event.sessions -%}
+            {% set from_parts = session.start | split(pat=":") %}{% set to_parts = session.end | split(pat=":") -%}
+{% set from = (from_parts[0] | int) * 60 + (from_parts[1] | int) - event.day_start * 60 -%}
+{% set long = (to_parts[0] | int) * 60 + (to_parts[1] | int) - event.day_start * 60 - from -%}
+            <span class="{% if session.room == "first" %}a{% elif session.room == "second" %}b{% else %}both{% endif %}" style="grid-column: {{ from // 5 + 1 }} / span {{ long // 5 }}"></span>
+            {% endfor %}
+          </div>
+          <div class="hours">{% for i in range(end=event.day_end - event.day_start) %}<span>{% set hour = event.day_start + i %}{% if hour < 10 %}0{% endif %}{{ hour }}</span>{% endfor %}</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="schedule">
+      <div class="wrap">
+        <div class="plan-head">
+          <div>
+            <h2>{{ event.schedule_heading }}</h2>
+            <p class="lead">{{ event.schedule_intro }}</p>
+          </div>
+          <button class="button plain" type="button" data-print hidden>Print the schedule</button>
+        </div>
+        <ol class="plan">
+          <li class="track track-a" aria-hidden="true">{{ event.first_room }}</li>
+          <li class="track track-b" aria-hidden="true">{{ event.second_room }}</li>
+          {% for i in range(end=event.day_end - event.day_start) %}
+          <li class="hour" style="--from: {{ i * 12 }}; --long: 12" aria-hidden="true">{% set hour = event.day_start + i %}{% if hour < 10 %}0{% endif %}{{ hour }}:00</li>
+          {% endfor %}
+          {% for session in event.sessions -%}
+          {% set from_parts = session.start | split(pat=":") %}{% set to_parts = session.end | split(pat=":") -%}
+{% set from = (from_parts[0] | int) * 60 + (from_parts[1] | int) - event.day_start * 60 -%}
+{% set long = (to_parts[0] | int) * 60 + (to_parts[1] | int) - event.day_start * 60 - from -%}
+          <li class="in-{% if session.room == "first" %}a{% elif session.room == "second" %}b{% else %}both{% endif %}{% if session.is_break is defined and session.is_break %} pause{% endif %}" style="--from: {{ from // 5 }}; --long: {{ long // 5 }}" data-from="{{ from }}" data-minutes="{{ long }}">
+            <article class="slot">
+              {% if session.room == "first" %}<span class="hall">{{ event.first_room }}</span>{% elif session.room == "second" %}<span class="hall">{{ event.second_room }}</span>{% endif %}
+              <time datetime="{{ session.start }}">{{ session.start }} to {{ session.end }}</time>
+              <h3>{{ session.title }}</h3>
+              {% if session.note is defined %}<p class="who">{{ session.note }}</p>{% endif %}
+            </article>
+          </li>
+          {% endfor %}
+        </ol>
+      </div>
+    </section>
+
+    <section class="section people" id="speakers">
+      <div class="wrap">
+        <h2>{{ event.speakers_heading }}</h2>
+        <ul>
+          {% for speaker in event.speakers %}
+          <li>
+            <img src="{{ get_url(path=speaker.photo) }}" width="88" height="88" alt="">
+            <div>
+              <h3>{{ speaker.name }}</h3>
+              <p class="role">{{ speaker.role }}</p>
+              <p>{{ speaker.about }}</p>
+            </div>
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+    </section>
+
+    <section class="section tickets" id="tickets">
+      <div class="wrap">
+        <h2>Tickets</h2>
+        <p class="lead">{{ event.tickets_intro }}</p>
+        <table class="prices">
+          {% for ticket in event.tickets %}
+          <tr>
+            <th scope="row">{{ ticket.name }}</th>
+            <td class="cost">{{ ticket.price }}</td>
+            <td>{{ ticket.details }}</td>
+            <td><a class="button plain" href="{{ ticket.url }}">{{ ticket.button }}</a></td>
+          </tr>
+          {% endfor %}
+        </table>
+      </div>
+    </section>
+
+    <section class="section place" id="venue">
+      <div class="wrap">
+        <div>
+          <h2>{{ event.venue_heading }}</h2>
+          <address>{{ event.building }}<br>{{ event.street }}</address>
+          <ul>
+            {% for fact in event.venue_facts %}
+            <li>{{ fact }}</li>
+            {% endfor %}
+          </ul>
+        </div>
+        <img src="{{ get_url(path=event.map) }}" width="720" height="480" alt="{{ event.map_text }}">
+      </div>
+    </section>
+
+    <section class="section questions" id="questions">
+      <div class="wrap asks">
+        <h2>{{ event.questions_heading }}</h2>
+        <div>
+          {% for item in event.questions %}
+          <details>
+            <summary>{{ item.question }}</summary>
+            <p>{{ item.answer }}</p>
+          </details>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <p>{{ event.footer }}. Write to <a href="mailto:{{ event.email }}">{{ event.email }}</a></p>
+      <p>Template by <a href="https://arteontools.com/">ArteonTools</a></p>
+    </div>
+  </footer>
+</body>
+</html>
