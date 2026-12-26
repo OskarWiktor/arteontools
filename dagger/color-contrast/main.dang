@@ -19,7 +19,10 @@ type ColorContrast {
   Fails when a pair of colors is below its contrast limit.
   """
   pub contrast(ws: Workspace!): Void @check {
-    checked(ws, expect: ReturnType.SUCCESS).sync
+    let check = checked(ws)
+    if (check.exitCode != 0) {
+      raise check.combinedOutput
+    }
     null
   }
 
@@ -27,15 +30,15 @@ type ColorContrast {
   Returns the result as text: the number of checked pairs, or a list of the pairs to change.
   """
   pub report(ws: Workspace!): String! {
-    checked(ws, expect: ReturnType.ANY).combinedOutput
+    checked(ws).combinedOutput
   }
 
-  let checked(ws: Workspace!, expect: ReturnType!): Container! {
+  let checked(ws: Workspace!): Container! {
     container
       .from(image)
       .withFile("/css-token-contrast.mjs", currentModule.source.file("css-token-contrast.mjs"))
       .withMountedDirectory("/work", ws.directory("/", include: ["**/*.css", config]))
       .withWorkdir("/work")
-      .withExec(["node", "/css-token-contrast.mjs", config], expect: expect)
+      .withExec(["node", "/css-token-contrast.mjs", config], expect: ReturnType.ANY)
   }
 }
