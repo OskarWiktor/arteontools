@@ -7,3 +7,6 @@ arteontools-test-library*
 dub.selections.json
 __pycache__/
 compiled/
+.build/
+.swiftpm/
+Package.resolved

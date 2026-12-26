@@ -175,6 +175,7 @@ If you would rather pick the tool from a list than paste code, there are free pa
 - **[D library](d)** for DUB, with the same options as the Go and Haxe packages.
 - **[SWI-Prolog pack](prolog/pack)** with a predicate and a grammar rule for `html_write`.
 - **[GNU Octave package](octave)** with functions for colour contrast, print sizes in pixels and rem.
+- **[Swift package](swift)** with the same calculations for apps on Apple platforms and Linux.
 
 They have the same settings as the code on the tool page. The link to ArteonTools under the widget is off until you turn it on.
 
