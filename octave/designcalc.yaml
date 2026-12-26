@@ -1,0 +1,36 @@
+---
+layout: "package"
+permalink: "designcalc/"
+description: >-
+  Calculators for graphics and web design: WCAG contrast of two colors,
+  print sizes in mm, cm, inches or points to pixels at any DPI and back,
+  and pixels to rem.
+icon: "https://arteontools.com/apple-touch-icon.png"
+links:
+- icon: "fas fa-home"
+  label: "homepage"
+  url: "https://arteontools.com"
+- icon: "far fa-copyright"
+  label: "MIT"
+  url: "https://github.com/OskarWiktor/arteontools/blob/main/octave/designcalc/COPYING"
+- icon: "fas fa-code-branch"
+  label: "repository"
+  url: "https://github.com/OskarWiktor/arteontools/tree/main/octave"
+- icon: "fas fa-book"
+  label: "package documentation"
+  url: "https://github.com/OskarWiktor/arteontools/blob/main/octave/README.md"
+- icon: "fas fa-bug"
+  label: "report a problem"
+  url: "https://github.com/OskarWiktor/arteontools/issues"
+maintainers:
+- name: "ArteonTools"
+  contact: "contact@arteontools.com"
+versions:
+- id: "1.0.0"
+  date: "2026-12-26"
+  sha256: "28e8ed590e5f286ae126e05f6e46c6c59dac659fe6158ca07fa401a92a03f035"
+  url: "https://raw.githubusercontent.com/OskarWiktor/arteontools/main/downloads/designcalc-1.0.0.tar.gz"
+  depends:
+  - "octave (>= 6.1.0)"
+  - "pkg"
+---
