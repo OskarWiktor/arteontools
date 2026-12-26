@@ -163,6 +163,7 @@ If you would rather pick the tool from a list than paste code, there are free pa
 - **[Scheme library](scheme)** `(arteontools color-contrast)` with the same functions for R7RS Scheme.
 - **[Bubble plugin](bubble)** with one element that shows any tool, for apps built on bubble.io.
 - **[Java library](java)** for contrast, rem and print sizes, on Maven Central as `com.arteontools:designcalc`.
+- **[Vaadin Flow component](vaadin)** with two color fields and the WCAG result, on Maven Central as `com.arteontools:vaadin-contrast-checker`.
 - **[Kotlin Multiplatform library](kotlin)** with the same functions, on Maven Central as `com.arteontools:designcalc-kotlin`.
 - **[Scala library](scala)** with the same functions for Scala 3 and 2.13, on Maven Central as `com.arteontools:designcalc-scala`.
 - **[HP 48 program](hp48)** for contrast, rem and print sizes on a calculator.
