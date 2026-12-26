@@ -43,4 +43,18 @@ For Arduino, ESP32 and Particle boards there is a [version without the C++ stand
 
 To check a single pair of colors with a preview, use the [color contrast checker](https://arteontools.com/colours/palettes-contrast/color-contrast-checker) on [ArteonTools](https://arteontools.com).
 
+
+## Building with CMake
+
+The library also builds with CMake 3.16 or newer, for projects that do not use build2:
+
+```sh
+cmake -S cpp -B build -DBUILD_SHARED_LIBS=OFF
+cmake --build build
+ctest --test-dir build
+cmake --install build --prefix /usr/local
+```
+
+After installing, use it with `find_package(colorcontrast CONFIG REQUIRED)` and link `colorcontrast::colorcontrast`.
+
 License: MIT
