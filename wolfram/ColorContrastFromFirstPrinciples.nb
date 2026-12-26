@@ -1,0 +1,814 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Wolfram 15.0' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       154,          7]
+NotebookDataLength[     32668,        805]
+NotebookOptionsPosition[     29901,        766]
+NotebookOutlinePosition[     30268,        781]
+CellTagsIndexPosition[     30225,        778]
+WindowTitle->Color Contrast from First Principles
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+Cell["Color Contrast from First Principles", "Title",ExpressionUUID->"040c3f54-4b73-4991-b384-79acb88e4b39"],
+
+Cell["ArteonTools", "Author",ExpressionUUID->"acd8da89-089b-4b15-897f-f09a5b3e1f38"],
+
+Cell["\<\
+Readable text needs a difference in brightness between the letters and the \
+background. The Web Content Accessibility Guidelines (WCAG) measure it with \
+one number, the contrast ratio, which runs from 1 for two identical colors to \
+21 for black on white. This notebook builds that number from its definition \
+and uses it to test a small palette.\
+\>", "Text",ExpressionUUID->"d5dd518c-0438-4b68-9260-5c15e866d0ce"],
+
+Cell["From color values to luminance", "Section",ExpressionUUID->"757d13d0-32c6-46de-acf9-75c3290c3657"],
+
+Cell["\<\
+Screens store colors with a gamma curve, so a channel value of 0.5 does not \
+mean half the light. The first function undoes that curve. The second adds \
+the three channels with the weights that WCAG gives to red, green and blue. \
+Green gets the largest weight because the eye responds to it most strongly.\
+\>", "Text",ExpressionUUID->"845474a2-12de-462e-aac3-829916db3cbb"],
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"ClearAll", "[", 
+   RowBox[{
+   "linearChannel", ",", " ", "luminance", ",", " ", "contrastRatio"}], "]"}],
+   ";"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"linearChannel", "[", "v_", "]"}], " ", ":=", " ", 
+   RowBox[{"If", "[", 
+    RowBox[{
+     RowBox[{"v", " ", "<=", " ", "0.04045"}], ",", " ", 
+     RowBox[{"v", "/", "12.92"}], ",", " ", 
+     RowBox[{
+      RowBox[{"(", 
+       RowBox[{
+        RowBox[{"(", 
+         RowBox[{"v", " ", "+", " ", "0.055"}], ")"}], "/", "1.055"}], ")"}], 
+      "^", "2.4"}]}], "]"}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"luminance", "[", 
+    RowBox[{"c_", "?", "ColorQ"}], "]"}], " ", ":=", " ", 
+   RowBox[{
+    RowBox[{"{", 
+     RowBox[{"0.2126", ",", " ", "0.7152", ",", " ", "0.0722"}], "}"}], " ", ".",
+     " ", 
+    RowBox[{"(", 
+     RowBox[{"linearChannel", " ", "/@", " ", 
+      RowBox[{
+       RowBox[{"N", "[", 
+        RowBox[{"List", " ", "@@", " ", 
+         RowBox[{"ColorConvert", "[", 
+          RowBox[{"c", ",", " ", "\"\<RGB\>\""}], "]"}]}], "]"}], "[", 
+       RowBox[{"[", 
+        RowBox[{"1", " ", ";;", " ", "3"}], "]"}], "]"}]}], ")"}]}]}], 
+  ";"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"contrastRatio", "[", 
+    RowBox[{"a_", ",", " ", "b_"}], "]"}], " ", ":=", " ", 
+   RowBox[{
+    RowBox[{
+     RowBox[{
+      RowBox[{"(", 
+       RowBox[{
+        RowBox[{"Max", "[", "#", "]"}], " ", "+", " ", "0.05"}], ")"}], "/", 
+      RowBox[{"(", 
+       RowBox[{
+        RowBox[{"Min", "[", "#", "]"}], " ", "+", " ", "0.05"}], ")"}]}], " ",
+      "&"}], "[", 
+    RowBox[{"{", 
+     RowBox[{
+      RowBox[{"luminance", "[", "a", "]"}], ",", " ", 
+      RowBox[{"luminance", "[", "b", "]"}]}], "}"}], "]"}]}], ";"}]}], "Input",\
+ExpressionUUID->"2e08e814-00d9-4760-bdd2-881ebb7b7fa5"],
+
+Cell[BoxData[
+ RowBox[{"Plot", "[", 
+  RowBox[{
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"linearChannel", "[", "v", "]"}], ",", " ", "v"}], "}"}], ",", 
+   " ", 
+   RowBox[{"{", 
+    RowBox[{"v", ",", " ", "0", ",", " ", "1"}], "}"}], ",", " ", 
+   RowBox[{"PlotLegends", " ", "->", " ", 
+    RowBox[{"{", 
+     RowBox[{"\"\<light\>\"", ",", " ", "\"\<stored value\>\""}], "}"}]}], ",",
+    " ", 
+   RowBox[{"AxesLabel", " ", "->", " ", 
+    RowBox[{"{", 
+     RowBox[{"\"\<channel\>\"", ",", " ", "None"}], "}"}]}]}], "]"}]], "Input",\
+ExpressionUUID->"6e72c6fc-6824-4706-9a41-e4b9a30a39c1"],
+
+Cell[BoxData[
+ TemplateBox[{
+   GraphicsBox[{{{{{}, {}, 
+        TagBox[{
+          Directive[
+           Opacity[1.], 
+           RGBColor[0.24, 0.6, 0.8], 
+           AbsoluteThickness[2]], 
+          
+          LineBox[{{2.040816326530612*^-8, 1.579579200101093*^-9}, {
+           0.00030671792055962676`, 0.000023739777133098048`}, {
+           0.0006134154329559882, 0.000047477974686995996`}, {
+           0.0012268104577487112`, 0.00009495436979479189}, {
+           0.002453600507334157, 0.0001899071600103837}, {
+           0.004907180606505049, 0.0003798127404415673}, {
+           0.009814340804846833, 0.0007596239013039344}, {0.0196286612015304, 
+           0.0015192462230286688`}, {0.04013112244897959, 
+           0.0031061240285587917`}}], 
+          LineBox[CompressedData["
+1:eJwVj2k4FHgAxqO2ZqPJ3YGsWVIR8rQk6a1UilE5SkoTHcpdmlYpaaxJhdge
+jUJKjogMMYQpOdKGHA2hNMKYyoz5Z0vIs2b14X1+n95L/1Cwy1HFGTNmeE7r
+J7VD4qJzejPRphydHfPWF5cYlKOudlk4LabnMTz8UHw4eHFpYhbm15Y6TFT7
+gRpkyz5nlY2FpjesFDj+eB7ZvW92+H0gb1wcsD0QFvmqs3UoD3AgqX2XbvAJ
+KMlZnvZLuDBzUmQPejNx09edYbKVC3nNlrl9kUwYtJt4qQZx8Xrhq9TJDCbW
+53YefveEi/TK73OviZkoz+XwykwLkVu/9NuywNMYdpXyHZsLcX7kscX6i39i
+d05S46l5j/C+2ueC3tMzMHSWfaqNKUHYbhub88nhWBxhv/ZYegm2pJvnj9aH
+Q+Xh3Zi5ZSXQDkqduvE1HD8orqbO/SVo9E8McnS6gNZnZaeEa3jYc9vnylXF
+CISZs6bGB3lg1Y5RVq29iOb5GhqmG8rguC3pbE8FC6HN1rj5rRzmKvmp0eNR
+oJryBl9SKqAy1HrpqyobmXHmsZM6FXhkMOB90piNNrpRN2NLBWyFmLjHYMO4
+UeOUIacCtzkFqsLnbPS+INmPrCpRLz6vXJZ0CfbVWdRXYXw4/B2kNG/7ZSwo
+URUqKFThYtA/YuWBGJT22zW1rKtBc8SgpHffddT43db2kNZh/Mc3SsDhJIwu
+tZ3/MPAFohsYaWH8VChO5KloGzbAI6sqXjEjHZZyr1LXgiaUb/rq/lYpC01R
+q5vrV7Rgb2yIoRo/B3oJkolcWStMvGnsv2gPIRnrFXaYv4Ym7UaduKUQmUOV
+DdRrAux4PMeOd7oYVN37RCRqh06gd/rMbaWI9eX53DV4A/+29QE3dMvxfUOe
+6HhEJ/LHbzX6+vHBtKgr0artwpGiMl9GaRV6C+pi2vTfYi+/J9GythqTfu0p
+y8PeIcHBe4VmTS2MN86Z8qnsAfcKwyiq8jns7+kfK1ogRJLWqH6E/AVCdQ/S
++jx7MTUkmIyyaYCJdLdSp9MHxDz2GvO40gT1+V8odT8+QEVGj7ee/jmrKoX7
+e2ofhnoSNV8IW+G/urL7V8d+VESr04J3v0be9kN3n37vR/krjgW1U4BRyWIV
+MWcAdsI2g84dHeC52s9M3CzCrFbba0bjbxCxjX2nRCyCWehODy1OF/TfO3Rl
+sAeBZFiJbd5irVVU4iILMTYXzuyqXdADzyUtEwoCMfzpzPxJ0XuMNsT1n2B9
+xEaalvt3SS9uzmIwXQw+ocBc7zh95APUhbx7inWfEEkPzbT+0odfwllu1ic/
+w05S2n2EOoAZuQxuv9oQTJm27+7QRAhJ5sap1QyhMFjrKmXvIJ4YX6aoBklw
+vUpkpHVdDFWHEJNIqhSaGpDuevYRPStbBWf5UrAEcQJrtc8oTIOBiDEMbTOP
+TZ7uQzjAtVTVnRrGJrly9bo7Elxkp7N6HshwR80l0H7eMB5+0k2h0gmCIwMq
+bwXIcPk220u4g8ByZ+5YS4gMR1yGDQucCVYFrBuZfVYGHT6/0MmdINY9QieU
+LcPV+P31sYcIOoxM3LzSZDhueWtk7lmC9rU1TntaZaBFaWybk00g9RFwWlcT
+TK05P68zh0DznNPVJTYE3cMDr7PzCGztJTaBGwkS3IsPbC0iqErL61ae3iFf
+4XKKzSdYsP9fudsxgp62+LSZAgKzC2b/UZIJHl8aOyzoIFj0m6jj0F2CRJuD
+yzO6pvcV0QKfTPc6ZpmWbBISZBu6dzKLCSrOvHrJ+kzgKtiZIm0i4Kz8I95Z
+SmDPnO1Ln8492Z/qpk8IKhXCRvO7CZbRA3qffSOI2VfkcEJMMEuhPTNhjMCt
+j6UumPZ94Nn4ef0gCGlclmL5lYDvl2Fm/h9B4+n8vuQJgiQ9pVG5nGB8nfrH
+n/wf21zluA==
+           "]]}, Annotation[#, "Charting`Private`Tag#1"]& ], 
+        TagBox[{
+          Directive[
+           Opacity[1.], 
+           RGBColor[0.95, 0.627, 0.1425], 
+           AbsoluteThickness[2]], 
+          LineBox[CompressedData["
+1:eJxFxW0w03EcAPCNdZRrjMr9adxE5SlOUlKpuMhDneHk8nRCWk/InXR1WrdJ
+nua6nZTnh5R2jGyuMnHsdDnPo1GzMUtj83RndnRZ9cL39+JzH0r8XWqiHg6H
+C/7n/wGJypGu+fAz2xN8LFJkmLv39kcrS8paMV84cED8vhwLgyMStB3PsQR4
+yuWpTwGWDlftvZydizFgumHroWcYG74SWc1dWa2DjXT0KD8rLmwXsqTsyePB
+GYOe3iVrH2FzHkmKx3fCbXKf/qFT3XA3rdwyUi2ENQdPGzfe/gLrbXBMLO36
+YA9dXFtoUz/cz3Af7HUYgq2LVBsNS8OwSiuTjruOwnUL7X3EQhFMJL9ZVijG
+4Pwb/KQq22/w+lmOIjlLDKe7CXn7eiZgWZMwb4TyHf5NGyu1f/ADdjxnsJXU
+LoH9aijXW8ylcAY51mYmSgY7qcONxMHTsJnxiqFwE03oLOUeKJuBb7q3T+4M
+lMOci/FVn9fRGpWFyVzxLMwP9dNn+yrgLH9mJW8OTZkKmKhl/oRPHmewMbc5
+OMpqaAMvQmv6CuQp9F9wCSEmnWqrhM2k/Bo9IXrHI3qYZ+o8jGuI4cpNF+C0
+V9wC0250h2OOIemOCiYFpDk9IaphifOwKFOAbq7wtlXELMLRXA8SeQv9mFlN
+l7xbghuV5FJi0DKcU86Mk15CJ1AX7ZpC0PsFgubgCHQu62pvfjw62ePl6q5M
+tA1jj79BPXrrxMPd4rfoycXZ0XoOuiiiNfpCC1rnQL3HFKAlI6wKfRH6Q7b2
+mmgczfaKta+dQAe+PsI7L0V/uj/wlT6PLnY+xgpRo1PlZWGUZfThoFuyrjU0
+AT9WV6RFT/O9aHGbaAGt1sX1D/qFtZFGp0P/BaO4ekM=
+           "]]}, Annotation[#, "Charting`Private`Tag#2"]& ], {}}}, {}}}, {
+    DisplayFunction -> Identity, PlotInteractivity :> True, DisplayFunction -> 
+     Identity, Ticks -> {Automatic, Automatic}, AxesOrigin -> {0, 0}, 
+     FrameTicks -> {{Automatic, Automatic}, {Automatic, Automatic}}, 
+     GridLines -> {None, None}, PlotInteractivity :> True, 
+     DefaultBaseStyle -> {"PlotGraphics", "Graphics"}, DisplayFunction -> 
+     Identity, PlotRangePadding -> {{
+        Scaled[0.02], 
+        Scaled[0.02]}, {
+        Scaled[0.05], 
+        Scaled[0.05]}}, PlotRangeClipping -> True, ImagePadding -> All, 
+     PlotInteractivity :> True, DisplayFunction -> Identity, 
+     PlotInteractivity :> True, 
+     DefaultBaseStyle -> {"PlotGraphics", "Graphics"}, AspectRatio -> 
+     NCache[GoldenRatio^(-1), 0.6180339887498948], Axes -> {True, True}, 
+     AxesLabel -> {
+       FormBox[
+        TagBox["\"channel\"", HoldForm], TraditionalForm], None}, 
+     AxesOrigin -> {0, 0}, DisplayFunction :> Identity, 
+     Frame -> {{False, False}, {False, False}}, 
+     FrameLabel -> {{None, None}, {None, None}}, 
+     FrameTicks -> {{Automatic, Automatic}, {Automatic, Automatic}}, 
+     GridLines -> {None, None}, GridLinesStyle -> Directive[
+       GrayLevel[0.5, 0.4]], 
+     Method -> {
+      "DefaultBoundaryStyle" -> Automatic, 
+       "DefaultGraphicsInteraction" -> {
+        "Version" -> 1.2, "TrackMousePosition" -> {True, False}, 
+         "Effects" -> {
+          "Highlight" -> {"ratio" -> 2}, "HighlightPoint" -> {"ratio" -> 2}, 
+           "Droplines" -> {
+            "freeformCursorMode" -> True, 
+             "placement" -> {"x" -> "All", "y" -> "None"}}}}, 
+       "DefaultMeshStyle" -> AbsolutePointSize[6], "ScalingFunctions" -> None,
+        "CoordinatesToolOptions" -> {"DisplayFunction" -> ({
+           (Identity[#]& )[
+            Part[#, 1]], 
+           (Identity[#]& )[
+            Part[#, 2]]}& ), "CopiedValueFunction" -> ({
+           (Identity[#]& )[
+            Part[#, 1]], 
+           (Identity[#]& )[
+            Part[#, 2]]}& )}}, 
+     PlotRange -> {{0, 1}, {0., 0.9999999795918367}}, PlotRangeClipping -> 
+     True, PlotRangePadding -> {{
+        Scaled[0.02], 
+        Scaled[0.02]}, {
+        Scaled[0.02], 
+        Scaled[0.02]}}, Ticks -> {Automatic, Automatic}}], 
+   FormBox[
+    FormBox[
+     TemplateBox[{"\"light\"", "\"stored value\""}, "LineLegend", 
+      DisplayFunction -> (FormBox[
+        StyleBox[
+         StyleBox[
+          PaneBox[
+           TagBox[
+            GridBox[{{
+               TagBox[
+                GridBox[{{
+                   GraphicsBox[{{
+                    Directive[
+                    EdgeForm[
+                    Directive[
+                    Opacity[0.3], 
+                    GrayLevel[0]]], 
+                    PointSize[0.5], 
+                    Opacity[1.], 
+                    RGBColor[0.24, 0.6, 0.8], 
+                    AbsoluteThickness[2]], {
+                    LineBox[{{0, 12.5}, {20, 12.5}}]}}, {
+                    Directive[
+                    EdgeForm[
+                    Directive[
+                    Opacity[0.3], 
+                    GrayLevel[0]]], 
+                    PointSize[0.5], 
+                    Opacity[1.], 
+                    RGBColor[0.24, 0.6, 0.8], 
+                    AbsoluteThickness[2]], {}}}, AspectRatio -> Full, 
+                    ImageSize -> {20, 12.5}, PlotRangePadding -> None, 
+                    ImagePadding -> Automatic, 
+                    BaselinePosition -> (Scaled[0.18000000000000002`] -> 
+                    Baseline)], #}, {
+                   GraphicsBox[{{
+                    Directive[
+                    EdgeForm[
+                    Directive[
+                    Opacity[0.3], 
+                    GrayLevel[0]]], 
+                    PointSize[0.5], 
+                    Opacity[1.], 
+                    RGBColor[0.95, 0.627, 0.1425], 
+                    AbsoluteThickness[2]], {
+                    LineBox[{{0, 12.5}, {20, 12.5}}]}}, {
+                    Directive[
+                    EdgeForm[
+                    Directive[
+                    Opacity[0.3], 
+                    GrayLevel[0]]], 
+                    PointSize[0.5], 
+                    Opacity[1.], 
+                    RGBColor[0.95, 0.627, 0.1425], 
+                    AbsoluteThickness[2]], {}}}, AspectRatio -> Full, 
+                    ImageSize -> {20, 12.5}, PlotRangePadding -> None, 
+                    ImagePadding -> Automatic, 
+                    BaselinePosition -> (Scaled[0.18000000000000002`] -> 
+                    Baseline)], #2}}, 
+                 GridBoxAlignment -> {
+                  "Columns" -> {Center, Left}, "Rows" -> {{Baseline}}}, 
+                 AutoDelete -> False, 
+                 GridBoxDividers -> {
+                  "Columns" -> {{False}}, "Rows" -> {{False}}}, 
+                 GridBoxItemSize -> {"Columns" -> {{All}}, "Rows" -> {{All}}},
+                  GridBoxSpacings -> {
+                  "Columns" -> {{0.5}}, "Rows" -> {{0.8}}}], "Grid"]}}, 
+             GridBoxAlignment -> {"Columns" -> {{Left}}, "Rows" -> {{Top}}}, 
+             AutoDelete -> False, 
+             GridBoxItemSize -> {
+              "Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}}, 
+             GridBoxSpacings -> {"Columns" -> {{1}}, "Rows" -> {{0}}}], 
+            "Grid"], Alignment -> Left, AppearanceElements -> None, 
+           ImageMargins -> {{5, 5}, {5, 5}}, ImageSizeAction -> 
+           "ResizeToFit"], LineIndent -> 0, StripOnInput -> False], {
+         FontFamily -> "Arial"}, Background -> Automatic, StripOnInput -> 
+         False], TraditionalForm]& ), 
+      InterpretationFunction :> (RowBox[{"LineLegend", "[", 
+         RowBox[{
+           RowBox[{"{", 
+             RowBox[{
+               RowBox[{"Directive", "[", 
+                 RowBox[{
+                   RowBox[{"Opacity", "[", "1.`", "]"}], ",", 
+                   
+                   TemplateBox[<|"color" -> RGBColor[0.24, 0.6, 0.8]|>, 
+                    "RGBColorSwatchTemplate"], ",", 
+                   RowBox[{"AbsoluteThickness", "[", "2", "]"}]}], "]"}], ",", 
+               RowBox[{"Directive", "[", 
+                 RowBox[{
+                   RowBox[{"Opacity", "[", "1.`", "]"}], ",", 
+                   
+                   TemplateBox[<|"color" -> RGBColor[0.95, 0.627, 0.1425]|>, 
+                    "RGBColorSwatchTemplate"], ",", 
+                   RowBox[{"AbsoluteThickness", "[", "2", "]"}]}], "]"}]}], 
+             "}"}], ",", 
+           RowBox[{"{", 
+             RowBox[{#, ",", #2}], "}"}], ",", 
+           RowBox[{"LegendMarkers", "\[Rule]", "None"}], ",", 
+           RowBox[{"LabelStyle", "\[Rule]", 
+             RowBox[{"{", "}"}]}], ",", 
+           RowBox[{"LegendLayout", "\[Rule]", "\"Column\""}]}], "]"}]& ), 
+      Editable -> True], TraditionalForm], TraditionalForm]},
+  "Legended",
+  DisplayFunction->(GridBox[{{
+      TagBox[
+       ItemBox[
+        PaneBox[
+         TagBox[#, "SkipImageSizeLevel"], Alignment -> {Center, Baseline}, 
+         BaselinePosition -> Baseline], DefaultBaseStyle -> "Labeled"], 
+       "SkipImageSizeLevel"], 
+      ItemBox[#2, DefaultBaseStyle -> "LabeledLabel"]}}, 
+    GridBoxAlignment -> {"Columns" -> {{Center}}, "Rows" -> {{Center}}}, 
+    AutoDelete -> False, GridBoxItemSize -> Automatic, 
+    BaselinePosition -> {1, 1}]& ),
+  Editable->True,
+  InterpretationFunction->(RowBox[{"Legended", "[", 
+     RowBox[{#, ",", 
+       RowBox[{"Placed", "[", 
+         RowBox[{#2, ",", "After"}], "]"}]}], "]"}]& )]], "Output",ExpressionU\
+UID->"6bb1a06a-d07d-402e-8720-1b3b9e5e1198"],
+
+Cell["Reading the ratio", "Section",ExpressionUUID->"b589d158-642c-4f96-ae8b-2c08bd479d8f"],
+
+Cell["\<\
+Black on white gives the maximum. The order of the two colors does not change \
+the result.\
+\>", "Text",ExpressionUUID->"fcfef48a-e36c-4c13-8e2c-e8218dc51a74"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{
+   RowBox[{"contrastRatio", "[", 
+    RowBox[{"Black", ",", " ", "White"}], "]"}], ",", " ", 
+   RowBox[{"contrastRatio", "[", 
+    RowBox[{"White", ",", " ", "Black"}], "]"}]}], "}"}]], "Input",ExpressionU\
+UID->"f73cb20a-5468-446b-b807-c5a4d1b33198"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{"21.`", ",", "21.`"}], "}"}]], "Output",ExpressionUUID->"39201ff3-6341-4471-869b-39e72afbcd78"],
+
+Cell["\<\
+Level AA asks for at least 4.5 for normal text and 3 for large text. Level \
+AAA asks for 7 and 4.5.\
+\>", "Text",ExpressionUUID->"f59dcd2f-1e66-482e-b969-3d9699a3606a"],
+
+Cell["The lightest gray that still passes", "Section",ExpressionUUID->"51bcc3b1-74f6-488d-9c3e-c3d485cdc3d7"],
+
+Cell["\<\
+All 256 grays can be tested in one line. The result is the lightest gray that \
+reaches 4.5 on a white background, written as a channel value and as its \
+hexadecimal pair.\
+\>", "Text",ExpressionUUID->"2a81355f-feeb-47bb-80f5-01483d52c1b1"],
+
+Cell[BoxData[
+ RowBox[{"With", "[", 
+  RowBox[{
+   RowBox[{"{", 
+    RowBox[{"g", " ", "=", " ", 
+     RowBox[{"Max", "[", 
+      RowBox[{"Select", "[", 
+       RowBox[{
+        RowBox[{"Range", "[", 
+         RowBox[{"0", ",", " ", "255"}], "]"}], ",", " ", 
+        RowBox[{
+         RowBox[{
+          RowBox[{"contrastRatio", "[", 
+           RowBox[{
+            RowBox[{"GrayLevel", "[", 
+             RowBox[{"#", "/", "255"}], "]"}], ",", " ", "White"}], "]"}], 
+          " ", ">=", " ", "4.5"}], " ", "&"}]}], "]"}], "]"}]}], "}"}], ",", 
+   " ", 
+   RowBox[{"{", 
+    RowBox[{"g", ",", " ", 
+     RowBox[{"IntegerString", "[", 
+      RowBox[{"g", ",", " ", "16", ",", " ", "2"}], "]"}], ",", " ", 
+     RowBox[{"contrastRatio", "[", 
+      RowBox[{
+       RowBox[{"GrayLevel", "[", 
+        RowBox[{"g", "/", "255"}], "]"}], ",", " ", "White"}], "]"}]}], 
+    "}"}]}], "]"}]], "Input",ExpressionUUID->"5f4be60c-22f1-4a4a-b4a8-\
+1b52b773c66c"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{"118", ",", "\<\"76\"\>", ",", "4.542224959605253`"}], 
+  "}"}]], "Output",ExpressionUUID->"85e21c58-ecdb-4580-bc21-ff78ed2ad887"],
+
+Cell["Testing a palette", "Section",ExpressionUUID->"20c361e1-85f3-4373-b825-674f30aba32c"],
+
+Cell["\<\
+The table shows the ratio for every text color in the rows on every \
+background in the columns. Values below 4.5 are printed in gray.\
+\>", "Text",ExpressionUUID->"496ba4bf-b716-4b8f-bf0a-82c9bbeacc42"],
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"palette", " ", "=", " ", 
+   RowBox[{"RGBColor", " ", "/@", " ", 
+    RowBox[{"{", 
+     RowBox[{"\"\<#1D3557\>\"", ",", " ", "\"\<#457B9D\>\"", ",", 
+      " ", "\"\<#E63946\>\"", ",", " ", "\"\<#A8DADC\>\"", ",", 
+      " ", "\"\<#F1FAEE\>\""}], "}"}]}]}], ";"}], "\n", 
+ RowBox[{"TableForm", "[", 
+  RowBox[{
+   RowBox[{"Outer", "[", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"With", "[", 
+       RowBox[{
+        RowBox[{"{", 
+         RowBox[{"r", " ", "=", " ", 
+          RowBox[{"Round", "[", 
+           RowBox[{
+            RowBox[{"contrastRatio", "[", 
+             RowBox[{"#1", ",", " ", "#2"}], "]"}], ",", " ", "0.01"}], 
+           "]"}]}], "}"}], ",", " ", 
+        RowBox[{"If", "[", 
+         RowBox[{
+          RowBox[{"r", " ", ">=", " ", "4.5"}], ",", " ", "r", ",", " ", 
+          RowBox[{"Style", "[", 
+           RowBox[{"r", ",", " ", "Gray"}], "]"}]}], "]"}]}], "]"}], " ", 
+      "&"}], ",", " ", "palette", ",", " ", "palette"}], "]"}], ",", " ", 
+   RowBox[{"TableHeadings", " ", "->", " ", 
+    RowBox[{"{", 
+     RowBox[{"palette", ",", " ", "palette"}], "}"}]}]}], "]"}]}], "Input",Exp\
+ressionUUID->"b74cc630-7ced-4f86-9c75-effe631d7876"],
+
+Cell[BoxData[
+ TagBox[
+  TagBox[GridBox[{
+     {
+      StyleBox["\[Null]",
+       ShowStringCharacters->False], 
+      TagBox[
+       TemplateBox[<|
+        "color" -> RGBColor[
+          0.11372549019607843`, 0.20784313725490197`, 0.3411764705882353]|>,
+        "RGBColorSwatchTemplate"],
+       HoldForm], 
+      TagBox[
+       TemplateBox[<|
+        "color" -> RGBColor[
+          0.27058823529411763`, 0.4823529411764706, 0.615686274509804]|>,
+        "RGBColorSwatchTemplate"],
+       HoldForm], 
+      TagBox[
+       TemplateBox[<|
+        "color" -> RGBColor[
+          0.9019607843137255, 0.2235294117647059, 0.27450980392156865`]|>,
+        "RGBColorSwatchTemplate"],
+       HoldForm], 
+      TagBox[
+       TemplateBox[<|
+        "color" -> RGBColor[
+          0.6588235294117647, 0.8549019607843137, 0.8627450980392157]|>,
+        "RGBColorSwatchTemplate"],
+       HoldForm], 
+      TagBox[
+       TemplateBox[<|
+        "color" -> RGBColor[
+          0.9450980392156862, 0.9803921568627451, 0.9333333333333333]|>,
+        "RGBColorSwatchTemplate"],
+       HoldForm]},
+     {
+      TagBox[
+       TemplateBox[<|
+        "color" -> RGBColor[
+          0.11372549019607843`, 0.20784313725490197`, 0.3411764705882353]|>,
+        "RGBColorSwatchTemplate"],
+       HoldForm], 
+      StyleBox["1.`",
+       StripOnInput->False,
+       LineColor->GrayLevel[0.5],
+       FrontFaceColor->GrayLevel[0.5],
+       BackFaceColor->GrayLevel[0.5],
+       GraphicsColor->GrayLevel[0.5],
+       FontColor->GrayLevel[0.5]], 
+      StyleBox["2.69`",
+       StripOnInput->False,
+       LineColor->GrayLevel[0.5],
+       FrontFaceColor->GrayLevel[0.5],
+       BackFaceColor->GrayLevel[0.5],
+       GraphicsColor->GrayLevel[0.5],
+       FontColor->GrayLevel[0.5]], 
+      StyleBox["2.97`",
+       StripOnInput->False,
+       LineColor->GrayLevel[0.5],
+       FrontFaceColor->GrayLevel[0.5],
+       BackFaceColor->GrayLevel[0.5],
+       GraphicsColor->GrayLevel[0.5],
+       FontColor->GrayLevel[0.5]], "8.08`", "11.56`"},
+     {
+      TagBox[
+       TemplateBox[<|
+        "color" -> RGBColor[
+          0.27058823529411763`, 0.4823529411764706, 0.615686274509804]|>,
+        "RGBColorSwatchTemplate"],
+       HoldForm], 
+      StyleBox["2.69`",
+       StripOnInput->False,
+       LineColor->GrayLevel[0.5],
+       FrontFaceColor->GrayLevel[0.5],
+       BackFaceColor->GrayLevel[0.5],
+       GraphicsColor->GrayLevel[0.5],
+       FontColor->GrayLevel[0.5]], 
+      StyleBox["1.`",
+       StripOnInput->False,
+       LineColor->GrayLevel[0.5],
+       FrontFaceColor->GrayLevel[0.5],
+       BackFaceColor->GrayLevel[0.5],
+       GraphicsColor->GrayLevel[0.5],
+       FontColor->GrayLevel[0.5]], 
+      StyleBox["1.1`",
+       StripOnInput->False,
+       LineColor->GrayLevel[0.5],
+       FrontFaceColor->GrayLevel[0.5],
+       BackFaceColor->GrayLevel[0.5],
+       GraphicsColor->GrayLevel[0.5],
+       FontColor->GrayLevel[0.5]], 
+      StyleBox["3.`",
+       StripOnInput->False,
+       LineColor->GrayLevel[0.5],
+       FrontFaceColor->GrayLevel[0.5],
+       BackFaceColor->GrayLevel[0.5],
+       GraphicsColor->GrayLevel[0.5],
+       FontColor->GrayLevel[0.5]], 
+      StyleBox["4.3`",
+       StripOnInput->False,
+       LineColor->GrayLevel[0.5],
+       FrontFaceColor->GrayLevel[0.5],
+       BackFaceColor->GrayLevel[0.5],
+       GraphicsColor->GrayLevel[0.5],
+       FontColor->GrayLevel[0.5]]},
+     {
+      TagBox[
+       TemplateBox[<|
+        "color" -> RGBColor[
+          0.9019607843137255, 0.2235294117647059, 0.27450980392156865`]|>,
+        "RGBColorSwatchTemplate"],
+       HoldForm], 
+      StyleBox["2.97`",
+       StripOnInput->False,
+       LineColor->GrayLevel[0.5],
+       FrontFaceColor->GrayLevel[0.5],
+       BackFaceColor->GrayLevel[0.5],
+       GraphicsColor->GrayLevel[0.5],
+       FontColor->GrayLevel[0.5]], 
+      StyleBox["1.1`",
+       StripOnInput->False,
+       LineColor->GrayLevel[0.5],
+       FrontFaceColor->GrayLevel[0.5],
+       BackFaceColor->GrayLevel[0.5],
+       GraphicsColor->GrayLevel[0.5],
+       FontColor->GrayLevel[0.5]], 
+      StyleBox["1.`",
+       StripOnInput->False,
+       LineColor->GrayLevel[0.5],
+       FrontFaceColor->GrayLevel[0.5],
+       BackFaceColor->GrayLevel[0.5],
+       GraphicsColor->GrayLevel[0.5],
+       FontColor->GrayLevel[0.5]], 
+      StyleBox["2.72`",
+       StripOnInput->False,
+       LineColor->GrayLevel[0.5],
+       FrontFaceColor->GrayLevel[0.5],
+       BackFaceColor->GrayLevel[0.5],
+       GraphicsColor->GrayLevel[0.5],
+       FontColor->GrayLevel[0.5]], 
+      StyleBox["3.9`",
+       StripOnInput->False,
+       LineColor->GrayLevel[0.5],
+       FrontFaceColor->GrayLevel[0.5],
+       BackFaceColor->GrayLevel[0.5],
+       GraphicsColor->GrayLevel[0.5],
+       FontColor->GrayLevel[0.5]]},
+     {
+      TagBox[
+       TemplateBox[<|
+        "color" -> RGBColor[
+          0.6588235294117647, 0.8549019607843137, 0.8627450980392157]|>,
+        "RGBColorSwatchTemplate"],
+       HoldForm], "8.08`", 
+      StyleBox["3.`",
+       StripOnInput->False,
+       LineColor->GrayLevel[0.5],
+       FrontFaceColor->GrayLevel[0.5],
+       BackFaceColor->GrayLevel[0.5],
+       GraphicsColor->GrayLevel[0.5],
+       FontColor->GrayLevel[0.5]], 
+      StyleBox["2.72`",
+       StripOnInput->False,
+       LineColor->GrayLevel[0.5],
+       FrontFaceColor->GrayLevel[0.5],
+       BackFaceColor->GrayLevel[0.5],
+       GraphicsColor->GrayLevel[0.5],
+       FontColor->GrayLevel[0.5]], 
+      StyleBox["1.`",
+       StripOnInput->False,
+       LineColor->GrayLevel[0.5],
+       FrontFaceColor->GrayLevel[0.5],
+       BackFaceColor->GrayLevel[0.5],
+       GraphicsColor->GrayLevel[0.5],
+       FontColor->GrayLevel[0.5]], 
+      StyleBox["1.43`",
+       StripOnInput->False,
+       LineColor->GrayLevel[0.5],
+       FrontFaceColor->GrayLevel[0.5],
+       BackFaceColor->GrayLevel[0.5],
+       GraphicsColor->GrayLevel[0.5],
+       FontColor->GrayLevel[0.5]]},
+     {
+      TagBox[
+       TemplateBox[<|
+        "color" -> RGBColor[
+          0.9450980392156862, 0.9803921568627451, 0.9333333333333333]|>,
+        "RGBColorSwatchTemplate"],
+       HoldForm], "11.56`", 
+      StyleBox["4.3`",
+       StripOnInput->False,
+       LineColor->GrayLevel[0.5],
+       FrontFaceColor->GrayLevel[0.5],
+       BackFaceColor->GrayLevel[0.5],
+       GraphicsColor->GrayLevel[0.5],
+       FontColor->GrayLevel[0.5]], 
+      StyleBox["3.9`",
+       StripOnInput->False,
+       LineColor->GrayLevel[0.5],
+       FrontFaceColor->GrayLevel[0.5],
+       BackFaceColor->GrayLevel[0.5],
+       GraphicsColor->GrayLevel[0.5],
+       FontColor->GrayLevel[0.5]], 
+      StyleBox["1.43`",
+       StripOnInput->False,
+       LineColor->GrayLevel[0.5],
+       FrontFaceColor->GrayLevel[0.5],
+       BackFaceColor->GrayLevel[0.5],
+       GraphicsColor->GrayLevel[0.5],
+       FontColor->GrayLevel[0.5]], 
+      StyleBox["1.`",
+       StripOnInput->False,
+       LineColor->GrayLevel[0.5],
+       FrontFaceColor->GrayLevel[0.5],
+       BackFaceColor->GrayLevel[0.5],
+       GraphicsColor->GrayLevel[0.5],
+       FontColor->GrayLevel[0.5]]}
+    },
+    GridBoxAlignment->{"Columns" -> {{Left}}, "Rows" -> {{Baseline}}},
+    GridBoxDividers->{
+     "Columns" -> {False, True, {False}, False}, 
+      "Rows" -> {False, True, {False}, False}},
+    GridBoxSpacings->{"Columns" -> {
+        Offset[0.27999999999999997`], {
+         Offset[2.0999999999999996`]}, 
+        Offset[0.27999999999999997`]}, "Rows" -> {
+        Offset[0.2], {
+         Offset[0.4]}, 
+        Offset[0.2]}}],
+   {OutputFormsDump`HeadedRows, OutputFormsDump`HeadedColumns}],
+  Function[BoxForm`e$, 
+   TableForm[BoxForm`e$, TableHeadings -> {{
+       RGBColor[
+       0.11372549019607843`, 0.20784313725490197`, 0.3411764705882353], 
+       RGBColor[0.27058823529411763`, 0.4823529411764706, 0.615686274509804], 
+       
+       RGBColor[0.9019607843137255, 0.2235294117647059, 0.27450980392156865`], 
+       RGBColor[0.6588235294117647, 0.8549019607843137, 0.8627450980392157], 
+       RGBColor[0.9450980392156862, 0.9803921568627451, 0.9333333333333333]}, {
+       RGBColor[
+       0.11372549019607843`, 0.20784313725490197`, 0.3411764705882353], 
+       RGBColor[0.27058823529411763`, 0.4823529411764706, 0.615686274509804], 
+       
+       RGBColor[0.9019607843137255, 0.2235294117647059, 0.27450980392156865`], 
+       RGBColor[0.6588235294117647, 0.8549019607843137, 0.8627450980392157], 
+       RGBColor[
+       0.9450980392156862, 0.9803921568627451, 
+        0.9333333333333333]}}]]]], "Output",ExpressionUUID->"1e329ad9-40a6-\
+4f1c-a883-b7532661502f"],
+
+Cell["\<\
+Only pairs that join a dark color with a light one pass. Two mid-tones of \
+different hues can look very distinct and still fail, because hue does not \
+enter the formula.\
+\>", "Text",ExpressionUUID->"484cf2b1-a2ce-4466-bce1-cc44765cf932"],
+
+Cell["Exercise", "Section",ExpressionUUID->"3d06c6f8-9270-41b7-9fb3-eda259a6a68c"],
+
+Cell["\<\
+Replace the palette with the colors of your own website, find the pairs that \
+fail, and darken one color of each pair with Darker until the ratio reaches \
+4.5.\
+\>", "Text",ExpressionUUID->"084dcda5-a2f0-41d8-88ce-3cd76407fa37"],
+
+Cell["References", "Section",ExpressionUUID->"59fc8344-5439-4c4d-8a86-aeff1c7f8b73"],
+
+Cell[TextData[{
+ "World Wide Web Consortium, ",
+ Cell[BoxData[
+  ButtonBox[
+   RowBox[{"Web", " ", "Content", " ", "Accessibility", " ", "Guidelines", " ", 
+    RowBox[{"(", "WCAG", ")"}], " ", "2.2"}],
+   BaseStyle->"Hyperlink",
+   ButtonData->{
+     URL["https://www.w3.org/TR/WCAG22/"], None},
+   ButtonNote->"https://www.w3.org/TR/WCAG22/"]],ExpressionUUID->
+  "3c37d125-36a4-4092-8071-92d5002bb5b7"],
+ ", definitions of contrast ratio and relative luminance."
+}], "Text",ExpressionUUID->"5789a69e-8e91-4fdd-84a8-4c1c033db949"],
+
+Cell[TextData[{
+ "ArteonTools, ",
+ Cell[BoxData[
+  ButtonBox[
+   RowBox[{"Color", " ", "Contrast", " ", "Checker"}],
+   BaseStyle->"Hyperlink",
+   ButtonData->{
+     URL["https://arteontools.com/colours/palettes-contrast/color-contrast-\
+checker"], None},
+   ButtonNote->
+    "https://arteontools.com/colours/palettes-contrast/color-contrast-\
+checker"]],ExpressionUUID->"bb0c49c1-50b9-4eab-9175-ceb2dc9013be"],
+ ", a browser version of the same calculation for checking a single pair of \
+colors."
+}], "Text",ExpressionUUID->"18f1e856-7ba8-4a4e-ae5e-373ecdd8fefb"]
+},
+WindowTitle->"Color Contrast from First Principles",
+FrontEndVersion->"15.0 for Linux x86 (64-bit) (July 2, 2026)",
+StyleDefinitions->"Default.nb",
+ExpressionUUID->"6165b553-1fb3-47c6-9089-6612618deee9"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[604, 21, 108, 0, 70, "Title",ExpressionUUID->"040c3f54-4b73-4991-b384-79acb88e4b39"],
+Cell[715, 23, 84, 0, 70, "Author",ExpressionUUID->"acd8da89-089b-4b15-897f-f09a5b3e1f38"],
+Cell[802, 25, 428, 6, 70, "Text",ExpressionUUID->"d5dd518c-0438-4b68-9260-5c15e866d0ce"],
+Cell[1233, 33, 104, 0, 70, "Section",ExpressionUUID->"757d13d0-32c6-46de-acf9-75c3290c3657"],
+Cell[1340, 35, 387, 5, 70, "Text",ExpressionUUID->"845474a2-12de-462e-aac3-829916db3cbb"],
+Cell[1730, 42, 1805, 55, 70, "Input",ExpressionUUID->"2e08e814-00d9-4760-bdd2-881ebb7b7fa5"],
+Cell[3538, 99, 594, 16, 70, "Input",ExpressionUUID->"6e72c6fc-6824-4706-9a41-e4b9a30a39c1"],
+Cell[4135, 117, 11527, 243, 70, "Output",ExpressionUUID->"6bb1a06a-d07d-402e-8720-1b3b9e5e1198"],
+Cell[15665, 362, 91, 0, 70, "Section",ExpressionUUID->"b589d158-642c-4f96-ae8b-2c08bd479d8f"],
+Cell[15759, 364, 170, 3, 70, "Text",ExpressionUUID->"fcfef48a-e36c-4c13-8e2c-e8218dc51a74"],
+Cell[15932, 369, 292, 7, 70, "Input",ExpressionUUID->"f73cb20a-5468-446b-b807-c5a4d1b33198"],
+Cell[16227, 378, 134, 2, 70, "Output",ExpressionUUID->"39201ff3-6341-4471-869b-39e72afbcd78"],
+Cell[16364, 382, 179, 3, 70, "Text",ExpressionUUID->"f59dcd2f-1e66-482e-b969-3d9699a3606a"],
+Cell[16546, 387, 109, 0, 70, "Section",ExpressionUUID->"51bcc3b1-74f6-488d-9c3e-c3d485cdc3d7"],
+Cell[16658, 389, 251, 4, 70, "Text",ExpressionUUID->"2a81355f-feeb-47bb-80f5-01483d52c1b1"],
+Cell[16912, 395, 953, 27, 70, "Input",ExpressionUUID->"5f4be60c-22f1-4a4a-b4a8-1b52b773c66c"],
+Cell[17868, 424, 169, 3, 70, "Output",ExpressionUUID->"85e21c58-ecdb-4580-bc21-ff78ed2ad887"],
+Cell[18040, 429, 91, 0, 70, "Section",ExpressionUUID->"20c361e1-85f3-4373-b825-674f30aba32c"],
+Cell[18134, 431, 213, 3, 70, "Text",ExpressionUUID->"496ba4bf-b716-4b8f-bf0a-82c9bbeacc42"],
+Cell[18350, 436, 1210, 31, 70, "Input",ExpressionUUID->"b74cc630-7ced-4f86-9c75-effe631d7876"],
+Cell[19563, 469, 8564, 249, 70, "Output",ExpressionUUID->"1e329ad9-40a6-4f1c-a883-b7532661502f"],
+Cell[28130, 720, 250, 4, 70, "Text",ExpressionUUID->"484cf2b1-a2ce-4466-bce1-cc44765cf932"],
+Cell[28383, 726, 82, 0, 70, "Section",ExpressionUUID->"3d06c6f8-9270-41b7-9fb3-eda259a6a68c"],
+Cell[28468, 728, 240, 4, 70, "Text",ExpressionUUID->"084dcda5-a2f0-41d8-88ce-3cd76407fa37"],
+Cell[28711, 734, 84, 0, 70, "Section",ExpressionUUID->"59fc8344-5439-4c4d-8a86-aeff1c7f8b73"],
+Cell[28798, 736, 531, 12, 70, "Text",ExpressionUUID->"5789a69e-8e91-4fdd-84a8-4c1c033db949"],
+Cell[29332, 750, 565, 14, 70, "Text",ExpressionUUID->"18f1e856-7ba8-4a4e-ae5e-373ecdd8fefb"]
+}
+]
+*)
+
+(* End of internal cache information *)

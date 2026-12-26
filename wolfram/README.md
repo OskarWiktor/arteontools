@@ -14,3 +14,7 @@ first, and a semi-transparent background is blended with white.
 Tested in Wolfram Cloud 15.0.1. The results match an independent implementation of the WCAG formula on 60 pairs of opaque
 and semi-transparent colors. Written with AI assistance. MIT license, see [LICENSE](LICENSE). More tools:
 [ArteonTools](https://arteontools.com)
+
+[ColorContrastFromFirstPrinciples.nb](ColorContrastFromFirstPrinciples.nb) is a teaching notebook that builds the ratio from
+its definition, finds the lightest gray that passes on white and tests a small palette. Its outputs were computed in Wolfram
+Cloud 15.0.
