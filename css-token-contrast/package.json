@@ -30,7 +30,11 @@
     "./package.json": "./package.json"
   },
   "types": "./src/index.d.ts",
+  "bin": {
+    "css-token-contrast": "bin/css-token-contrast.js"
+  },
   "files": [
+    "bin",
     "src"
   ],
   "engines": {

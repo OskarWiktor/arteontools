@@ -1,6 +1,6 @@
 # Contrast of CSS color variables
 
-This library measures the WCAG 2 contrast of color pairs in CSS custom properties, in every theme of a stylesheet. It is the part shared by the [Vite](https://www.npmjs.com/package/vite-plugin-color-contrast), [gulp](https://www.npmjs.com/package/gulp-color-contrast) and [Gatsby](https://www.npmjs.com/package/gatsby-plugin-color-contrast) plugins. Use it directly in your own tests and scripts.
+This library measures the WCAG 2 contrast of color pairs in CSS custom properties, in every theme of a stylesheet. It is the part shared by the [Vite](https://www.npmjs.com/package/vite-plugin-color-contrast), [gulp](https://www.npmjs.com/package/gulp-color-contrast) and [Gatsby](https://www.npmjs.com/package/gatsby-plugin-color-contrast) plugins. Use it directly in your own tests and scripts, or run it as a command.
 
 ## Getting started
 
@@ -20,6 +20,20 @@ if (results.some((result) => !result.passes)) console.log(formatFailures(results
 ```
 
 Each result has the fields `theme`, `text`, `background`, `ratio`, `limit` and `passes`.
+
+## On the command line
+
+Save the settings as `color-contrast.json`:
+
+```json
+{
+  "css": "src/index.css",
+  "themes": { "dark": ".dark" },
+  "pairs": [{ "text": "--text", "on": ["--background", "--card"] }]
+}
+```
+
+Then run `npx css-token-contrast`. It ends with code 1 when a pair is too hard to read, and with code 2 when the settings are wrong. Name another file with `npx css-token-contrast path/to/file.json`. The paths in it are relative to the file itself.
 
 ## Functions
 
