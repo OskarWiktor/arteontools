@@ -1,0 +1,22 @@
+name = "designcalc"
+description = "WCAG color contrast, print sizes in pixels and px to rem"
+long-description = """
+Calculators for people who prepare graphics and websites. The library checks
+the WCAG 2 contrast of two colors, converts print sizes in mm, cm, inches or
+points to pixels at a given DPI and back, and turns pixels into rem. The
+formulas match the calculators on https://arteontools.com.
+"""
+version = "1.0.0"
+
+authors = ["ArteonTools"]
+maintainers = ["ArteonTools <contact@arteontools.com>"]
+maintainers-logins = ["OskarWiktor"]
+licenses = "MIT"
+website = "https://arteontools.com"
+tags = ["color", "contrast", "wcag", "print", "dpi", "css"]
+
+[origin]
+commit = "85183169717ae47c7d2ae6924f23cc45091813ae"
+subdir = "./ada/designcalc/"
+url = "git+https://github.com/OskarWiktor/arteontools"
+
