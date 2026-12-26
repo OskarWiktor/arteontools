@@ -159,6 +159,7 @@ If you would rather pick the tool from a list than paste code, there are free pa
 - **[Arduino and PlatformIO library](platformio)** that picks a readable text color for any background on a color display.
 - **[C++ library](cpp)** `libcolorcontrast` with the same functions for desktop programs, for the build2 package manager.
 - **[Delphi and Free Pascal unit](pascal)** `ColorContrast.pas` with the same functions, without the VCL or the LCL.
+- **[Squeak package](squeak)** `ColorContrast.st` adds contrast methods to the `Color` class in Squeak Smalltalk.
 - **[Bubble plugin](bubble)** with one element that shows any tool, for apps built on bubble.io.
 - **[Java library](java)** for contrast, rem and print sizes, on Maven Central as `com.arteontools:designcalc`.
 - **[Kotlin Multiplatform library](kotlin)** with the same functions, on Maven Central as `com.arteontools:designcalc-kotlin`.
