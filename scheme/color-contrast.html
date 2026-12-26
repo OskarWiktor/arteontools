@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>(arteontools color-contrast)</title>
+</head>
+<body>
+<h1>(arteontools color-contrast)</h1>
+<p>An R7RS library that measures the contrast between two colors according to WCAG 2, the accessibility standard. It is portable Scheme without dependencies.</p>
+<pre>(import (arteontools color-contrast))
+
+(contrast-ratio (hex-&gt;rgb "#0000ff") (hex-&gt;rgb "#ffffff"))  ; about 8.59
+(readable-text-color (hex-&gt;rgb "#ffff00"))                   ; (0 0 0)
+(passes-aa? (hex-&gt;rgb "#777777") '(255 255 255))             ; #f</pre>
+<p>A color is a list of three numbers from 0 to 255: red, green and blue.</p>
+<dl>
+<dt><code>(hex-&gt;rgb text)</code></dt>
+<dd>Converts <code>#rgb</code> or <code>#rrggbb</code> to a color. Returns <code>#f</code> when the text is not a color.</dd>
+<dt><code>(contrast-ratio first second)</code></dt>
+<dd>Returns the contrast from 1 to 21.</dd>
+<dt><code>(readable-text-color background)</code></dt>
+<dd>Returns black or white, whichever is easier to read.</dd>
+<dt><code>(passes-aa? text background [large-text])</code></dt>
+<dd>Checks level AA: 4.5 for normal text, 3 when <code>large-text</code> is true.</dd>
+<dt><code>(relative-luminance color)</code></dt>
+<dd>Returns the luminance from 0 to 1.</dd>
+</dl>
+<h2>Links</h2>
+<ul>
+<li><a href="https://arteontools.com/colours/palettes-contrast/color-contrast-checker">Color contrast checker in the browser</a></li>
+<li><a href="https://github.com/OskarWiktor/arteontools/tree/main/scheme">Source code</a></li>
+</ul>
+</body>
+</html>
