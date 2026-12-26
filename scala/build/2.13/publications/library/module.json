@@ -1,0 +1,98 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "com.arteontools",
+    "module": "designcalc-scala_2.13",
+    "version": "1.0.0",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "8.14.9"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 21,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "org.scala-lang",
+          "module": "scala-library",
+          "version": {
+            "requires": "2.13.16"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "designcalc-scala_2.13-1.0.0.jar",
+          "url": "designcalc-scala_2.13-1.0.0.jar",
+          "size": 29721,
+          "sha512": "aaf20deb5ef4edc0e7b831b34e612b4752a89523d5c55645629840196344a92eaf7d2cc8e853f102acc4875f07eac5455ba420ff11acc9b6174dd7c2c4063742",
+          "sha256": "9f4303ba5758aa61245d8c0a1ecde1250671364f3b3393a5ea2593ed3ee8f795",
+          "sha1": "12c589e73e8f39d63b20fffb2dd37d4c9053efcf",
+          "md5": "3bbd3ccc33e9750a4f5d7969b9eba0d9"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 21,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "org.scala-lang",
+          "module": "scala-library",
+          "version": {
+            "requires": "2.13.16"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "designcalc-scala_2.13-1.0.0.jar",
+          "url": "designcalc-scala_2.13-1.0.0.jar",
+          "size": 29721,
+          "sha512": "aaf20deb5ef4edc0e7b831b34e612b4752a89523d5c55645629840196344a92eaf7d2cc8e853f102acc4875f07eac5455ba420ff11acc9b6174dd7c2c4063742",
+          "sha256": "9f4303ba5758aa61245d8c0a1ecde1250671364f3b3393a5ea2593ed3ee8f795",
+          "sha1": "12c589e73e8f39d63b20fffb2dd37d4c9053efcf",
+          "md5": "3bbd3ccc33e9750a4f5d7969b9eba0d9"
+        }
+      ]
+    },
+    {
+      "name": "sourcesElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "designcalc-scala_2.13-1.0.0-sources.jar",
+          "url": "designcalc-scala_2.13-1.0.0-sources.jar",
+          "size": 3812,
+          "sha512": "52120d29aaaadfee4995fc4eb2b4aeecae4811c8c566c2d120962f81fc4ed4026e9c6b577bc808868fba0dfff2b9a9dfe072be45ac0aa3fecb18d87d3f83ef40",
+          "sha256": "29ba95fec6acc74ea0e8d6636455c552f4ce364bf70a080c3f27e8e66ee73054",
+          "sha1": "e8c26b38e2e2bf336a3db5be62d3ddc636ca4a13",
+          "md5": "32c42c962abb8dbda4854f5f307f12ce"
+        }
+      ]
+    }
+  ]
+}
