@@ -1,0 +1,47 @@
+{
+  "name": "css-token-contrast",
+  "version": "1.0.0",
+  "description": "Measures the WCAG contrast of color pairs in CSS custom properties, in every theme of a stylesheet",
+  "keywords": [
+    "color-contrast",
+    "contrast",
+    "accessibility",
+    "a11y",
+    "wcag",
+    "css-variables",
+    "design-tokens",
+    "dark-mode"
+  ],
+  "homepage": "https://arteontools.com/embed/docs/css-token-contrast/index.html",
+  "bugs": "https://github.com/OskarWiktor/arteontools/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/OskarWiktor/arteontools.git",
+    "directory": "css-token-contrast"
+  },
+  "license": "MIT",
+  "author": "ArteonTools (https://arteontools.com)",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "default": "./src/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "types": "./src/index.d.ts",
+  "files": [
+    "src"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "dependencies": {
+    "culori": "^4.0.2",
+    "postcss": "^8.4.47",
+    "postcss-value-parser": "^4.2.0"
+  }
+}

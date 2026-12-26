@@ -1,0 +1,53 @@
+{
+  "name": "vite-plugin-color-contrast",
+  "version": "1.0.0",
+  "description": "Checks the WCAG contrast of the colors in your CSS custom properties, in the light and the dark theme, on every build",
+  "keywords": [
+    "vite-plugin",
+    "color-contrast",
+    "contrast",
+    "accessibility",
+    "a11y",
+    "wcag",
+    "css-variables",
+    "design-tokens",
+    "tailwindcss",
+    "dark-mode"
+  ],
+  "homepage": "https://arteontools.com/embed/docs/vite-plugin-color-contrast/index.html",
+  "bugs": "https://github.com/OskarWiktor/arteontools/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/OskarWiktor/arteontools.git",
+    "directory": "vite-plugin-color-contrast"
+  },
+  "license": "MIT",
+  "author": "ArteonTools (https://arteontools.com)",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "default": "./src/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "types": "./src/index.d.ts",
+  "files": [
+    "src"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "dependencies": {
+    "css-token-contrast": "^1.0.0"
+  },
+  "peerDependencies": {
+    "vite": "^5.0.0 || ^6.0.0 || ^7.0.0 || ^8.0.0"
+  },
+  "devDependencies": {
+    "vite": "^8.4.6"
+  }
+}

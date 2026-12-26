@@ -176,6 +176,8 @@ If you would rather pick the tool from a list than paste code, there are free pa
 - **[R package](r)** for contrast, print sizes and rem units.
 - **[oEmbed API](oembed)** described in OpenAPI, for blogs and editors that turn links into widgets.
 - **[Galaxy tool](galaxy)** that adds the WCAG contrast ratio to a table with colors.
+- **[Vite plugin](vite-plugin-color-contrast)**, **[gulp plugin](gulp-color-contrast)** and **[Gatsby plugin](gatsby-plugin-color-contrast)** that stop a build when the color variables in your CSS are too hard to read.
+- **[Storybook addon](storybook-addon-color-contrast)** that shows the contrast of your design system colors next to every story.
 - **[Tekton task](tekton)** that fails a CI pipeline when text and background colors have too little contrast.
 - **[Command line tool](wasmer)** for contrast, print sizes and rem, which runs on Wasmer.
 - **[openSUSE spec file](opensuse)** and **[SlackBuild](slackbuilds)** for the same command line tool.

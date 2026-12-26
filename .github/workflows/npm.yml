@@ -1,0 +1,44 @@
+name: Publish the npm packages
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    strategy:
+      # The plugins depend on css-token-contrast, so it goes first and the rest wait for it.
+      max-parallel: 1
+      matrix:
+        package:
+          - css-token-contrast
+          - vite-plugin-color-contrast
+          - gulp-color-contrast
+          - gatsby-plugin-color-contrast
+          - storybook-addon-color-contrast
+    defaults:
+      run:
+        working-directory: ${{ matrix.package }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          registry-url: https://registry.npmjs.org
+      - name: Skip a version that is already published
+        id: version
+        run: |
+          package="$(node -p "require('./package.json').name + '@' + require('./package.json').version")"
+          if npm view "$package" version > /dev/null 2>&1; then echo "published=true" >> "$GITHUB_OUTPUT"; fi
+      - if: steps.version.outputs.published != 'true'
+        run: npm install --no-package-lock || (sleep 90 && npm install --no-package-lock --prefer-online)
+      - if: steps.version.outputs.published != 'true'
+        run: npm test --if-present
+      - if: steps.version.outputs.published != 'true'
+        run: npm publish --provenance --access public
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

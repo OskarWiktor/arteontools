@@ -13,3 +13,6 @@ Package.resolved
 julia/Manifest.toml
 target/
 rust/Cargo.lock
+node_modules/
+package-lock.json
+storybook-addon-color-contrast/dist/

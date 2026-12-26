@@ -1,0 +1,40 @@
+{
+  "name": "gatsby-plugin-color-contrast",
+  "version": "1.0.0",
+  "description": "Checks the WCAG contrast of the colors in your CSS custom properties before Gatsby builds the site",
+  "keywords": [
+    "gatsby",
+    "gatsby-plugin",
+    "color-contrast",
+    "contrast",
+    "accessibility",
+    "a11y",
+    "wcag",
+    "css-variables",
+    "design-tokens",
+    "dark-mode"
+  ],
+  "homepage": "https://arteontools.com/embed/docs/gatsby-plugin-color-contrast/index.html",
+  "bugs": "https://github.com/OskarWiktor/arteontools/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/OskarWiktor/arteontools.git",
+    "directory": "gatsby-plugin-color-contrast"
+  },
+  "license": "MIT",
+  "author": "ArteonTools (https://arteontools.com)",
+  "files": [
+    "gatsby-node.mjs",
+    "index.js"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "main": "index.js",
+  "dependencies": {
+    "css-token-contrast": "^1.0.0"
+  },
+  "peerDependencies": {
+    "gatsby": "^5.3.0"
+  }
+}

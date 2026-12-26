@@ -1,0 +1,50 @@
+{
+  "name": "storybook-addon-color-contrast",
+  "version": "1.0.0",
+  "description": "Shows the WCAG contrast of your color tokens next to every story, in the theme you are looking at",
+  "keywords": ["storybook-addon", "style", "test", "color-contrast", "contrast", "accessibility", "a11y", "wcag", "design-tokens", "css-variables", "dark-mode"],
+  "homepage": "https://arteontools.com/embed/docs/storybook-addon-color-contrast/index.html",
+  "bugs": "https://github.com/OskarWiktor/arteontools/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/OskarWiktor/arteontools.git",
+    "directory": "storybook-addon-color-contrast"
+  },
+  "license": "MIT",
+  "author": "ArteonTools (https://arteontools.com)",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./preview": "./dist/preview.js",
+    "./manager": "./dist/manager.js",
+    "./package.json": "./package.json"
+  },
+  "types": "./dist/index.d.ts",
+  "files": ["dist"],
+  "scripts": {
+    "build": "tsup",
+    "prepack": "npm run build",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "peerDependencies": { "storybook": "^9.0.0 || ^10.0.0 || ^11.0.0" },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "storybook": "^11.1.0",
+    "tsup": "^8.5.0",
+    "typescript": "^5.8.3",
+    "vitest": "^4.0.0"
+  },
+  "storybook": {
+    "displayName": "Color Contrast",
+    "icon": "https://raw.githubusercontent.com/OskarWiktor/arteontools/main/storybook-addon-color-contrast/icon.png",
+    "supportedFrameworks": ["react", "vue", "angular", "web-components", "html", "svelte", "preact"],
+    "unsupportedFrameworks": ["react-native"]
+  }
+}
+
