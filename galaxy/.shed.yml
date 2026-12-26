@@ -1,0 +1,11 @@
+name: color_contrast
+owner: arteontools
+description: Checks the WCAG contrast of text and background colors in a table
+long_description: |
+  Adds the contrast ratio of a text color and a background color to every row of a table, together with the WCAG level
+  for normal and large text. It helps to choose label and annotation colors that can be read on a figure or a heatmap.
+homepage_url: https://arteontools.com
+remote_repository_url: https://github.com/OskarWiktor/arteontools/tree/main/galaxy
+type: unrestricted
+categories:
+  - Visualization

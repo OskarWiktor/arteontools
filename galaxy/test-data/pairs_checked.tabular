@@ -1,0 +1,5 @@
+text	background	label	contrast_ratio	normal_text	large_text
+#ffffff	#1d4ed8	button	6.70	AA	AAA
+#000	#fde047	note	15.92	AAA	AAA
+#ff0000	#00ff00	warning	2.91	fail	fail
+#abc	#aabbcc	same	1.00	fail	fail

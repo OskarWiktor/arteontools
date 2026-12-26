@@ -1,0 +1,119 @@
+<tool id="color_contrast" name="Color contrast" version="1.0.0" profile="24.0" license="MIT">
+    <description>of text and background colors according to WCAG</description>
+    <requirements>
+        <requirement type="package" version="3.12">python</requirement>
+    </requirements>
+    <command detect_errors="exit_code"><![CDATA[
+python '$__tool_directory__/color_contrast.py'
+    --input '$input'
+    --output '$output'
+    --text-column $text_column
+    #if $background.source == "column"
+        --background-column $background.background_column
+    #else
+        --background-color '$background.background_color'
+    #end if
+    $header
+    ]]></command>
+    <inputs>
+        <param name="input" type="data" format="tabular" label="Table with colors" help="Colors are hex codes such as #1d4ed8 or fff."/>
+        <param name="header" type="boolean" truevalue="--header" falsevalue="" checked="false" label="The first line is a header"/>
+        <!-- not data_column: Galaxy takes rows that start with # for comments, so it can miss the columns of a color table -->
+        <param name="text_column" type="integer" min="1" value="1" label="Number of the column with the text color"/>
+        <conditional name="background">
+            <param name="source" type="select" label="Background color">
+                <option value="color" selected="true">The same for every row</option>
+                <option value="column">From a column</option>
+            </param>
+            <when value="color">
+                <param name="background_color" type="color" value="#ffffff" label="Background color"/>
+            </when>
+            <when value="column">
+                <param name="background_column" type="integer" min="1" value="2" label="Number of the column with the background color"/>
+            </when>
+        </conditional>
+    </inputs>
+    <outputs>
+        <data name="output" format="tabular" label="${tool.name} on ${on_string}"/>
+    </outputs>
+    <tests>
+        <!-- one background color, table without a header -->
+        <test expect_num_outputs="1">
+            <param name="input" value="palette.tabular"/>
+            <param name="text_column" value="2"/>
+            <conditional name="background">
+                <param name="source" value="color"/>
+                <param name="background_color" value="#ffffff"/>
+            </conditional>
+            <output name="output" file="palette_on_white.tabular"/>
+        </test>
+        <!-- background from a column, table with a header -->
+        <test expect_num_outputs="1">
+            <param name="input" value="pairs.tabular"/>
+            <param name="header" value="true"/>
+            <param name="text_column" value="1"/>
+            <conditional name="background">
+                <param name="source" value="column"/>
+                <param name="background_column" value="2"/>
+            </conditional>
+            <output name="output" file="pairs_checked.tabular"/>
+        </test>
+        <!-- a column that the table does not have -->
+        <test expect_failure="true" expect_exit_code="1">
+            <param name="input" value="palette.tabular"/>
+            <param name="text_column" value="5"/>
+            <assert_stderr>
+                <has_text text="Line 1: there is no column 5."/>
+            </assert_stderr>
+        </test>
+        <!-- the header is read as a color when the option is off -->
+        <test expect_failure="true" expect_exit_code="1">
+            <param name="input" value="pairs.tabular"/>
+            <param name="text_column" value="1"/>
+            <conditional name="background">
+                <param name="source" value="column"/>
+                <param name="background_column" value="2"/>
+            </conditional>
+            <assert_stderr>
+                <has_text text="Line 1: &quot;text&quot; is not a color."/>
+            </assert_stderr>
+        </test>
+    </tests>
+    <help><![CDATA[
+**What it does**
+
+The tool adds three columns to a table with colors:
+
+- the contrast ratio of the text color and the background color, from 1 to 21,
+- the level that the pair meets for normal text: AAA from 7, AA from 4.5, otherwise *fail*,
+- the level for large text: AAA from 4.5, AA from 3, otherwise *fail*. Text is large from 18 pt, or from 14 pt when it is bold.
+
+It helps you choose label and annotation colors that readers can see on a figure, a heatmap or a report.
+
+**Example**
+
+========= ======= ===== ==== ====
+gray      #777777 4.47  fail AA
+dark gray #767676 4.54  AA   AAA
+========= ======= ===== ==== ====
+
+The background is white. The ratio is cut after two digits, not rounded, so a pair that fails never looks like 4.50.
+
+**Notes**
+
+Empty lines are left out. The tool stops at the first value that is not a color and shows its line number.
+
+The formula comes from the `Web Content Accessibility Guidelines 2.2 <https://www.w3.org/TR/WCAG22/#dfn-contrast-ratio>`_.
+You can check a single pair and pick a better color in the `color contrast checker <https://arteontools.com/colours/palettes-contrast/color-contrast-checker>`_ on ArteonTools.
+    ]]></help>
+    <citations>
+        <citation type="bibtex">
+@misc{wcag22,
+    title = {Web Content Accessibility Guidelines (WCAG) 2.2},
+    author = {{World Wide Web Consortium}},
+    year = {2024},
+    url = {https://www.w3.org/TR/WCAG22/}
+}
+        </citation>
+    </citations>
+</tool>
