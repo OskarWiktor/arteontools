@@ -1,0 +1,11 @@
+Package: designcalc
+Title: Color Contrast, Print Sizes and Rem Units
+Version: 1.0.0
+Authors@R: person("ArteonTools", email = "contact@arteontools.com", role = c("aut", "cre", "cph"), comment = "https://arteontools.com")
+Description: Checks the contrast of text and background colors according to the Web Content Accessibility Guidelines (WCAG) 2.2 <https://www.w3.org/TR/WCAG22/>, for example in the palette of a plot. It also converts print sizes to pixels at a given resolution, which helps to export a plot at the size that a journal asks for, and pixels to rem units of Cascading Style Sheets. Every function works on vectors.
+License: MIT + file LICENSE
+URL: https://arteontools.com, https://github.com/OskarWiktor/arteontools/tree/main/r
+BugReports: https://github.com/OskarWiktor/arteontools/issues
+Depends: R (>= 3.6.0)
+Imports: grDevices
+Encoding: UTF-8
