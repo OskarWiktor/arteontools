@@ -1,0 +1,17 @@
+[general]
+name=Map Contrast Checker
+qgisMinimumVersion=3.22
+description=Checks whether map labels are readable: WCAG contrast of label text against its buffer, background shape or the map.
+about=Adds two tools to the Processing Toolbox. "Check label contrast of a layer" goes through the label styles of a vector layer, including rule-based labels, and reports the WCAG 2 contrast of each text color against its buffer, its background shape or the map background, with opacity taken into account. "Contrast between two colors" gives the ratio and the AA or AAA level for any pair of colors. Useful for maps that must be readable for people with low vision and for printed maps.
+version=1.0.0
+author=ArteonTools
+email=contact@arteontools.com
+homepage=https://arteontools.com/colours/palettes-contrast/color-contrast-checker
+repository=https://github.com/OskarWiktor/arteontools/tree/main/qgis/map_contrast_checker
+tracker=https://github.com/OskarWiktor/arteontools/issues
+tags=labels,contrast,accessibility,wcag,color,cartography,print
+category=Analysis
+icon=icon.png
+experimental=False
+deprecated=False
+hasProcessingProvider=yes
