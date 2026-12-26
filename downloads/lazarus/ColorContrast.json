@@ -1,0 +1,33 @@
+{
+  "PackageData0" : {
+    "Name" : "ColorContrast",
+    "DisplayName" : "ColorContrast",
+    "Category" : "Labels",
+    "CommunityDescription" : "TContrastLabel is a label that stays readable on any background. It works like TLabel, but draws its caption in black or white, whichever has the higher contrast with the color behind it. The package also contains the ColorContrast unit, which measures the contrast between two colors according to WCAG 2 and checks the AA level. It comes with a demo project.",
+    "ExternalDependecies" : "",
+    "OrphanedPackage" : 0,
+    "RepositoryFileName" : "ColorContrast.zip",
+    "RepositoryFileSize" : 15977,
+    "RepositoryFileHash" : "b2719c36cb1bede4a2a2c0d3a9df5210",
+    "RepositoryDate" : 4.6382694574548608E+004,
+    "PackageBaseDir" : "ColorContrast\\/",
+    "HomePageURL" : "https://arteontools.com/colours/palettes-contrast/color-contrast-checker",
+    "DownloadURL" : "",
+    "SVNURL" : ""
+  },
+  "PackageFiles0" : [
+    {
+      "Name" : "colorcontrast_lazarus.lpk",
+      "Description" : "Readable text on any background. TContrastLabel draws its caption in black or white, whichever has the higher contrast with the color behind it. The ColorContrast unit measures the contrast between two colors according to WCAG 2 and checks the AA level.",
+      "Author" : "ArteonTools",
+      "License" : "MIT",
+      "RelativeFilePath" : "",
+      "VersionAsString" : "1.0.0.0",
+      "LazCompatibility" : "3.0.0",
+      "FPCCompatibility" : "3.2.2",
+      "SupportedWidgetSet" : "gtk2, qt5",
+      "PackageType" : 0,
+      "DependenciesAsString" : "LCL, FCL"
+    }
+  ]
+}
