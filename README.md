@@ -181,6 +181,7 @@ If you would rather pick the tool from a list than paste code, there are free pa
 - **[Node-RED node](node-red-text-contrast)** that picks the readable text color for a changing background, for dashboards and status tiles.
 - **[Joplin plugin](joplin-plugin-long-sentences)** that lists the long sentences of a note and takes you to each one.
 - **[NodeBB plugin](nodebb-plugin-arteontools)** that adds a calculator widget to a forum, in the language of each member.
+- **[Fairday event page](template/fairday-next)**, a Next.js template for a conference or a workshop day, also as [plain HTML](template/fairday) and for [Eleventy](template/fairday-eleventy).
 - **[Dagger module](dagger/color-contrast)** that runs the same check of CSS color variables in a container.
 - **[Tekton task](tekton)** that fails a CI pipeline when text and background colors have too little contrast.
 - **[Command line tool](wasmer)** for contrast, print sizes and rem, which runs on Wasmer.
