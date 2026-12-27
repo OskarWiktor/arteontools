@@ -1,0 +1,12 @@
+{
+  "id": "nodebb-plugin-arteontools",
+  "url": "https://arteontools.com/embed/docs/nodebb-plugin-arteontools/index.html",
+  "library": "./library.js",
+  "templates": "./templates",
+  "scripts": ["static/client.js"],
+  "hooks": [
+    { "hook": "static:app.load", "method": "init" },
+    { "hook": "filter:widgets.getWidgets", "method": "defineWidgets" },
+    { "hook": "filter:widget.render:arteontools", "method": "renderToolWidget" }
+  ]
+}

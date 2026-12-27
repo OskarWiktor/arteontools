@@ -1,0 +1,35 @@
+{
+  "name": "nodebb-plugin-arteontools",
+  "version": "1.0.0",
+  "description": "A forum widget with a unit converter, color contrast checker or another free tool from ArteonTools, shown in each member's language",
+  "keywords": [
+    "nodebb",
+    "plugin",
+    "widget",
+    "unit-converter",
+    "calculator"
+  ],
+  "homepage": "https://arteontools.com/embed/docs/nodebb-plugin-arteontools/index.html",
+  "bugs": "https://github.com/OskarWiktor/arteontools/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/OskarWiktor/arteontools.git",
+    "directory": "nodebb-plugin-arteontools"
+  },
+  "license": "MIT",
+  "author": "ArteonTools (https://arteontools.com)",
+  "main": "library.js",
+  "files": [
+    "library.js",
+    "lib",
+    "static",
+    "templates",
+    "plugin.json"
+  ],
+  "scripts": {
+    "test": "node --test"
+  },
+  "nbbpm": {
+    "compatibility": "^3.12.0 || ^4.0.0"
+  }
+}

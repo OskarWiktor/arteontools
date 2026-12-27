@@ -22,6 +22,7 @@ jobs:
           - storybook-addon-color-contrast
           - node-red-text-contrast
           - joplin-plugin-long-sentences
+          - nodebb-plugin-arteontools
     defaults:
       run:
         working-directory: ${{ matrix.package }}
