@@ -178,6 +178,7 @@ If you would rather pick the tool from a list than paste code, there are free pa
 - **[Galaxy tool](galaxy)** that adds the WCAG contrast ratio to a table with colors.
 - **[Vite plugin](vite-plugin-color-contrast)**, **[gulp plugin](gulp-color-contrast)** and **[Gatsby plugin](gatsby-plugin-color-contrast)** that stop a build when the color variables in your CSS are too hard to read.
 - **[Storybook addon](storybook-addon-color-contrast)** that shows the contrast of your design system colors next to every story.
+- **[Sanity plugin](sanity-plugin-color-contrast)** with a field for a text and a background color that tells editors whether people can read the pair.
 - **[Node-RED node](node-red-text-contrast)** that picks the readable text color for a changing background, for dashboards and status tiles.
 - **[Joplin plugin](joplin-plugin-long-sentences)** that lists the long sentences of a note and takes you to each one.
 - **[NodeBB plugin](nodebb-plugin-arteontools)** that adds a calculator widget to a forum, in the language of each member.

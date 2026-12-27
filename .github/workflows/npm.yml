@@ -23,6 +23,7 @@ jobs:
           - node-red-text-contrast
           - joplin-plugin-long-sentences
           - nodebb-plugin-arteontools
+          - sanity-plugin-color-contrast
     defaults:
       run:
         working-directory: ${{ matrix.package }}

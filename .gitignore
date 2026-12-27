@@ -18,3 +18,4 @@ package-lock.json
 storybook-addon-color-contrast/dist/
 joplin-plugin-long-sentences/dist/
 joplin-plugin-long-sentences/publish/
+sanity-plugin-color-contrast/dist/

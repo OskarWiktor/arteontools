@@ -1,0 +1,50 @@
+{
+  "name": "sanity-plugin-color-contrast",
+  "version": "1.0.0",
+  "description": "Pick a text and a background color together in Sanity Studio and see at once whether people can read them",
+  "keywords": ["sanity", "sanity-plugin", "color", "color-contrast", "contrast", "accessibility", "a11y", "wcag", "color-picker"],
+  "homepage": "https://arteontools.com/embed/docs/sanity-plugin-color-contrast/index.html",
+  "bugs": "https://github.com/OskarWiktor/arteontools/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/OskarWiktor/arteontools.git",
+    "directory": "sanity-plugin-color-contrast"
+  },
+  "license": "MIT",
+  "author": "ArteonTools (https://arteontools.com)",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "types": "./dist/index.d.ts",
+  "files": ["dist"],
+  "engines": { "node": ">=22.12" },
+  "scripts": {
+    "build": "tsup",
+    "prepack": "npm run build",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@sanity/ui": "^4.4.16"
+  },
+  "peerDependencies": {
+    "react": "^19.2.2",
+    "sanity": "^6.28.0 || ^7.0.0-0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sanity": "^7.0.0",
+    "styled-components": "^6.7.0",
+    "tsup": "^8.5.0",
+    "typescript": "^5.8.3",
+    "vitest": "^5.1.0"
+  }
+}
