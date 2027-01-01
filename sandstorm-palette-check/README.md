@@ -1,6 +1,6 @@
 # Palette Check for Sandstorm
 
-Palette Check is an app for [Sandstorm](https://sandstorm.io). Each grain keeps one color palette and shows the contrast ratio of every pair of its colors, rated against WCAG 2.2. Editors can change the palette, and viewers can only look at it.
+Palette Check is an app for [Sandstorm](https://sandstorm.org). Each grain keeps one color palette and shows the contrast ratio of every pair of its colors, rated against WCAG 2.2. Editors can change the palette, and viewers can only look at it.
 
 ## Build
 
