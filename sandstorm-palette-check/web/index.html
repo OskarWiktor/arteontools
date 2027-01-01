@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Palette Check</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>Palette Check</h1>
+    <p>Keep your colors in one place and see which pairs people can read.</p>
+    <p id="status" role="status"></p>
+  </header>
+
+  <section aria-labelledby="colors-title">
+    <h2 id="colors-title">Colors</h2>
+    <ul id="colors"></ul>
+    <p id="colors-empty">There are no colors yet.</p>
+    <div class="edit">
+      <form id="add-form">
+        <label>Name <input id="add-name" maxlength="40" autocomplete="off" placeholder="Brand blue"></label>
+        <label>Hex code <input id="add-hex" maxlength="9" autocomplete="off" spellcheck="false" placeholder="#1D4ED8"></label>
+        <button>Add color</button>
+      </form>
+      <details>
+        <summary>Paste several colors</summary>
+        <label>CSS or a list of hex codes <textarea id="paste" rows="5" spellcheck="false"></textarea></label>
+        <button type="button" id="paste-add">Add these colors</button>
+      </details>
+    </div>
+    <p id="message" role="alert"></p>
+  </section>
+
+  <section id="pairs" aria-labelledby="pairs-title" hidden>
+    <h2 id="pairs-title">Pairs</h2>
+    <p>Each row is a text color and each column is a background. Normal text needs 4.5, and large text, icons and borders need 3. Select a pair to see it bigger.</p>
+    <div class="scroll" tabindex="0" role="region" aria-label="Table of pairs"><table id="matrix"></table></div>
+    <div id="detail" hidden>
+      <div id="sample"><p id="sample-large">Large heading</p><p>Normal text in this pair of colors.</p></div>
+      <div>
+        <h3 id="detail-title"></h3>
+        <p id="detail-text"></p>
+        <button type="button" id="fix" class="edit"></button>
+      </div>
+    </div>
+    <button type="button" id="copy">Copy as CSS</button>
+  </section>
+
+  <footer>Ratios follow WCAG 2.2. Made by <a href="https://arteontools.com" target="_blank" rel="noopener">ArteonTools</a>.</footer>
+</main>
+<script src="core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
