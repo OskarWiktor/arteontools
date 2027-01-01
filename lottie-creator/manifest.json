@@ -1,0 +1,7 @@
+{
+  "id": "5a5e2b9e-1b8d-49d0-9fab-2b904c6ff2c9",
+  "name": "Contrast Check",
+  "apiVersion": "1",
+  "entry": "plugin.js",
+  "ui": "ui.html"
+}

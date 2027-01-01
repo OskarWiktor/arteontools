@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Contrast Check</title>
+    <style>
+      :root { --bg: #ffffff; --panel: #f3f6f8; --text: #20272c; --muted: #4f5b63; --line: #c3ccd2; --accent: #00695f; --bad: #b3261e; --good: #1b6e3c; }
+      :root[data-theme='dark'] { --bg: #1b2226; --panel: #283238; --text: #f3f6f8; --muted: #b6c2c9; --line: #55636b; --accent: #5fe0cf; --bad: #ffb4ab; --good: #8fdcab; }
+      * { box-sizing: border-box; }
+      html, body { height: 100%; margin: 0; }
+      body { display: flex; flex-direction: column; background: var(--bg); color: var(--text); font: 13px/1.45 system-ui, sans-serif; }
+      form, .settings { padding: 12px; border-bottom: 1px solid var(--line); display: grid; gap: 10px; }
+      .line { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+      label, .label { font-weight: 600; }
+      input[type='color'] { width: 32px; height: 32px; padding: 2px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); }
+      input[type='text'] { width: 92px; }
+      input[type='text'], select, button { height: 32px; padding: 0 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); color: var(--text); font: inherit; }
+      button { cursor: pointer; }
+      button:disabled { cursor: default; color: var(--muted); border-style: dashed; }
+      :focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+      #summary { margin: 0; padding: 10px 12px 0; font-weight: 600; }
+      #status { margin: 0; padding: 2px 12px 8px; color: var(--muted); min-height: 1.45em; }
+      ul { list-style: none; margin: 0; padding: 0 12px; flex: 1; overflow-y: auto; }
+      li { display: grid; grid-template-columns: 24px 1fr auto; gap: 4px 10px; align-items: center; padding: 9px 0; border-top: 1px solid var(--line); }
+      .swatch { width: 24px; height: 24px; border: 1px solid var(--line); border-radius: 5px; }
+      .name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .detail { color: var(--muted); font-size: 12px; }
+      .ratio { font-weight: 700; text-align: right; }
+      .low .ratio { color: var(--bad); }
+      .pass .ratio { color: var(--good); }
+      .buttons { grid-column: 2 / 4; display: flex; gap: 8px; }
+      .buttons button { height: 28px; }
+      footer { padding: 8px 12px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
+      footer button { height: auto; padding: 0; border: 0; background: none; color: var(--accent); text-decoration: underline; }
+    </style>
+  </head>
+  <body>
+    <div class="settings">
+      <div class="line">
+        <label for="hex">Background</label>
+        <input id="picker" type="color" value="#ffffff" aria-label="Pick the background color" />
+        <input id="hex" type="text" value="#FFFFFF" maxlength="7" spellcheck="false" autocomplete="off" />
+        <button id="refresh" type="button">Refresh</button>
+      </div>
+      <div class="line">
+        <button id="from-scene" type="button">Use scene color</button>
+        <button id="from-selection" type="button">Use selected layer</button>
+      </div>
+      <div class="line">
+        <label for="limit">Text needs</label>
+        <select id="limit">
+          <option value="4.5">4.5:1, level AA</option>
+          <option value="7">7:1, level AAA</option>
+          <option value="3">3:1, large text</option>
+        </select>
+      </div>
+    </div>
+    <p id="summary"></p>
+    <p id="status" role="status"></p>
+    <ul id="rows"></ul>
+    <footer>Shapes need 3:1. Opacity, blend modes and images are not counted. <button id="web" type="button">Check two colors in the browser</button></footer>
+    <script>
+      const byId = (id) => document.getElementById(id);
+      const send = (type, data) => parent.postMessage({ pluginMessage: { type, ...data } }, '*');
+
+      function element(tag, className, text) {
+        const node = document.createElement(tag);
+        if (className) node.className = className;
+        if (text !== undefined) node.textContent = text;
+        return node;
+      }
+
+      function rowElement(row) {
+        const item = element('li', row.passes ? 'pass' : 'low');
+        const swatch = element('span', 'swatch');
+        swatch.style.background = row.hex;
+        const text = element('div');
+        text.style.minWidth = '0';
+        const name = element('div', 'name', row.name);
+        name.title = row.name;
+        const frame = row.frame === null ? '' : `, lowest at frame ${Math.round(row.frame)}`;
+        text.append(name, element('div', 'detail', `${row.kind}, ${row.hex}${frame}`));
+        item.append(swatch, text, element('div', 'ratio', `${row.ratioText}:1 ${row.passes ? 'Pass' : 'Too low'}`));
+        const buttons = element('div', 'buttons');
+        const show = element('button', '', 'Show');
+        show.setAttribute('aria-label', `Show ${row.name}`);
+        show.addEventListener('click', () => send('show', { id: row.id }));
+        buttons.append(show);
+        if (!row.passes) {
+          const fix = element('button', '', row.canFix ? 'Fix color' : 'No automatic fix');
+          fix.disabled = !row.canFix;
+          if (row.canFix) fix.setAttribute('aria-label', `Fix color of ${row.name}`);
+          fix.addEventListener('click', () => send('fix', { id: row.id }));
+          buttons.append(fix);
+        }
+        item.append(buttons);
+        return item;
+      }
+
+      function showReport(report) {
+        byId('hex').value = report.background.hex;
+        byId('picker').value = report.background.hex.toLowerCase();
+        byId('limit').value = String(report.textLimit);
+        byId('from-scene').disabled = !report.sceneHasColor;
+        byId('from-scene').title = report.sceneHasColor ? '' : 'The scene background is transparent';
+        const low = report.rows.filter((row) => !row.passes).length;
+        const total = report.rows.length;
+        byId('summary').textContent = total === 0
+          ? 'No text or shapes with a color in this scene.'
+          : low === 0
+            ? `All ${total} colors pass.`
+            : `${low} of ${total} ${total === 1 ? 'color is' : 'colors are'} too close to the background.`;
+        const nested = report.nestedScenes > 0 ? 'Open a nested scene to check its layers.' : '';
+        byId('status').textContent = [report.status, nested].filter(Boolean).join(' ');
+        byId('rows').replaceChildren(...report.rows.map(rowElement));
+      }
+
+      window.addEventListener('message', (event) => {
+        const message = event.data && event.data.pluginMessage;
+        if (!message) return;
+        if (message.type === 'report') showReport(message);
+        if (message.type === 'theme') document.documentElement.dataset.theme = message.isLight ? 'light' : 'dark';
+        if (message.type === 'error') byId('status').textContent = message.text;
+      });
+
+      byId('refresh').addEventListener('click', () => send('refresh'));
+      byId('from-scene').addEventListener('click', () => send('scene-background'));
+      byId('from-selection').addEventListener('click', () => send('selection-background'));
+      byId('picker').addEventListener('change', (event) => send('set-background', { hex: event.target.value }));
+      byId('hex').addEventListener('change', (event) => send('set-background', { hex: event.target.value }));
+      byId('limit').addEventListener('change', (event) => send('set-text-limit', { limit: Number(event.target.value) }));
+      byId('web').addEventListener('click', () => send('open-web'));
+      send('ready');
+    </script>
+  </body>
+</html>
